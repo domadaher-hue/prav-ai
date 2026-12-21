@@ -1,0 +1,71 @@
+\<!DOCTYPE html>
+
+\<html lang="ar" dir="rtl"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>PRAV AI - المدرس الذكي\</title> \<style> \*{box-sizing\:border-box} body{ margin:0; font-family\:Arial,sans-serif; background:#100d20; color\:white; } header{ padding:22px; text-align\:center; background\:linear-gradient(135deg,#8b35d1,#e044a0); border-radius:0 0 25px 25px; } header h1{margin:0;font-size:30px} header p{margin:8px 0 0} .container{padding:18px;max-width:700px;margin\:auto} .card{ background:#211a38; padding:20px; border-radius:18px; margin:15px 0; border:1px solid #49316b; } h2{color:#e69aff} button{ background\:linear-gradient(135deg,#963de0,#e044a0); border:0; color\:white; padding:13px; border-radius:12px; font-size:16px; cursor\:pointer; } input,select,textarea{ width:100%; padding:13px; margin:8px 0; border:1px solid #76519a; border-radius:10px; background:#171228; color\:white; font-size:15px; } #answer{ white-space\:pre-wrap; line-height:1.8; margin-top:15px; } footer{text-align\:center;padding:20px;color:#aaa} \</style> \</head> \<body>
+
+\<header> \<h1>🤖 PRAV AI\</h1> \<p>مستقبلك التعليمي يبدأ هنا\</p> \</header>
+
+\<div class="container">
+
+\<div class="card"> \<h2>👨‍🏫 المدرس الذكي\</h2> \<p>اختار صفك ومادتك واطلب شرح أي درس.\</p>
+
+\<select id="stage"> \<option>المرحلة الابتدائية\</option> \<option>المرحلة الإعدادية\</option> \<option>المرحلة الثانوية\</option> \<option>البكالوريا المصرية\</option> \</select>
+
+\<select id="grade"> \<option>الصف الأول\</option> \<option>الصف الثاني\</option> \<option>الصف الثالث\</option> \</select>
+
+\<select id="subject">
+\<option>اللغة العربية\</option>
+\<option>اللغة الإنجليزية\</option>
+\<option>الرياضيات\</option>
+\<option>العلوم\</option>
+\<option>الدراسات الاجتماعية\</option>
+\<option>التاريخ\</option>
+\<option>الجغرافيا\</option>
+\<option>الفيزياء\</option>
+\<option>الكيمياء\</option>
+\<option>الأحياء\</option>
+\</select>
+
+\<textarea id="question" placeholder="اكتب اسم الدرس أو سؤالك هنا...">\</textarea>
+
+\<button onclick="askTeacher()">اسأل المدرس الذكي\</button>
+
+\<div id="answer">\</div>
+\</div>
+
+\<div class="card">
+\<h2>📚 أدواتك التعليمية\</h2>
+\<p>• شرح الدروس\</p>
+\<p>• حل الأسئلة\</p>
+\<p>• تلخيص المناهج\</p>
+\<p>• إنشاء اختبارات\</p>
+\<p>• المساعدة في الواجبات\</p>
+\</div>
+
+\</div>
+
+\<footer>PRAV AI © 2026\</footer>
+
+\<script>
+function askTeacher(){
+const stage=document.getElementById("stage").value;
+const grade=document.getElementById("grade").value;
+const subject=document.getElementById("subject").value;
+const question=document.getElementById("question").value.trim();
+
+if(!question){
+alert("اكتب سؤالك الأول");
+return;
+}
+
+document.getElementById("answer").innerText=
+"تم استلام سؤالك بنجاح!\\\n\\\n"+
+"المرحلة: "+stage+
+"\\\nالصف: "+grade+
+"\\\nالمادة: "+subject+
+"\\\nالسؤال: "+question+
+"\\\n\\\nسيتم تفعيل الذكاء الاصطناعي بعد ربط Gemini API.";
+}
+\</script>
+
+\</body>
+\</html>
