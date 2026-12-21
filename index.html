@@ -1,71 +1,276 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRAV AI | المدرس الذكي</title>
 
-\<html lang="ar" dir="rtl"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>PRAV AI - المدرس الذكي\</title> \<style> \*{box-sizing\:border-box} body{ margin:0; font-family\:Arial,sans-serif; background:#100d20; color\:white; } header{ padding:22px; text-align\:center; background\:linear-gradient(135deg,#8b35d1,#e044a0); border-radius:0 0 25px 25px; } header h1{margin:0;font-size:30px} header p{margin:8px 0 0} .container{padding:18px;max-width:700px;margin\:auto} .card{ background:#211a38; padding:20px; border-radius:18px; margin:15px 0; border:1px solid #49316b; } h2{color:#e69aff} button{ background\:linear-gradient(135deg,#963de0,#e044a0); border:0; color\:white; padding:13px; border-radius:12px; font-size:16px; cursor\:pointer; } input,select,textarea{ width:100%; padding:13px; margin:8px 0; border:1px solid #76519a; border-radius:10px; background:#171228; color\:white; font-size:15px; } #answer{ white-space\:pre-wrap; line-height:1.8; margin-top:15px; } footer{text-align\:center;padding:20px;color:#aaa} \</style> \</head> \<body>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-\<header> \<h1>🤖 PRAV AI\</h1> \<p>مستقبلك التعليمي يبدأ هنا\</p> \</header>
+body{
+font-family:Arial,sans-serif;
+background:#100b20;
+color:#fff;
+direction:rtl;
+}
 
-\<div class="container">
+header{
+background:linear-gradient(135deg,#8d36d9,#e044a0);
+padding:25px 15px;
+text-align:center;
+border-radius:0 0 30px 30px;
+box-shadow:0 5px 25px #a23bdb55;
+}
 
-\<div class="card"> \<h2>👨‍🏫 المدرس الذكي\</h2> \<p>اختار صفك ومادتك واطلب شرح أي درس.\</p>
+.logo{font-size:32px;font-weight:bold}
+header p{margin-top:8px;color:#fff}
 
-\<select id="stage"> \<option>المرحلة الابتدائية\</option> \<option>المرحلة الإعدادية\</option> \<option>المرحلة الثانوية\</option> \<option>البكالوريا المصرية\</option> \</select>
+.container{
+max-width:850px;
+margin:auto;
+padding:18px;
+}
 
-\<select id="grade"> \<option>الصف الأول\</option> \<option>الصف الثاني\</option> \<option>الصف الثالث\</option> \</select>
+.welcome{
+padding:22px;
+background:linear-gradient(135deg,#2d1b49,#48205f);
+border:1px solid #8d36d9;
+border-radius:20px;
+margin:20px 0;
+}
 
-\<select id="subject">
-\<option>اللغة العربية\</option>
-\<option>اللغة الإنجليزية\</option>
-\<option>الرياضيات\</option>
-\<option>العلوم\</option>
-\<option>الدراسات الاجتماعية\</option>
-\<option>التاريخ\</option>
-\<option>الجغرافيا\</option>
-\<option>الفيزياء\</option>
-\<option>الكيمياء\</option>
-\<option>الأحياء\</option>
-\</select>
+.welcome h2{color:#f3a0ff;margin-bottom:10px}
+.welcome p{line-height:1.8;color:#fff}
 
-\<textarea id="question" placeholder="اكتب اسم الدرس أو سؤالك هنا...">\</textarea>
+.card{
+background:#211832;
+border:1px solid #57347b;
+border-radius:20px;
+padding:20px;
+margin:18px 0;
+box-shadow:0 5px 20px #0003;
+}
 
-\<button onclick="askTeacher()">اسأل المدرس الذكي\</button>
+.card h2{
+color:#e99cff;
+margin-bottom:15px;
+}
 
-\<div id="answer">\</div>
-\</div>
+select,textarea,input{
+width:100%;
+padding:14px;
+margin:8px 0;
+border-radius:12px;
+border:1px solid #8153a8;
+background:#171025;
+color:white;
+font-size:16px;
+outline:none;
+}
 
-\<div class="card">
-\<h2>📚 أدواتك التعليمية\</h2>
-\<p>• شرح الدروس\</p>
-\<p>• حل الأسئلة\</p>
-\<p>• تلخيص المناهج\</p>
-\<p>• إنشاء اختبارات\</p>
-\<p>• المساعدة في الواجبات\</p>
-\</div>
+select option{
+background:#211832;
+color:white;
+}
 
-\</div>
+textarea{
+min-height:120px;
+resize:vertical;
+}
 
-\<footer>PRAV AI © 2026\</footer>
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:0;
+border-radius:12px;
+background:linear-gradient(135deg,#963de0,#e044a0);
+color:white;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
 
-\<script>
+button:active{transform:scale(.98)}
+
+.features{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.feature{
+background:#302044;
+border:1px solid #65418a;
+padding:18px 10px;
+border-radius:15px;
+text-align:center;
+color:white;
+line-height:1.7;
+}
+
+#answer{
+display:none;
+margin-top:18px;
+padding:18px;
+background:#171025;
+border:1px solid #a34de0;
+border-radius:15px;
+line-height:1.9;
+white-space:pre-wrap;
+color:white;
+}
+
+.note{
+color:#d8bde9;
+font-size:13px;
+margin-top:12px;
+line-height:1.7;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#d7c3e7;
+}
+
+@media(max-width:450px){
+.features{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🤖 PRAV AI</div>
+<p>منصتك التعليمية الذكية</p>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+<h2>أهلاً بك في PRAV AI ✨</h2>
+<p>
+تعلم بذكاء، افهم دروسك، اختبر نفسك، واستعد لمستقبلك.
+منصة تعليمية مخصصة لمناهج التعليم المصري.
+</p>
+</section>
+
+<section class="card">
+<h2>👨‍🏫 المدرس الذكي</h2>
+<p>اختر مرحلتك وصفك ومادتك، واكتب سؤالك.</p>
+
+<select id="stage" onchange="updateGrades()">
+<option value="">اختر المرحلة التعليمية</option>
+<option>المرحلة الابتدائية</option>
+<option>المرحلة الإعدادية</option>
+<option>المرحلة الثانوية</option>
+<option>البكالوريا المصرية</option>
+</select>
+
+<select id="grade">
+<option value="">اختر الصف الدراسي</option>
+</select>
+
+<select id="subject">
+<option value="">اختر المادة</option>
+<option>اللغة العربية</option>
+<option>اللغة الإنجليزية</option>
+<option>الرياضيات</option>
+<option>العلوم</option>
+<option>الدراسات الاجتماعية</option>
+<option>التاريخ</option>
+<option>الجغرافيا</option>
+<option>الفيزياء</option>
+<option>الكيمياء</option>
+<option>الأحياء</option>
+<option>الفلسفة والمنطق</option>
+</select>
+
+<textarea id="question" placeholder="اكتب سؤالك أو اسم الدرس الذي تريد شرحه..."></textarea>
+
+<button onclick="askTeacher()">ابدأ التعلم 🚀</button>
+
+<div id="answer"></div>
+
+<p class="note">
+المدرس الذكي يحتاج إلى ربط خدمة الذكاء الاصطناعي حتى يتمكن من الإجابة الفعلية.
+</p>
+</section>
+
+<section class="card">
+<h2>📚 أدواتك التعليمية</h2>
+<div class="features">
+<div class="feature">📖<br>شرح الدروس</div>
+<div class="feature">✍️<br>حل الواجبات</div>
+<div class="feature">🧠<br>تلخيص المناهج</div>
+<div class="feature">📝<br>الاختبارات</div>
+<div class="feature">🎯<br>خطة المذاكرة</div>
+<div class="feature">🤖<br>الذكاء الاصطناعي</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+PRAV AI © 2026
+<br>
+تعلم اليوم لتصنع مستقبلك
+</footer>
+
+<script>
+function updateGrades(){
+const stage=document.getElementById("stage").value;
+const grade=document.getElementById("grade");
+
+grade.innerHTML='<option value="">اختر الصف الدراسي</option>';
+
+let grades=[];
+
+if(stage==="المرحلة الابتدائية"){
+grades=["الصف الأول الابتدائي","الصف الثاني الابتدائي","الصف الثالث الابتدائي","الصف الرابع الابتدائي","الصف الخامس الابتدائي","الصف السادس الابتدائي"];
+}
+else if(stage==="المرحلة الإعدادية"){
+grades=["الصف الأول الإعدادي","الصف الثاني الإعدادي","الصف الثالث الإعدادي"];
+}
+else if(stage==="المرحلة الثانوية"){
+grades=["الصف الأول الثانوي","الصف الثاني الثانوي","الصف الثالث الثانوي"];
+}
+else if(stage==="البكالوريا المصرية"){
+grades=["الصف الأول الثانوي","الصف الثاني الثانوي","الصف الثالث الثانوي"];
+}
+
+grades.forEach(item=>{
+let option=document.createElement("option");
+option.textContent=item;
+grade.appendChild(option);
+});
+}
+
 function askTeacher(){
 const stage=document.getElementById("stage").value;
 const grade=document.getElementById("grade").value;
 const subject=document.getElementById("subject").value;
 const question=document.getElementById("question").value.trim();
+const answer=document.getElementById("answer");
 
-if(!question){
-alert("اكتب سؤالك الأول");
+if(!stage||!grade||!subject||!question){
+alert("من فضلك اختر المرحلة والصف والمادة واكتب سؤالك.");
 return;
 }
 
-document.getElementById("answer").innerText=
-"تم استلام سؤالك بنجاح!\\\n\\\n"+
+answer.style.display="block";
+answer.textContent=
+"تم استلام سؤالك بنجاح! 🎉\n\n"+
 "المرحلة: "+stage+
-"\\\nالصف: "+grade+
-"\\\nالمادة: "+subject+
-"\\\nالسؤال: "+question+
-"\\\n\\\nسيتم تفعيل الذكاء الاصطناعي بعد ربط Gemini API.";
+"\nالصف: "+grade+
+"\nالمادة: "+subject+
+"\nالسؤال: "+question+
+"\n\nسيتم تفعيل الإجابات الذكية بعد ربط Gemini AI.";
 }
-\</script>
+</script>
 
-\</body>
-\</html>
+</body>
+</html>
