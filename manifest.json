@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/prav-ai/",
   "name": "PRAV AI - المدرس الذكي",
   "short_name": "PRAV AI",
   "description": "منصة تعليمية ذكية للطلاب في مصر",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/prav-ai/",
+  "scope": "/prav-ai/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#080808",
@@ -12,10 +12,11 @@
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-  {
-    "src": "./icon-192.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any"
-  }
-]
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
