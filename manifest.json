@@ -3,13 +3,20 @@
   "name": "PRAV AI - المدرس الذكي",
   "short_name": "PRAV AI",
   "description": "منصة تعليمية ذكية للطلاب في مصر",
-  "lang": "ar",
-  "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#080808",
   "theme_color": "#ff1493",
-  "categories": ["education", "productivity"]
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
