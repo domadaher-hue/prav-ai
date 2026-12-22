@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <link rel="manifest" href="./manifest.json">
+  <title>PRAV AI</title>
+  <style>
+    :root {
+      --pink: #ff4fa3;
+      --pink2: #ff83bd;
+      --glass: rgba(255,255,255,.075);
+      --line: rgba(255,255,255,.13);
+      --muted: #aaa6b4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    body {
+      min-height: 100vh; color: #fff; background:
+      radial-gradient(ellipse at 15% 5%, rgba(255,55,153,.22), transparent 38%),
+      radial-gradient(ellipse at 90% 75%, rgba(117,65,255,.16), transparent 40%),
+      linear-gradient(145deg,#08080d,#111018 55%,#08080d);
+      background-attachment: fixed;
+    }
+    .shell { width: min(900px, 94%); margin: auto; padding: 26px 0 24px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon {
+      width:48px; height:48px; display:grid; place-items:center; border-radius:17px;
+      color:#fff; font-size:25px; font-weight:800;
+      background:linear-gradient(145deg,rgba(255,79,163,.35),rgba(255,255,255,.08));
+      border:1px solid rgba(255,255,255,.22); box-shadow:0 8px 30px rgba(255,45,145,.2), inset 0 1px 0 #ffffff55;
+      backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+    }
+    .brand h1 { font-size:23px; letter-spacing:1.4px; }
+    .brand p { color:var(--muted); font-size:12px; margin-top:4px; }
+    .online {
+      display:flex; align-items:center; gap:7px; color:#c9c5d1; font-size:12px;
+      padding:9px 12px; border-radius:30px; border:1px solid var(--line);
+      background:rgba(255,255,255,.055); backdrop-filter:blur(18px);
+    }
+    .dot { width:7px; height:7px; border-radius:50%; background:#48df9a; box-shadow:0 0 10px #48df9a; }
+    .tabs {
+      display:flex; gap:8px; padding:6px; margin-bottom:17px; border-radius:19px;
+      border:1px solid var(--line); background:rgba(255,255,255,.055);
+      box-shadow:0 12px 35px #0005; backdrop-filter:blur(25px); -webkit-backdrop-filter:blur(25px);
+    }
+    .tab {
+      flex:1; padding:13px 10px; border:1px solid transparent; border-radius:14px;
+      color:#c9c5d1; background:transparent; font-size:14px; font-weight:700; cursor:pointer;
+      transition:.2s ease;
+    }
+    .tab.active {
+      color:#fff; border-color:#ffffff22;
+      background:linear-gradient(135deg,rgba(255,79,163,.28),rgba(255,255,255,.09));
+      box-shadow:inset 0 1px 0 #ffffff25,0 5px 18px #0003;
+    }
+    .panel {
+      border:1px solid rgba(255,255,255,.15); border-radius:27px; overflow:hidden;
+      background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+      box-shadow:0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16);
+      backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+    }
+    .teacher-head { padding:22px 22px 16px; border-bottom:1px solid rgba(255,255,255,.09); }
+    .teacher-head h2 { font-size:19px; margin-bottom:7px; }
+    .teacher-head p { color:var(--muted); font-size:13px; line-height:1.7; }
+    .chat {
+      height:min(54vh,520px); min-height:290px; overflow-y:auto; padding:20px;
+      display:flex; flex-direction:column; gap:16px; scroll-behavior:smooth;
+    }
+    .welcome {
+      margin:auto; max-width:470px; text-align:center; padding:25px 12px; color:#e9e5ee;
+    }
+    .welcome-mark {
+      width:66px; height:66px; display:grid; place-items:center; margin:0 auto 16px;
+      border-radius:23px; font-size:31px; color:#fff;
+      background:linear-gradient(145deg,rgba(255,79,163,.35),rgba(255,255,255,.08));
+      border:1px solid #ffffff25; box-shadow:0 10px 35px #ff39952b,inset 0 1px 0 #ffffff44;
+    }
+    .welcome h3 { font-size:21px; margin-bottom:9px; }
+    .welcome p { color:var(--muted); font-size:14px; line-height:1.9; }
+    .message { display:flex; flex-direction:column; max-width:88%; gap:6px; }
+    .message.user { align-self:flex-start; }
+    .message.bot { align-self:flex-end; }
+    .sender { color:#aaa6b4; font-size:11px; padding:0 8px; }
+    .bubble {
+      white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.9; font-size:14px;
+      padding:12px 16px; border:1px solid rgba(255,255,255,.13);
+      background:rgba(255,255,255,.075); border-radius:19px 19px 5px 19px;
+      box-shadow:inset 0 1px 0 #ffffff12; backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    }
+    .user .bubble {
+      background:linear-gradient(135deg,rgba(255,79,163,.25),rgba(255,255,255,.07));
+      border-color:rgba(255,100,175,.25); border-radius:19px 19px 19px 5px;
+    }
+    .typing { color:var(--pink2); font-size:13px; padding:5px 8px; }
+    .composer-wrap { padding:14px; border-top:1px solid rgba(255,255,255,.09); background:rgba(0,0,0,.12); }
+    .composer {
+      display:flex; align-items:flex-end; gap:9px; padding:8px;
+      border-radius:21px; border:1px solid rgba(255,255,255,.17);
+      background:rgba(255,255,255,.075); box-shadow:inset 0 1px 0 #ffffff12,0 8px 25px #0003;
+      backdrop-filter:blur(25px); -webkit-backdrop-filter:blur(25px);
+    }
+    textarea, input, select {
+      width:100%; color:#fff; outline:none; border:0; background:transparent; font-size:15px;
+    }
+    #question { resize:none; min-height:45px; max-height:130px; padding:11px 10px; line-height:1.6; }
+    #question::placeholder, input::placeholder, textarea::placeholder { color:#aaa5b2; }
+    .send {
+      flex:0 0 45px; height:45px; border:1px solid #ffffff25; border-radius:15px;
+      color:#fff; font-size:20px; cursor:pointer;
+      background:linear-gradient(145deg,#ff5bab,#d92d91);
+      box-shadow:0 5px 18px #ff39954a; transition:.2s;
+    }
+    .send:disabled { opacity:.55; cursor:wait; }
+    .hint { color:#85818e; font-size:11px; text-align:center; margin-top:9px; }
+    .translator { padding:22px; }
+    .translator h2 { font-size:19px; margin-bottom:17px; }
+    .field-label { display:block; color:#d9d4df; font-size:13px; margin:14px 0 8px; }
+    .select-row { display:flex; gap:10px; align-items:center; }
+    .select-box, .translate-input {
+      border:1px solid var(--line); background:rgba(0,0,0,.19); border-radius:15px;
+      padding:13px; backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px);
+    }
+    select option { color:#fff; background:#17131e; }
+    .swap {
+      flex:0 0 42px; height:42px; border:1px solid var(--line); border-radius:14px;
+      color:#fff; background:rgba(255,255,255,.08); font-size:18px; cursor:pointer;
+    }
+    #translateInput { min-height:110px; resize:vertical; line-height:1.7; }
+    .actions { display:flex; gap:9px; margin-top:12px; }
+    .action-btn {
+      flex:1; padding:13px; border:1px solid var(--line); border-radius:14px;
+      color:#fff; background:rgba(255,255,255,.07); cursor:pointer; font-weight:650;
+    }
+    .primary {
+      width:100%; margin-top:12px; padding:14px; border:1px solid #ffffff22;
+      border-radius:15px; color:#fff; cursor:pointer; font-weight:750;
+      background:linear-gradient(135deg,#ff5bab,#c832a2); box-shadow:0 8px 25px #ff39952b;
+    }
+    .result {
+      display:none; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:15px; padding:15px;
+      border:1px solid rgba(255,100,175,.25); border-radius:16px; background:rgba(255,79,163,.08); line-height:1.9;
+    }
+    .status { text-align:center; color:var(--pink2); font-size:12px; margin-top:12px; }
+    footer { text-align:center; color:#77727f; font-size:11px; padding:22px 0 5px; }
+    .creator-watermark {
+      position:fixed; left:50%; bottom:9px; transform:translateX(-50%);
+      z-index:20; pointer-events:none; white-space:nowrap;
+      color:rgba(255,255,255,.42); font-size:11px; font-weight:650;
+      letter-spacing:2.2px; text-transform:lowercase;
+      text-shadow:0 0 12px rgba(255,79,163,.28);
+    }
+    .hidden { display:none !important; }
+    @media(max-width:520px) {
+      .shell { width:94%; padding-top:18px; }
+      .brand h1 { font-size:20px; }
+      .online { font-size:10px; padding:8px 9px; }
+      .chat { height:54vh; padding:15px; }
+      .message { max-width:94%; }
+      .teacher-head { padding:18px; }
+      .translator { padding:17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div><h1>PRAV AI</h1><p>مساعدك الذكي في كل وقت</p></div>
+      </div>
+      <div class="online"><span class="dot"></span><span id="connectionText">متصل بالإنترنت</span></div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" id="teacherTab" onclick="showSection('teacher')">✦ اسأل PRAV AI</button>
+      <button class="tab" id="translatorTab" onclick="showSection('translator')">🌐 المترجم</button>
+    </nav>
+
+    <main>
+      <section id="teacherSection" class="panel">
+        <div class="teacher-head">
+          <h2>إيه اللي حابب تعرفه؟ ✨</h2>
+          <p>اسأل في الدراسة أو العلوم أو اللغات أو أي موضوع تاني، وهنفكر فيه سوا.</p>
+        </div>
+        <div class="chat" id="chat">
+          <div class="welcome" id="welcome">
+            <div class="welcome-mark">✦</div>
+            <h3>أهلاً بيك في PRAV AI</h3>
+            <p>اكتب سؤالك في الخانة تحت، وأنا هساعدك بإجابة واضحة وبسيطة.</p>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="question" rows="1" placeholder="اكتب أي حاجة..."></textarea>
+            <button class="send" id="askButton" onclick="askTeacher()" aria-label="إرسال">↑</button>
+          </div>
+          <div class="hint">PRAV AI ممكن يخطئ أحيانًا، راجع المعلومات المهمة.</div>
+        </div>
+      </section>
+
+      <section id="translatorSection" class="panel hidden">
+        <div class="translator">
+          <h2>🌐 المترجم الذكي</h2>
+          <label class="field-label">لغة النص</label>
+          <div class="select-row">
+            <div class="select-box" style="flex:1"><select id="fromLang"><option value="ar">العربية</option><option value="en">الإنجليزية</option></select></div>
+            <button class="swap" onclick="swapLanguages()" aria-label="تبديل اللغات">⇄</button>
+            <div class="select-box" style="flex:1"><select id="toLang"><option value="en">الإنجليزية</option><option value="ar">العربية</option></select></div>
+          </div>
+          <label class="field-label">اكتب النص أو استخدم الميكروفون</label>
+          <div class="select-box"><textarea id="translateInput" placeholder="اكتب النص الذي تريد ترجمته..."></textarea></div>
+          <div class="actions">
+            <button class="action-btn" onclick="startVoice()">🎤 تحدث</button>
+            <button class="action-btn" onclick="clearTranslation()">مسح</button>
+          </div>
+          <button class="primary" id="translateButton" onclick="translateText()">ترجم الآن</button>
+          <div class="result" id="translationResult"></div>
+          <div class="actions">
+            <button class="action-btn" onclick="speakTranslation()">🔊 استمع</button>
+            <button class="action-btn" onclick="copyTranslation()">📋 نسخ</button>
+          </div>
+          <div class="status" id="translatorStatus"></div>
+        </div>
+      </section>
+    </main>
+    <footer>PRAV AI © 2026 — مساعدك الذكي</footer>
+  </div>
+  <div class="creator-watermark" aria-label="Created by Adam Daher">by adam daher</div>
+
+<script>
+const API_URL = "https://prav-ai-api.domadaher.workers.dev/";
+const HISTORY_KEY = "prav_ai_chat_history_v1";
+const MAX_MESSAGES = 50;
+let chatHistory = loadChatHistory();
+let lastTranslation = "";
+let recognition = null;
+
+function loadChatHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(saved) ? saved.slice(-MAX_MESSAGES) : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveChatHistory() {
+  chatHistory = chatHistory.slice(-MAX_MESSAGES);
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(chatHistory));
+  } catch (error) {
+    console.log("تعذر حفظ المحادثة على هذا الجهاز:", error);
+  }
+}
+
+function restoreChatHistory() {
+  const chat = document.getElementById("chat");
+  if (chatHistory.length) {
+    const welcome = document.getElementById("welcome");
+    if (welcome) welcome.remove();
+    chatHistory.slice(-MAX_MESSAGES).forEach(message => {
+      addMessage(message.role === "user" ? "user" : "bot", message.text);
+    });
+    chat.scrollTop = chat.scrollHeight;
+  }
+}
+
+function showSection(section) {
+  document.getElementById("teacherSection").classList.toggle("hidden", section !== "teacher");
+  document.getElementById("translatorSection").classList.toggle("hidden", section !== "translator");
+  document.getElementById("teacherTab").classList.toggle("active", section === "teacher");
+  document.getElementById("translatorTab").classList.toggle("active", section === "translator");
+}
+
+function addMessage(role, text, id) {
+  const chat = document.getElementById("chat");
+  const welcome = document.getElementById("welcome");
+  if (welcome) welcome.remove();
+  const wrap = document.createElement("div");
+  wrap.className = "message " + (role === "user" ? "user" : "bot");
+  if (id) wrap.id = id;
+  const sender = document.createElement("div");
+  sender.className = "sender";
+  sender.textContent = role === "user" ? "أنت" : "PRAV AI";
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+  wrap.append(sender, bubble);
+  chat.appendChild(wrap);
+  chat.scrollTop = chat.scrollHeight;
+  return wrap;
+}
+
+async function askTeacher() {
+  const input = document.getElementById("question");
+  const question = input.value.trim();
+  const button = document.getElementById("askButton");
+  if (!question || button.disabled) return;
+
+  if (!navigator.onLine) {
+    addMessage("bot", "المدرس الذكي يحتاج إلى اتصال بالإنترنت. تقدر تستخدم المترجم بالقاموس المحلي لبعض الكلمات بدون إنترنت.");
+    return;
+  }
+
+  addMessage("user", question);
+  chatHistory.push({role:"user", text:question});
+  saveChatHistory();
+  input.value = "";
+  input.style.height = "45px";
+  button.disabled = true;
+
+  const typing = addMessage("bot", "بفكر في سؤالك... لحظة واحدة");
+  typing.querySelector(".bubble").classList.add("typing");
+
+  try {
+    const context = chatHistory.slice(-MAX_MESSAGES, -1).map(m =>
+      (m.role === "user" ? "الطالب: " : "PRAV AI: ") + m.text
+    ).join("\n");
+    const fullQuestion = context
+      ? "تابع المحادثة التالية وأجب عن آخر سؤال مع مراعاة سياق الكلام:\n" + context + "\nالطالب: " + question
+      : question;
+
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        stage: "غير محدد",
+        grade: "غير محدد",
+        subject: "سؤال عام",
+        question: fullQuestion
+      })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.reply) throw new Error(data.details || data.error || "تعذر الحصول على إجابة.");
+
+    typing.querySelector(".bubble").textContent = data.reply;
+    typing.querySelector(".bubble").classList.remove("typing");
+    chatHistory.push({role:"assistant", text:data.reply});
+    saveChatHistory();
+  } catch (error) {
+    const errorText = "حصلت مشكلة في الاتصال: " + error.message;
+    typing.querySelector(".bubble").textContent = errorText;
+    typing.querySelector(".bubble").classList.remove("typing");
+    chatHistory.push({role:"assistant", text:errorText});
+    saveChatHistory();
+  } finally {
+    // Keep the visible conversation limited to the latest 50 messages.
+    const chat = document.getElementById("chat");
+    while (chat.querySelectorAll(".message").length > MAX_MESSAGES) {
+      chat.querySelector(".message").remove();
+    }
+    button.disabled = false;
+    input.focus();
+    chat.scrollTop = chat.scrollHeight;
+  }
+}
+
+document.getElementById("question").addEventListener("input", function() {
+  this.style.height = "45px";
+  this.style.height = Math.min(this.scrollHeight, 130) + "px";
+});
+
+/* قاموس محلي محدود للترجمة دون إنترنت */
+const dictionary = {
+  "مرحبا":"Hello","أهلا":"Hello","صباح الخير":"Good morning","مساء الخير":"Good evening",
+  "شكرا":"Thank you","من فضلك":"Please","كيف حالك":"How are you?","أنا بخير":"I am fine",
+  "أنا أحبك":"I love you","أحبك":"I love you","مع السلامة":"Goodbye","نعم":"Yes","لا":"No",
+  "كتاب":"Book","مدرسة":"School","طالب":"Student","معلم":"Teacher","ماء":"Water","طعام":"Food",
+  "بيت":"House","أنا طالب":"I am a student","ما اسمك":"What is your name?","أين أنت":"Where are you?",
+  "أنا لا أفهم":"I do not understand","hello":"مرحبا","hi":"أهلا","good morning":"صباح الخير",
+  "good evening":"مساء الخير","thank you":"شكرا","please":"من فضلك","how are you":"كيف حالك",
+  "i am fine":"أنا بخير","i love you":"أنا أحبك","goodbye":"مع السلامة","yes":"نعم","no":"لا",
+  "book":"كتاب","school":"مدرسة","student":"طالب","teacher":"معلم","water":"ماء","food":"طعام",
+  "house":"بيت","what is your name":"ما اسمك","where are you":"أين أنت","i do not understand":"أنا لا أفهم"
+};
+
+function swapLanguages() {
+  const from = document.getElementById("fromLang");
+  const to = document.getElementById("toLang");
+  const old = from.value;
+  from.value = to.value;
+  to.value = old;
+  const input = document.getElementById("translateInput");
+  const result = document.getElementById("translationResult");
+  if (result.textContent.trim()) input.value = result.textContent;
+  result.style.display = "none";
+  lastTranslation = "";
+}
+
+function localTranslate(text, from, to) {
+  if (from !== "ar" && from !== "en") return null;
+  if (to !== "ar" && to !== "en") return null;
+  return dictionary[text.trim().toLowerCase()] || null;
+}
+
+async function translateText() {
+  const input = document.getElementById("translateInput");
+  const resultBox = document.getElementById("translationResult");
+  const status = document.getElementById("translatorStatus");
+  const button = document.getElementById("translateButton");
+  const text = input.value.trim();
+  const from = document.getElementById("fromLang").value;
+  const to = document.getElementById("toLang").value;
+  if (!text) { alert("اكتب النص الذي تريد ترجمته أولاً."); return; }
+  if (from === to) { alert("اختار لغتين مختلفتين."); return; }
+
+  resultBox.style.display = "block";
+  resultBox.textContent = "جاري الترجمة...";
+  button.disabled = true;
+  try {
+    if (navigator.onLine) {
+      const response = await fetch(API_URL, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:"translate", text, from, to})
+      });
+      const data = await response.json();
+      if (!response.ok || !data.reply) throw new Error(data.details || data.error || "تعذرت الترجمة");
+      lastTranslation = data.reply;
+      resultBox.textContent = lastTranslation;
+      status.textContent = "🌐 ترجمة بالإنترنت — النطق متاح";
+    } else {
+      const translated = localTranslate(text, from, to);
+      if (!translated) throw new Error("العبارة غير موجودة في القاموس المحلي. اتصل بالإنترنت للترجمة.");
+      lastTranslation = translated;
+      resultBox.textContent = translated;
+      status.textContent = "📴 ترجمة محلية بدون نطق";
+    }
+  } catch(error) {
+    if (!navigator.onLine) {
+      const translated = localTranslate(text, from, to);
+      if (translated) {
+        lastTranslation = translated;
+        resultBox.textContent = translated;
+        status.textContent = "📴 ترجمة محلية بدون نطق";
+      } else {
+        resultBox.textContent = error.message;
+        status.textContent = "📴 غير متصل بالإنترنت";
+      }
+    } else {
+      resultBox.textContent = error.message;
+      status.textContent = "حدثت مشكلة في الترجمة";
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function startVoice() {
+  if (!navigator.onLine) { alert("الميكروفون يحتاج إلى الإنترنت في هذه النسخة."); return; }
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) { alert("المتصفح لا يدعم التعرف على الصوت. استخدم Chrome."); return; }
+  recognition = new SpeechRecognition();
+  recognition.lang = document.getElementById("fromLang").value === "ar" ? "ar-EG" : "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onresult = event => document.getElementById("translateInput").value = event.results[0][0].transcript;
+  recognition.onerror = () => alert("لم نتمكن من سماع الصوت. حاول مرة أخرى.");
+  recognition.start();
+}
+
+function speakTranslation() {
+  if (!navigator.onLine) { alert("النطق الصوتي متاح عند الاتصال بالإنترنت فقط."); return; }
+  if (!lastTranslation) { alert("ترجم النص أولاً."); return; }
+  if (!("speechSynthesis" in window)) { alert("المتصفح لا يدعم النطق الصوتي."); return; }
+  const utterance = new SpeechSynthesisUtterance(lastTranslation);
+  utterance.lang = document.getElementById("toLang").value === "ar" ? "ar-EG" : "en-US";
+  utterance.rate = .9;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+function copyTranslation() {
+  if (!lastTranslation) { alert("لا توجد ترجمة لنسخها."); return; }
+  navigator.clipboard.writeText(lastTranslation)
+    .then(() => alert("تم نسخ الترجمة بنجاح"))
+    .catch(() => alert("تعذر النسخ."));
+}
+function clearTranslation() {
+  document.getElementById("translateInput").value = "";
+  document.getElementById("translationResult").textContent = "";
+  document.getElementById("translationResult").style.display = "none";
+  document.getElementById("translatorStatus").textContent = "";
+  lastTranslation = "";
+}
+function updateConnection() {
+  document.getElementById("connectionText").textContent = navigator.onLine ? "متصل بالإنترنت" : "بدون إنترنت";
+}
+window.addEventListener("online", updateConnection);
+window.addEventListener("offline", updateConnection);
+updateConnection();
+restoreChatHistory();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.log("SW:", error));
+  });
+}
+</script>
+</body>
+</html>
