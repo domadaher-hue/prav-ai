@@ -1,158 +1,177 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#241044">
-<title>PRAV AI - المدرس الذكي</title>
+<meta name="theme-color" content="#09070b">
+<title>PRAV AI</title>
+
+<link rel="manifest" href="manifest.json">
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
 
 body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #160b2b;
+  background:
+    radial-gradient(circle at top right, #42102f 0%, transparent 35%),
+    radial-gradient(circle at bottom left, #250d28 0%, transparent 35%),
+    #08070b;
   color: white;
+  min-height: 100vh;
 }
 
 header {
-  background: #241044;
-  padding: 22px 15px;
   text-align: center;
-  border-bottom: 2px solid #8b5cf6;
+  padding: 30px 15px;
 }
 
 .logo {
-  font-size: 32px;
+  font-size: 36px;
   font-weight: bold;
-  color: #c4a5ff;
-  letter-spacing: 2px;
+  color: #ff4fa3;
+  text-shadow: 0 0 20px #ff168b;
 }
 
 header p {
-  color: #ddd0ff;
-  margin-bottom: 0;
+  color: #c9b9c5;
+  margin-top: 10px;
 }
 
 .container {
   width: 92%;
   max-width: 850px;
-  margin: 25px auto;
+  margin: auto;
 }
 
-.welcome {
-  text-align: center;
-  padding: 25px 15px;
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.welcome h1 {
-  color: #c4a5ff;
-  font-size: 27px;
+.tab {
+  flex: 1;
+  padding: 15px 8px;
+  border: 1px solid #77345e;
+  border-radius: 15px;
+  background: #ffffff0b;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-.welcome p {
-  color: #ddd0ff;
-  line-height: 1.8;
+.tab.active {
+  background: #ff2993;
+  border-color: #ff2993;
+  box-shadow: 0 0 20px #ff299955;
 }
 
 .card {
-  background: #291747;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,80,160,0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 22px;
   padding: 22px;
-  border-radius: 18px;
-  margin-bottom: 20px;
-  border: 1px solid #63449a;
-  box-shadow: 0 5px 20px #0003;
+  box-shadow: 0 10px 40px #0008;
+  margin-bottom: 25px;
 }
 
-.card h2 {
-  color: #c4a5ff;
-  margin-top: 0;
+h2 {
+  color: #ff62ad;
+  margin-bottom: 18px;
 }
 
 label {
   display: block;
-  margin: 16px 0 8px;
-  color: #eee5ff;
+  margin: 13px 0 8px;
+  color: #f4c6dc;
 }
 
-select, textarea {
+input, select, textarea {
   width: 100%;
   padding: 14px;
-  border-radius: 10px;
-  border: 1px solid #8b5cf6;
-  background: #f8f5ff;
-  color: #241044;
-  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #66304e;
+  background: #171019;
+  color: white;
   outline: none;
+  font-size: 16px;
 }
 
 textarea {
-  min-height: 130px;
+  min-height: 125px;
   resize: vertical;
 }
 
 button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 20px;
   border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #a855f7, #6d28d9);
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
+  border-radius: 13px;
+  padding: 14px;
   cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.main-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: linear-gradient(135deg,#ff2694,#a927e9);
+  color: white;
+  box-shadow: 0 0 18px #ff269944;
 }
 
-#answer {
+.secondary-btn {
+  background: #ffffff12;
+  border: 1px solid #ff4fa3;
+  color: white;
+  flex: 1;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.result {
   display: none;
-  background: #f8f5ff;
-  color: #241044;
-  padding: 18px;
-  border-radius: 12px;
-  margin-top: 20px;
+  margin-top: 18px;
+  padding: 17px;
+  background: #ff299310;
+  border: 1px solid #ff4fa355;
+  border-radius: 14px;
   line-height: 1.9;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-}
-
-.feature {
-  background: #291747;
-  border: 1px solid #63449a;
-  border-radius: 15px;
-  padding: 20px;
+.status {
   text-align: center;
-}
-
-.feature h3 {
-  color: #c4a5ff;
-}
-
-.feature p {
-  color: #ddd0ff;
-  line-height: 1.7;
+  color: #ff83bd;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
 footer {
   text-align: center;
-  padding: 25px 10px;
-  color: #bda9df;
-  font-size: 14px;
+  padding: 25px;
+  color: #917b8a;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:500px) {
+  .logo { font-size: 30px; }
+  .card { padding: 17px; }
 }
 </style>
 </head>
@@ -161,43 +180,47 @@ footer {
 
 <header>
   <div class="logo">PRAV AI</div>
-  <p>منصتك التعليمية الذكية</p>
+  <p>مستقبلك التعليمي يبدأ من هنا ✨</p>
 </header>
 
 <main class="container">
 
-  <section class="welcome">
-    <h1>أهلاً بك في PRAV AI 🎓</h1>
-    <p>
-      اتعلم وافهم وطور مستواك مع المدرس الذكي.
-      اسأل عن أي درس أو مادة وسيتم مساعدتك خطوة بخطوة.
-    </p>
-  </section>
+  <div class="tabs">
+    <button class="tab active" id="teacherTab"
+      onclick="showSection('teacher')">
+      🤖 المدرس الذكي
+    </button>
 
-  <section class="card">
+    <button class="tab" id="translatorTab"
+      onclick="showSection('translator')">
+      🌍 المترجم الصوتي
+    </button>
+  </div>
+
+  <!-- المدرس الذكي -->
+
+  <section id="teacherSection" class="card">
     <h2>🤖 المدرس الذكي</h2>
 
-    <label for="stage">اختر المرحلة التعليمية</label>
-    <select id="stage">
+    <label>المرحلة التعليمية</label>
+    <select id="stage" onchange="updateGrades()">
       <option value="">اختر المرحلة</option>
-      <option value="رياض الأطفال">رياض الأطفال</option>
-      <option value="المرحلة الابتدائية">المرحلة الابتدائية</option>
-      <option value="المرحلة الإعدادية">المرحلة الإعدادية</option>
-      <option value="المرحلة الثانوية">المرحلة الثانوية</option>
-      <option value="البكالوريا المصرية">البكالوريا المصرية</option>
+      <option value="ابتدائي">المرحلة الابتدائية</option>
+      <option value="إعدادي">المرحلة الإعدادية</option>
+      <option value="ثانوي">المرحلة الثانوية</option>
+      <option value="بكالوريا مصرية">البكالوريا المصرية</option>
     </select>
 
-    <label for="grade">اختر الصف الدراسي</label>
+    <label>الصف الدراسي</label>
     <select id="grade">
       <option value="">اختر الصف</option>
     </select>
 
-    <label for="subject">اختر المادة</label>
+    <label>المادة</label>
     <select id="subject">
       <option value="">اختر المادة</option>
       <option>اللغة العربية</option>
       <option>اللغة الإنجليزية</option>
-      <option>اللغة الفرنسية</option>
       <option>الرياضيات</option>
       <option>العلوم</option>
       <option>الدراسات الاجتماعية</option>
@@ -206,111 +229,162 @@ footer {
       <option>الفيزياء</option>
       <option>الكيمياء</option>
       <option>الأحياء</option>
-      <option>الفلسفة والمنطق</option>
-      <option>علم النفس والاجتماع</option>
-      <option>البرمجة والذكاء الاصطناعي</option>
-      <option>أخرى</option>
+      <option>الفلسفة</option>
+      <option>البرمجة</option>
     </select>
 
-    <label for="question">اكتب سؤالك هنا</label>
-    <textarea id="question" placeholder="اكتب السؤال أو الدرس الذي تريد شرحه..."></textarea>
+    <label>اكتب سؤالك</label>
+    <textarea id="question"
+      placeholder="اكتب سؤالك هنا..."></textarea>
 
-    <button id="askButton" type="button" onclick="askTeacher()">
+    <button class="main-btn" id="askButton"
+      onclick="askTeacher()">
       اسأل المدرس الذكي 🚀
     </button>
 
-    <div id="answer"></div>
+    <div class="result" id="answer"></div>
   </section>
 
-  <section class="card">
-    <h2>✨ مميزات PRAV AI</h2>
+  <!-- المترجم -->
 
-    <div class="features">
-      <div class="feature">
-        <h3>🤖 المدرس الذكي</h3>
-        <p>اسأل واحصل على شرح وإجابات تعليمية.</p>
-      </div>
+  <section id="translatorSection" class="card hidden">
+    <h2>🌍 المترجم الذكي</h2>
 
-      <div class="feature">
-        <h3>📚 مواد متعددة</h3>
-        <p>تعلم موادك الدراسية في مكان واحد.</p>
-      </div>
+    <label>لغة النص</label>
+    <select id="fromLang">
+      <option value="ar">العربية</option>
+      <option value="en">الإنجليزية</option>
+    </select>
 
-      <div class="feature">
-        <h3>🎯 شرح مبسط</h3>
-        <p>افهم الدروس بطريقة سهلة ومنظمة.</p>
-      </div>
+    <div style="text-align:center;margin:12px">
+      <button class="secondary-btn"
+        onclick="swapLanguages()">
+        🔄 تبديل اللغات
+      </button>
     </div>
+
+    <label>الترجمة إلى</label>
+    <select id="toLang">
+      <option value="en">الإنجليزية</option>
+      <option value="ar">العربية</option>
+    </select>
+
+    <label>اكتب النص أو استخدم الميكروفون</label>
+    <textarea id="translateInput"
+      placeholder="اكتب النص الذي تريد ترجمته..."></textarea>
+
+    <div class="buttons">
+      <button class="secondary-btn"
+        onclick="startVoice()">
+        🎤 تحدث
+      </button>
+
+      <button class="secondary-btn"
+        onclick="clearTranslation()">
+        🗑️ مسح
+      </button>
+    </div>
+
+    <button class="main-btn" id="translateButton"
+      onclick="translateText()">
+      ترجم الآن 🌍
+    </button>
+
+    <div class="result" id="translationResult"></div>
+
+    <div class="buttons">
+      <button class="secondary-btn"
+        onclick="speakTranslation()">
+        🔊 استمع للترجمة
+      </button>
+
+      <button class="secondary-btn"
+        onclick="copyTranslation()">
+        📋 نسخ
+      </button>
+    </div>
+
+    <div class="status" id="translatorStatus"></div>
   </section>
 
 </main>
 
 <footer>
-  PRAV AI © 2026 - جميع الحقوق محفوظة
+  PRAV AI © 2026 — جميع الحقوق محفوظة
 </footer>
 
 <script>
+const API_URL =
+  "https://prav-ai-api.domadaher.workers.dev/";
 
-const stageSelect = document.getElementById("stage");
-const gradeSelect = document.getElementById("grade");
+function showSection(section) {
+  document.getElementById("teacherSection").classList.toggle(
+    "hidden", section !== "teacher"
+  );
 
-const grades = {
-  "رياض الأطفال": [
-    "المستوى الأول",
-    "المستوى الثاني"
-  ],
+  document.getElementById("translatorSection").classList.toggle(
+    "hidden", section !== "translator"
+  );
 
-  "المرحلة الابتدائية": [
-    "الصف الأول الابتدائي",
-    "الصف الثاني الابتدائي",
-    "الصف الثالث الابتدائي",
-    "الصف الرابع الابتدائي",
-    "الصف الخامس الابتدائي",
-    "الصف السادس الابتدائي"
-  ],
+  document.getElementById("teacherTab").classList.toggle(
+    "active", section === "teacher"
+  );
 
-  "المرحلة الإعدادية": [
-    "الصف الأول الإعدادي",
-    "الصف الثاني الإعدادي",
-    "الصف الثالث الإعدادي"
-  ],
+  document.getElementById("translatorTab").classList.toggle(
+    "active", section === "translator"
+  );
+}
 
-  "المرحلة الثانوية": [
-    "الصف الأول الثانوي",
-    "الصف الثاني الثانوي",
-    "الصف الثالث الثانوي"
-  ],
+function updateGrades() {
+  const stage = document.getElementById("stage").value;
+  const grade = document.getElementById("grade");
 
-  "البكالوريا المصرية": [
-    "الصف الأول الثانوي",
-    "الصف الثاني الثانوي",
-    "الصف الثالث الثانوي"
-  ]
-};
+  grade.innerHTML = '<option value="">اختر الصف</option>';
 
-stageSelect.addEventListener("change", function() {
-  gradeSelect.innerHTML = '<option value="">اختر الصف</option>';
+  let grades = [];
 
-  const selectedStage = this.value;
-  const selectedGrades = grades[selectedStage] || [];
+  if (stage === "ابتدائي") {
+    grades = ["الأول الابتدائي","الثاني الابتدائي",
+      "الثالث الابتدائي","الرابع الابتدائي",
+      "الخامس الابتدائي","السادس الابتدائي"];
+  }
 
-  selectedGrades.forEach(function(item) {
+  if (stage === "إعدادي") {
+    grades = ["الأول الإعدادي","الثاني الإعدادي",
+      "الثالث الإعدادي"];
+  }
+
+  if (stage === "ثانوي") {
+    grades = ["الأول الثانوي","الثاني الثانوي",
+      "الثالث الثانوي"];
+  }
+
+  if (stage === "بكالوريا مصرية") {
+    grades = ["الأول بكالوريا","الثاني بكالوريا",
+      "الثالث بكالوريا"];
+  }
+
+  grades.forEach(item => {
     const option = document.createElement("option");
     option.value = item;
     option.textContent = item;
-    gradeSelect.appendChild(option);
+    grade.appendChild(option);
   });
-});
+}
 
 async function askTeacher() {
-
   const stage = document.getElementById("stage").value;
   const grade = document.getElementById("grade").value;
   const subject = document.getElementById("subject").value;
   const question = document.getElementById("question").value.trim();
-
   const answer = document.getElementById("answer");
   const button = document.getElementById("askButton");
+
+  if (!navigator.onLine) {
+    answer.style.display = "block";
+    answer.textContent = "المدرس الذكي يحتاج إلى اتصال بالإنترنت.";
+    return;
+  }
 
   if (!stage || !grade || !subject || !question) {
     alert("من فضلك اختر المرحلة والصف والمادة واكتب سؤالك.");
@@ -319,58 +393,293 @@ async function askTeacher() {
 
   answer.style.display = "block";
   answer.textContent = "جاري الاتصال بالمدرس الذكي... 🤖";
-
   button.disabled = true;
-  button.textContent = "جاري التفكير...";
 
   try {
-
-    const response = await fetch(
-      "https://prav-ai-api.domadaher.workers.dev/",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          stage: stage,
-          grade: grade,
-          subject: subject,
-          question: question
-        })
-      }
-    );
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        stage, grade, subject, question
+      })
+    });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        result.details || result.error || "تعذر الاتصال بالمدرس الذكي"
-      );
-    }
-
-    if (!result.reply) {
-      throw new Error("لم تصل إجابة من Gemini");
+      throw new Error(result.details || result.error);
     }
 
     answer.textContent = result.reply;
 
-  } catch (error) {
-
-    answer.textContent =
-      "عذراً، حصلت مشكلة أثناء الاتصال بالمدرس الذكي.\n\n" +
+  } catch(error) {
+    answer.textContent = "تعذر الاتصال بالمدرس الذكي:\n" +
       error.message;
-
   } finally {
-
     button.disabled = false;
-    button.textContent = "اسأل المدرس الذكي 🚀";
-
   }
 }
 
+/* قاموس محلي بسيط */
+
+const dictionary = {
+  "مرحبا": "Hello",
+  "أهلا": "Hello",
+  "صباح الخير": "Good morning",
+  "مساء الخير": "Good evening",
+  "شكرا": "Thank you",
+  "من فضلك": "Please",
+  "كيف حالك": "How are you?",
+  "أنا بخير": "I am fine",
+  "أنا أحبك": "I love you",
+  "أحبك": "I love you",
+  "مع السلامة": "Goodbye",
+  "نعم": "Yes",
+  "لا": "No",
+  "كتاب": "Book",
+  "مدرسة": "School",
+  "طالب": "Student",
+  "معلم": "Teacher",
+  "ماء": "Water",
+  "طعام": "Food",
+  "بيت": "House",
+  "أنا طالب": "I am a student",
+  "ما اسمك": "What is your name?",
+  "أين أنت": "Where are you?",
+  "أنا لا أفهم": "I do not understand",
+  "hello": "مرحبا",
+  "hi": "أهلا",
+  "good morning": "صباح الخير",
+  "good evening": "مساء الخير",
+  "thank you": "شكرا",
+  "please": "من فضلك",
+  "how are you": "كيف حالك",
+  "i am fine": "أنا بخير",
+  "i love you": "أنا أحبك",
+  "goodbye": "مع السلامة",
+  "yes": "نعم",
+  "no": "لا",
+  "book": "كتاب",
+  "school": "مدرسة",
+  "student": "طالب",
+  "teacher": "معلم",
+  "water": "ماء",
+  "food": "طعام",
+  "house": "بيت",
+  "what is your name": "ما اسمك",
+  "where are you": "أين أنت",
+  "i do not understand": "أنا لا أفهم"
+};
+
+let lastTranslation = "";
+let recognition = null;
+
+function swapLanguages() {
+  const from = document.getElementById("fromLang");
+  const to = document.getElementById("toLang");
+
+  const oldFrom = from.value;
+  from.value = to.value;
+  to.value = oldFrom;
+
+  const input = document.getElementById("translateInput");
+  const result = document.getElementById("translationResult");
+
+  input.value = result.textContent === ""
+    ? input.value
+    : result.textContent;
+
+  result.style.display = "none";
+  lastTranslation = "";
+}
+
+function localTranslate(text, from, to) {
+  const key = text.trim().toLowerCase();
+
+  if (from === "ar" && to === "en") {
+    return dictionary[key] || null;
+  }
+
+  if (from === "en" && to === "ar") {
+    return dictionary[key] || null;
+  }
+
+  return null;
+}
+
+async function translateText() {
+  const input = document.getElementById("translateInput");
+  const resultBox = document.getElementById("translationResult");
+  const status = document.getElementById("translatorStatus");
+  const button = document.getElementById("translateButton");
+
+  const text = input.value.trim();
+  const from = document.getElementById("fromLang").value;
+  const to = document.getElementById("toLang").value;
+
+  if (!text) {
+    alert("اكتب النص الذي تريد ترجمته أولاً.");
+    return;
+  }
+
+  resultBox.style.display = "block";
+  resultBox.textContent = "جاري الترجمة...";
+  button.disabled = true;
+
+  try {
+    if (navigator.onLine) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+          action: "translate",
+          text,
+          from,
+          to
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.reply) {
+        throw new Error(data.details || data.error ||
+          "تعذرت الترجمة");
+      }
+
+      lastTranslation = data.reply;
+      resultBox.textContent = lastTranslation;
+      status.textContent = "🌐 ترجمة بالإنترنت — النطق متاح";
+    } else {
+      const translated = localTranslate(text, from, to);
+
+      if (!translated) {
+        throw new Error(
+          "هذه العبارة غير موجودة في القاموس المحلي. اتصل بالإنترنت للترجمة."
+        );
+      }
+
+      lastTranslation = translated;
+      resultBox.textContent = translated;
+      status.textContent = "📴 ترجمة محلية بدون نطق";
+    }
+
+  } catch(error) {
+    if (!navigator.onLine) {
+      const translated = localTranslate(text, from, to);
+
+      if (translated) {
+        lastTranslation = translated;
+        resultBox.textContent = translated;
+        status.textContent = "📴 ترجمة محلية بدون نطق";
+      } else {
+        resultBox.textContent = error.message;
+        status.textContent = "📴 غير متصل بالإنترنت";
+      }
+    } else {
+      resultBox.textContent = error.message;
+      status.textContent = "حدثت مشكلة في الترجمة";
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function startVoice() {
+  if (!navigator.onLine) {
+    alert("الميكروفون يحتاج إلى الإنترنت في هذه النسخة.");
+    return;
+  }
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("المتصفح لا يدعم التعرف على الصوت. استخدم Chrome.");
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+
+  const lang = document.getElementById("fromLang").value;
+  recognition.lang = lang === "ar" ? "ar-EG" : "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onresult = function(event) {
+    document.getElementById("translateInput").value =
+      event.results[0][0].transcript;
+  };
+
+  recognition.onerror = function() {
+    alert("لم نتمكن من سماع الصوت. حاول مرة أخرى.");
+  };
+
+  recognition.start();
+}
+
+function speakTranslation() {
+  if (!navigator.onLine) {
+    alert("النطق الصوتي متاح عند الاتصال بالإنترنت فقط.");
+    return;
+  }
+
+  if (!lastTranslation) {
+    alert("ترجم النص أولاً.");
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    alert("المتصفح لا يدعم النطق الصوتي.");
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(lastTranslation);
+  const lang = document.getElementById("toLang").value;
+
+  utterance.lang = lang === "ar" ? "ar-EG" : "en-US";
+  utterance.rate = 0.9;
+
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utterance);
+}
+
+function copyTranslation() {
+  if (!lastTranslation) {
+    alert("لا توجد ترجمة لنسخها.");
+    return;
+  }
+
+  navigator.clipboard.writeText(lastTranslation)
+    .then(() => alert("تم نسخ الترجمة بنجاح"))
+    .catch(() => alert("تعذر النسخ."));
+}
+
+function clearTranslation() {
+  document.getElementById("translateInput").value = "";
+  document.getElementById("translationResult").textContent = "";
+  document.getElementById("translationResult").style.display = "none";
+  document.getElementById("translatorStatus").textContent = "";
+  lastTranslation = "";
+}
+
+window.addEventListener("online", () => {
+  document.getElementById("translatorStatus").textContent =
+    "🌐 عاد الاتصال بالإنترنت";
+});
+
+window.addEventListener("offline", () => {
+  document.getElementById("translatorStatus").textContent =
+    "📴 أنت الآن بدون إنترنت";
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("SW:", error));
+  });
+}
 </script>
 
 </body>
 </html>
-```
