@@ -13,7 +13,7 @@
   "dir": "rtl",
   "icons": [
   {
-    "src": "./icon.svg",
+    "src": "https://domadaher-hue.github.io/prav-ai/icon.svg",
     "sizes": "any",
     "type": "image/svg+xml",
     "purpose": "any"
