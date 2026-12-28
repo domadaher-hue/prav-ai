@@ -53,6 +53,152 @@ select option{color:#fff;background:#17131e}.swap{flex:0 0 42px;height:42px;bord
 .hidden{display:none!important}
 #ventQuestion{resize:none;min-height:45px;max-height:130px;padding:11px 10px;line-height:1.6;flex:1}
 @media(max-width:520px){.shell{width:94%;padding-top:18px}.brand h1{font-size:20px}.online{font-size:10px;padding:8px 9px}.chat{height:54vh;padding:15px}.message{max-width:94%}.teacher-head{padding:18px}.translator{padding:17px}.composer{gap:6px;padding:6px}.send,.attach{flex-basis:40px;height:40px}}
+/* PRAV AI - BLACK & NEON PINK DESIGN */
+:root{
+ --pink:#ff1493;
+ --pink2:#ff69b4;
+ --glass:rgba(255,255,255,.055);
+ --line:rgba(255,20,147,.35);
+ --muted:#c9b8cc;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+ radial-gradient(ellipse at 75% 15%,rgba(255,20,147,.18),transparent 35%),
+ radial-gradient(ellipse at 10% 85%,rgba(180,0,120,.12),transparent 35%),
+ #050407!important;
+ color:white!important;
+}
+.shell{max-width:1180px!important}
+header{
+ padding:16px!important;
+ border:1px solid var(--line)!important;
+ border-radius:24px!important;
+ background:rgba(18,10,22,.8)!important;
+ box-shadow:0 0 28px rgba(255,20,147,.12)!important;
+ backdrop-filter:blur(18px);
+}
+.brand-icon{
+ background:linear-gradient(145deg,#ff1493,#8c176a)!important;
+ box-shadow:0 0 22px rgba(255,20,147,.55);
+}
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ background:transparent!important;
+}
+.tab{
+ border:1px solid var(--line)!important;
+ border-radius:15px!important;
+ background:rgba(255,20,147,.06)!important;
+ color:white!important;
+ padding:13px 5px!important;
+}
+.tab.active{
+ background:linear-gradient(135deg,#ff1493,#a90070)!important;
+ box-shadow:0 0 18px rgba(255,20,147,.3);
+}
+.panel{
+ border:1px solid var(--line)!important;
+ border-radius:28px!important;
+ background:linear-gradient(145deg,rgba(30,17,34,.85),rgba(8,7,12,.95))!important;
+ box-shadow:0 18px 55px rgba(0,0,0,.35),0 0 24px rgba(255,20,147,.08)!important;
+ backdrop-filter:blur(18px);
+ padding:22px!important;
+}
+.teacher-head{
+ position:relative;
+ overflow:hidden;
+ min-height:240px;
+ padding:35px!important;
+ border:1px solid var(--line)!important;
+ border-radius:25px!important;
+ background:
+ radial-gradient(circle at 20% 50%,rgba(255,20,147,.2),transparent 35%),
+ linear-gradient(110deg,#100812,#26091f)!important;
+}
+.teacher-head:after{
+ content:"🤖";
+ position:absolute;
+ left:5%;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:clamp(100px,15vw,180px);
+ filter:drop-shadow(0 0 22px #ff1493);
+}
+.teacher-head h2{
+ font-size:clamp(25px,4vw,40px)!important;
+ max-width:65%;
+}
+.teacher-head p{
+ max-width:60%;
+ color:#e8cde1!important;
+ line-height:1.9;
+}
+.chat{
+ border-color:rgba(255,20,147,.2)!important;
+ background:rgba(0,0,0,.2)!important;
+ border-radius:22px!important;
+}
+.composer{
+ border:1px solid rgba(255,20,147,.5)!important;
+ border-radius:28px!important;
+ background:rgba(15,9,19,.95)!important;
+ box-shadow:0 0 20px rgba(255,20,147,.12);
+ padding:10px!important;
+}
+.send,.primary{
+ background:linear-gradient(135deg,#ff1493,#b00075)!important;
+ border:1px solid #ff70c2!important;
+ box-shadow:0 0 18px rgba(255,20,147,.3);
+}
+.attach,.action-btn,.swap{
+ border:1px solid var(--line)!important;
+ background:rgba(255,20,147,.1)!important;
+ color:#ffd9ef!important;
+ border-radius:14px!important;
+}
+.select-box,.result{
+ border-color:var(--line)!important;
+ background:rgba(5,4,8,.7)!important;
+}
+input,textarea,select{
+ color:white!important;
+}
+input::placeholder,textarea::placeholder{
+ color:#b9a5b5!important;
+}
+.message .bubble{
+ border:1px solid rgba(255,20,147,.2);
+ border-radius:18px!important;
+}
+footer{color:#c9a8c0!important}
+.creator-watermark{color:#d7b8d0!important}
+
+@media(max-width:600px){
+ .shell{width:94%!important}
+ .panel{padding:13px!important}
+ .teacher-head{
+  min-height:190px;
+  padding:22px!important;
+ }
+ .teacher-head:after{
+  font-size:85px;
+  left:1%;
+  opacity:.75;
+ }
+ .teacher-head h2{
+  font-size:23px!important;
+  max-width:72%;
+ }
+ .teacher-head p{
+  font-size:13px;
+  max-width:72%;
+ }
+ .tabs{gap:5px}
+ .tab{font-size:12px!important}
+  }
 </style>
 </head>
 <body>
