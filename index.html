@@ -783,9 +783,13 @@ try{
   <div id="prav-auth-card">
    <div style="font-size:42px;color:#ff1493">✦</div><h2>PRAV AI</h2><p>سجّل دخولك أو أنشئ حسابًا جديدًا للمتابعة.</p>
    <form id="prav-auth-form">
-    <input id="prav-auth-email" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
-    <input id="prav-auth-password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password" minlength="6" required>
-    <button id="prav-auth-submit" type="submit">تسجيل الدخول</button>
+    <input id="prav-auth-name" type="text" placeholder="الاسم بالكامل" autocomplete="name" maxlength="80" style="display:none">
+
+<input id="prav-auth-email" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
+
+<input id="prav-auth-password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password" minlength="6" required>
+
+<button id="prav-auth-submit" type="submit">تسجيل الدخول</button>
    </form>
    <button id="prav-auth-switch" class="secondary" type="button">ليس لديك حساب؟ إنشاء حساب</button>
    <div id="prav-auth-message" role="status"></div>
