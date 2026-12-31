@@ -485,7 +485,8 @@ try{
    const instructions=room==='planner'?'أنت مساعد تخطيط مذاكرة للطلاب في مصر. اسأل عن المواد والوقت المتاح عند الحاجة، ثم قدم جدولًا عمليًا واضحًا.':
     room==='curriculum'?'أنت مدرس متخصص في المناهج المصرية لكل المراحل. اشرح ببساطة وبالتفصيل المناسب، ولا تخترع معلومات عن المنهج إذا لم تكن متأكدًا.':
     'أنت مساعد متخصص في البكالوريا المصرية. اشرح النظام والمسارات والمواد والمذاكرة بدقة، ووضح أي معلومة غير مؤكدة.';
-   const token=localStorage.getItem('prav_auth_token');if(!token)throw new Error('سجّل الدخول أولاً.');\n   const res=await fetch('https://prav-ai-api-new.domadaher.workers.dev/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({stage:'التعليم المصري',grade:'حسب سؤال الطالب',subject:roomNames[room],question:instructions+'\\n\\nسياق المحادثة:\\n'+context})});
+   const token=localStorage.getItem('prav_auth_token');if(!token)throw new Error('سجّل الدخول أولاً.');
+   const res=await fetch('https://prav-ai-api-new.domadaher.workers.dev/api/ai/chat',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({stage:'التعليم المصري',grade:'حسب سؤال الطالب',subject:roomNames[room],question:instructions+'\\n\\nسياق المحادثة:\\n'+context})});
    const data=await res.json();if(!res.ok||!data.reply)throw new Error(data.error||'تعذر الحصول على رد من الخادم.');
    wait.textContent=data.reply;history.push({role:'assistant',text:data.reply});
   }catch(err){wait.textContent='حصلت مشكلة في الاتصال: '+err.message;history.push({role:'assistant',text:wait.textContent});}
