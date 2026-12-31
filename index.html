@@ -138,6 +138,89 @@ body{background-color:#07050d;background-image:radial-gradient(ellipse at 12% 8%
 @media(prefers-reduced-motion:no-preference){.prav-nav button,.prav-card,#prav-app-content button,.prav-extra-btn{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}}
 
 </style>
+
+<style id="prav-liquid-glass-redesign">
+/* PRAV AI — complete Liquid Glass redesign */
+:root{--lg-pink:#ff4eb8;--lg-violet:#9c7bff;--lg-blue:#69cfff;--lg-cyan:#70f0ec;--lg-white:rgba(255,255,255,.9);--lg-glass:rgba(255,255,255,.075);--lg-stroke:rgba(255,255,255,.17)}
+html{background:#070711}
+body{min-height:100vh;color:#f8f5ff;background:radial-gradient(ellipse at 75% 5%,rgba(156,123,255,.2),transparent 35%),radial-gradient(ellipse at 12% 35%,rgba(255,78,184,.17),transparent 32%),radial-gradient(ellipse at 75% 95%,rgba(105,207,255,.12),transparent 38%),#070711!important;background-attachment:fixed!important}
+#prav-layout{width:min(1720px,100%);grid-template-columns:292px minmax(0,1fr);gap:20px;padding:20px}
+#prav-sidebar{top:20px;height:calc(100vh - 40px);min-height:650px;padding:20px 15px;border:1px solid var(--lg-stroke)!important;border-radius:34px!important;background:linear-gradient(155deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 55%,rgba(150,110,255,.055))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 25px 70px rgba(0,0,0,.38),0 0 55px rgba(156,123,255,.1)!important;backdrop-filter:blur(36px) saturate(180%)!important;-webkit-backdrop-filter:blur(36px) saturate(180%)!important}
+.prav-logo{padding:12px 5px 23px;margin-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)!important}
+.prav-logo-mark{font-size:39px;color:#f6a7ff;filter:drop-shadow(0 0 16px rgba(255,78,184,.65))}
+.prav-logo h1{font-size:32px;letter-spacing:1.5px;color:#fff}.prav-logo h1 span{background:linear-gradient(110deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prav-logo small{color:rgba(255,255,255,.55);letter-spacing:1.8px}
+.prav-nav{gap:8px}
+.prav-nav button{min-height:48px;padding:11px 14px;border:1px solid transparent!important;border-radius:17px!important;background:rgba(255,255,255,.025)!important;color:rgba(255,255,255,.78)!important;transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.prav-nav button .ico{width:30px;color:#c7aaff!important;font-size:21px}
+.prav-nav button:hover{transform:translateX(-3px);background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 #ffffff20!important}
+.prav-nav button.active{background:linear-gradient(110deg,rgba(255,78,184,.25),rgba(156,123,255,.2),rgba(105,207,255,.12))!important;border-color:rgba(255,255,255,.23)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 25px rgba(156,123,255,.13)!important;color:#fff!important}
+.prav-nav button.active .ico{color:#fff!important}
+.prav-sidebar-bottom{border:1px solid rgba(255,255,255,.14)!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(255,78,184,.1),rgba(156,123,255,.1),rgba(105,207,255,.07))!important;color:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #ffffff20!important}
+.prav-sidebar-bottom strong{color:#fff}.prav-sidebar-bottom span{color:#ff83ca}
+#prav-main{gap:22px}
+.prav-topbar{height:70px;gap:12px}
+.prav-pill{border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;background:rgba(255,255,255,.065)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.19),0 10px 30px #0002!important;backdrop-filter:blur(26px) saturate(170%)!important;-webkit-backdrop-filter:blur(26px) saturate(170%)!important}
+.prav-user{line-height:1.55;color:rgba(255,255,255,.65)}.prav-user b{font-size:17px;background:linear-gradient(100deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prav-country{color:rgba(255,255,255,.8)}
+.prav-hero{min-height:410px;padding:20px 24px;border:1px solid rgba(255,255,255,.16)!important;border-radius:38px!important;background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 60%,rgba(156,123,255,.07))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 25px 65px rgba(0,0,0,.25)!important;backdrop-filter:blur(28px) saturate(160%)!important}
+.prav-hero:before{background:radial-gradient(ellipse at 25% 55%,rgba(255,78,184,.17),transparent 42%),radial-gradient(ellipse at 75% 25%,rgba(105,207,255,.12),transparent 40%)}
+.prav-robot-wrap{height:385px}.prav-robot{filter:drop-shadow(0 18px 32px rgba(156,123,255,.24)) drop-shadow(0 0 22px rgba(255,78,184,.2))}
+.prav-robot-wrap:after{background:linear-gradient(90deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));filter:blur(45px);opacity:.4}
+.prav-hero-copy h2{font-size:clamp(48px,6vw,86px);background:linear-gradient(105deg,#fff 5%,#ffc0e7 42%,#bba7ff 72%,#8edfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prav-hero-copy h2 span{color:transparent;background:linear-gradient(100deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text}
+.prav-hero-copy h3{color:#fff;font-weight:850}.prav-hero-copy p{color:rgba(255,255,255,.7)}
+.prav-tagline{border:1px solid rgba(255,255,255,.2)!important;border-radius:18px!important;background:rgba(255,255,255,.075)!important;color:#fff;box-shadow:inset 0 1px 0 #ffffff25,0 12px 30px #0002!important;backdrop-filter:blur(20px)}
+.prav-sparkles{background:linear-gradient(130deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.prav-cards{gap:17px}
+.prav-card{min-height:158px;padding:22px 18px;border:1px solid rgba(255,255,255,.16)!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 65%,rgba(156,123,255,.055))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 16px 40px rgba(0,0,0,.22)!important;backdrop-filter:blur(25px) saturate(165%)!important;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important}
+.prav-card:hover{transform:translateY(-6px) scale(1.012);border-color:rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 #ffffff2b,0 22px 48px rgba(0,0,0,.3),0 0 30px rgba(156,123,255,.12)!important}
+.prav-card .card-icon{font-size:40px;background:linear-gradient(135deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 10px rgba(156,123,255,.22))}
+.prav-card strong{font-size:20px;color:#fff}.prav-card small{color:rgba(255,255,255,.58)}
+.prav-card .card-arrow{border:1px solid rgba(255,255,255,.2)!important;background:linear-gradient(135deg,rgba(255,78,184,.2),rgba(156,123,255,.2))!important;backdrop-filter:blur(12px)}
+.prav-chat-intro{border:1px solid rgba(255,255,255,.16)!important;border-radius:26px!important;background:linear-gradient(120deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;box-shadow:inset 0 1px 0 #ffffff20,0 14px 35px #0002!important;backdrop-filter:blur(26px)}
+.prav-chat-intro .mini-bot{border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 0 22px rgba(156,123,255,.22)!important}
+.prav-chat-intro strong{color:#fff}.prav-chat-intro p{color:rgba(255,255,255,.62)}
+#prav-app-content .panel,.prav-extra{border:1px solid rgba(255,255,255,.16)!important;border-radius:30px!important;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025) 68%,rgba(156,123,255,.045))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 22px 55px rgba(0,0,0,.24)!important;backdrop-filter:blur(30px) saturate(165%)!important}
+#prav-app-content .chat,.prav-extra-chat{border:1px solid rgba(255,255,255,.1)!important;border-radius:23px!important;background:rgba(5,5,15,.35)!important}
+#prav-app-content .composer{border:1px solid rgba(255,255,255,.2)!important;border-radius:26px!important;background:rgba(255,255,255,.075)!important;box-shadow:inset 0 1px 0 #ffffff20,0 10px 28px #0002!important}
+#prav-app-content .send,#prav-app-content .primary,.prav-extra-btn{border:1px solid rgba(255,255,255,.22)!important;border-radius:16px!important;background:linear-gradient(120deg,#f34bad,#a77aff 58%,#62cfff)!important;box-shadow:0 8px 25px rgba(156,123,255,.2)!important}
+#prav-app-content .attach,#prav-app-content .action-btn,#prav-app-content .swap{border:1px solid rgba(255,255,255,.17)!important;border-radius:15px!important;background:rgba(255,255,255,.07)!important;color:#fff!important}
+#prav-app-content input,#prav-app-content textarea,#prav-app-content select,.prav-extra-compose textarea,.prav-form-grid select,.prav-form-grid input,.prav-settings-row select{border:1px solid rgba(255,255,255,.16)!important;border-radius:16px!important;background:rgba(5,5,15,.42)!important;color:#fff!important}
+#prav-app-content input::placeholder,#prav-app-content textarea::placeholder{color:rgba(255,255,255,.42)!important}
+.prav-extra h2{color:#fff}.prav-extra .sub{color:rgba(255,255,255,.58)}
+.prav-extra-msg.user{border:1px solid rgba(255,78,184,.25)!important;background:linear-gradient(120deg,rgba(255,78,184,.16),rgba(156,123,255,.12))!important}
+.prav-extra-msg.ai{border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.055)!important}
+.prav-footer{border-top:1px solid rgba(255,255,255,.12)!important;color:rgba(255,255,255,.48)}
+#prav-owner-open{border:1px solid rgba(255,255,255,.23)!important;border-radius:16px!important;background:linear-gradient(110deg,rgba(255,78,184,.2),rgba(156,123,255,.2),rgba(105,207,255,.13))!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff24,0 8px 25px #0002!important;backdrop-filter:blur(20px)!important}
+#prav-owner-modal{background:rgba(5,5,14,.78)!important;backdrop-filter:blur(28px)!important}
+#prav-owner-modal section{border:1px solid rgba(255,255,255,.2)!important;border-radius:30px!important;background:linear-gradient(145deg,rgba(35,27,54,.94),rgba(10,10,22,.94))!important;box-shadow:0 30px 90px #0008!important}
+#prav-owner-modal h2{background:linear-gradient(100deg,var(--lg-pink),var(--lg-violet),var(--lg-blue));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#prav-owner-modal button{border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;background:linear-gradient(110deg,var(--lg-pink),var(--lg-violet))!important;color:#fff!important}
+@media(max-width:1050px){#prav-layout{grid-template-columns:245px minmax(0,1fr);padding:13px;gap:14px}.prav-hero{padding:14px}.prav-card{min-height:140px}}
+@media(max-width:760px){
+#prav-layout{display:flex;flex-direction:column;padding:10px;gap:12px}
+#prav-sidebar{position:relative;top:auto;height:auto;min-height:0;margin:0;padding:12px;border-radius:25px!important}
+.prav-logo{display:flex;align-items:center;justify-content:center;gap:9px;padding:2px 0 10px;margin-bottom:9px}
+.prav-logo-mark{display:block;font-size:22px}.prav-logo h1{font-size:23px;margin:0}.prav-logo small{font-size:9px;letter-spacing:1px}
+.prav-nav{display:flex;overflow-x:auto;gap:7px;padding:2px 1px 5px;scrollbar-width:none}.prav-nav::-webkit-scrollbar{display:none}
+.prav-nav button{flex:0 0 auto;min-height:42px;padding:8px 12px;font-size:12px;border-radius:14px!important}
+.prav-nav button .ico{font-size:17px;width:auto}
+.prav-sidebar-bottom{display:none}
+#prav-main{gap:13px}.prav-topbar{height:auto;min-height:48px;gap:7px}.prav-pill{padding:9px 12px;border-radius:17px!important;font-size:12px}
+.prav-user{font-size:11px}.prav-user b{font-size:13px}
+.prav-hero{grid-template-columns:1fr;min-height:0;padding:14px 10px 4px;border-radius:28px!important;gap:0}
+.prav-hero-copy{grid-row:1;text-align:center;padding:12px 6px 0}.prav-hero-copy h2{font-size:clamp(42px,12vw,62px);text-align:center}.prav-hero-copy h3{font-size:24px}.prav-hero-copy p{font-size:14px;margin-bottom:15px}
+.prav-robot-wrap{grid-row:2;height:255px}.prav-robot{max-height:255px}
+.prav-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prav-card{min-height:126px;padding:14px 8px;border-radius:21px!important}.prav-card .card-icon{font-size:32px}.prav-card strong{font-size:15px}.prav-card small{font-size:11px}
+.prav-chat-intro{border-radius:20px!important;padding:10px}.prav-chat-intro .mini-bot{width:46px;height:46px}
+#prav-app-content .panel,.prav-extra{padding:13px!important;border-radius:23px!important}
+.prav-footer{font-size:10px;flex-wrap:wrap}
+}
+@media(max-width:390px){.prav-topbar .prav-country{display:none}.prav-robot-wrap{height:225px}.prav-robot{max-height:225px}}
+@media(prefers-reduced-motion:no-preference){.prav-card,.prav-nav button,.prav-pill{transition:all .25s ease} .prav-hero,.prav-card{animation:lg-rise .65s both}@keyframes lg-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+
 </head>
 <body>
 <div id="prav-loader" style="min-height:100vh;display:grid;place-items:center;color:#ff69b4;font-size:20px">جاري تشغيل PRAV AI…</div>
