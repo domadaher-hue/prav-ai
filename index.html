@@ -630,7 +630,7 @@ try{
  async function pravOpenOwner(){
   const token=localStorage.getItem('prav_auth_token');
   if(!token){alert('سجّل الدخول أولاً.');return;}
-  const api='https://prav-ai-api-new.domawaher.workers.dev';
+  const api='https://prav-ai-api-new.domadaher.workers.dev';
   const request=async(path,body)=>{const res=await fetch(api+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:body?JSON.stringify(body):undefined});let data={};try{data=await res.json()}catch(e){}if(!res.ok||data.success===false)throw new Error(data.error||data.message||'تعذر تنفيذ الطلب');return data;};
   try{await request('/owner/me');}catch(e){alert(e.message);return;}
   let root=document.getElementById('prav-owner-dashboard');
