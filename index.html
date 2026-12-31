@@ -810,7 +810,40 @@ try{
   function showMode(){const registering=mode==='register';nameInput.hidden=false;nameInput.removeAttribute('hidden');nameInput.style.setProperty('display','block','important');nameInput.style.setProperty('visibility','visible','important');nameInput.style.setProperty('opacity','1','important');nameInput.style.setProperty('height','52px','important');nameInput.style.setProperty('pointer-events','auto','important');nameInput.required=registering;nameInput.placeholder=registering?'اكتب اسمك بالكامل':'اكتب اسمك (اختياري)';submit.textContent=registering?'إنشاء الحساب':'تسجيل الدخول';swap.textContent=registering?'لديك حساب بالفعل؟ تسجيل الدخول':'ليس لديك حساب؟ إنشاء حساب';password.autocomplete=registering?'new-password':'current-password';}
   swap.addEventListener('click',()=>{mode=mode==='login'?'register':'login';message.textContent='';showMode();});
   async function request(path,body,token){const headers={'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;const res=await fetch(API+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});let data={};try{data=await res.json()}catch(e){}if(!res.ok||data.success===false)throw new Error(data.error||data.message||'حدث خطأ. حاول مرة أخرى.');return data;}
-  function enter(data){if(data.token)localStorage.setItem('prav_auth_token',data.token);const user=data.user||{};screen.remove();const top=document.querySelector('.prav-topbar')||document.querySelector('#prav-main');if(top&&!document.getElementById('prav-auth-user')){const box=document.createElement('div');box.id='prav-auth-user';box.innerHTML='<span style="color:#ff9dce;font-size:13px">حساب: '+String(user.name||user.phone||'مستخدم').replace(/[&<>"']/g,'')+'</span><button type="button" id="prav-auth-logout">تسجيل الخروج</button>';top.appendChild(box);document.getElementById('prav-auth-logout').onclick=async()=>{const t=localStorage.getItem('prav_auth_token');try{await request('/auth/logout',{},t)}catch(e){}localStorage.removeItem('prav_auth_token');location.reload();};}}
+  function enter(data){
+   if(data.token)localStorage.setItem('prav_auth_token',data.token);
+   const user=data.user||{};
+   screen.remove();
+   const top=document.querySelector('.prav-topbar')||document.querySelector('#prav-main');
+   if(top&&!document.getElementById('prav-auth-user')){
+    const box=document.createElement('div');box.id='prav-auth-user';
+    box.innerHTML='<span id="prav-auth-label" style="color:#ff9dce;font-size:13px">حساب: '+String(user.name||user.phone||'مستخدم').replace(/[&<>"']/g,'')+'</span><button type="button" id="prav-auth-profile">الملف الشخصي</button><button type="button" id="prav-auth-logout">تسجيل الخروج</button>';
+    top.appendChild(box);
+    document.getElementById('prav-auth-logout').onclick=async()=>{const t=localStorage.getItem('prav_auth_token');try{await request('/auth/logout',{},t)}catch(e){}localStorage.removeItem('prav_auth_token');location.reload();};
+    document.getElementById('prav-auth-profile').onclick=()=>{
+     if(document.getElementById('prav-profile-modal'))return;
+     const modal=document.createElement('div');modal.id='prav-profile-modal';
+     modal.style.cssText='position:fixed;inset:0;z-index:999998;background:#030206eF;backdrop-filter:blur(14px);display:grid;place-items:center;padding:16px;direction:rtl';
+     modal.innerHTML='<section style="width:min(440px,100%);max-height:92vh;overflow:auto;padding:22px;border:1px solid #ff149377;border-radius:22px;background:linear-gradient(145deg,#211020,#09070d);color:white;box-shadow:0 0 40px #ff149333"><h2 style="color:#ff69b4;margin:0 0 8px">الملف الشخصي</h2><p style="color:#d9c5d3;font-size:13px">عدّل بيانات حسابك بأمان.</p><form id="prav-profile-form"><label>الاسم</label><input id="prav-profile-name" required maxlength="80" style="display:block;width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ff149366;border-radius:12px;background:#100b13;color:white"><label>رقم الهاتف</label><input id="prav-profile-phone" type="tel" required style="display:block;width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ff149366;border-radius:12px;background:#100b13;color:white"><label>كلمة المرور الحالية للتأكيد</label><input id="prav-profile-current" type="password" required autocomplete="current-password" style="display:block;width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ff149366;border-radius:12px;background:#100b13;color:white"><label>كلمة مرور جديدة (اختياري)</label><input id="prav-profile-new" type="password" minlength="8" autocomplete="new-password" placeholder="اتركها فارغة إذا لا تريد تغييرها" style="display:block;width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ff149366;border-radius:12px;background:#100b13;color:white"><div id="prav-profile-message" style="min-height:22px;color:#ff9dce;font-size:13px"></div><button type="submit" style="width:100%;padding:12px;border:0;border-radius:12px;background:#ff1493;color:white;font-weight:bold">حفظ التعديلات</button><button type="button" id="prav-profile-delete" style="width:100%;padding:11px;margin-top:9px;border:1px solid #ff526e;border-radius:12px;background:#32101a;color:#ffdce2">حذف الحساب</button><button type="button" id="prav-profile-close" style="width:100%;padding:11px;margin-top:9px;border:1px solid #ffffff33;border-radius:12px;background:#211321;color:white">إغلاق</button></form></section>';
+     document.body.appendChild(modal);
+     const byId=id=>document.getElementById(id);
+     byId('prav-profile-name').value=user.name||'';
+     byId('prav-profile-phone').value=user.phone||'';
+     byId('prav-profile-close').onclick=()=>modal.remove();
+     byId('prav-profile-form').onsubmit=async e=>{
+      e.preventDefault();const btn=byId('prav-profile-form').querySelector('button[type=submit]');btn.disabled=true;byId('prav-profile-message').textContent='جارٍ حفظ التعديلات...';
+      try{const updated=await request('/auth/profile',{name:byId('prav-profile-name').value.trim(),phone:byId('prav-profile-phone').value.trim(),currentPassword:byId('prav-profile-current').value,newPassword:byId('prav-profile-new').value},localStorage.getItem('prav_auth_token'));user.name=updated.user.name;user.phone=updated.user.phone;byId('prav-auth-label').textContent='حساب: '+user.name;byId('prav-profile-message').textContent='تم حفظ بيانات الحساب بنجاح.';byId('prav-profile-current').value='';byId('prav-profile-new').value='';}
+      catch(err){byId('prav-profile-message').textContent=err.message||'تعذر حفظ التعديلات.';}finally{btn.disabled=false;}
+     };
+     byId('prav-profile-delete').onclick=async()=>{
+      if(!confirm('هل أنت متأكد من حذف حسابك نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.'))return;
+      const password=prompt('اكتب كلمة المرور الحالية لتأكيد حذف الحساب:');if(password===null)return;
+      try{await request('/auth/delete',{password},localStorage.getItem('prav_auth_token'));localStorage.removeItem('prav_auth_token');alert('تم حذف الحساب.');location.reload();}
+      catch(err){byId('prav-profile-message').textContent=err.message||'تعذر حذف الحساب.';}
+     };
+    };
+   }
+  }
   form.addEventListener('submit',async e=>{e.preventDefault();const mail=email.value.trim().toLowerCase(),pass=password.value,name=nameInput.value.trim();if(!mail||pass.length<8){message.textContent='اكتب رقم هاتف صحيحًا وكلمة مرور من 8 أحرف على الأقل.';return;}if(mode==='register'&&name.length<2){message.textContent='اكتب اسمك بالكامل.';nameInput.focus();return;}submit.disabled=true;message.textContent='جارٍ الاتصال...';try{const body=mode==='register'?{name,phone:mail,password:pass}:{phone:mail,password:pass};const data=await request(mode==='login'?'/auth/login':'/auth/register',body);if(!data.token)throw new Error('لم يصل رمز الدخول من الخادم.');enter(data);}catch(err){message.textContent=err.message||'تعذر الاتصال بالخادم.';}finally{submit.disabled=false;}});
   (async()=>{const token=localStorage.getItem('prav_auth_token');if(!token)return;try{const data=await request('/auth/me',null,token);enter(data);}catch(e){localStorage.removeItem('prav_auth_token');}})();
   showMode();
