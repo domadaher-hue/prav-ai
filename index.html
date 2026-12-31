@@ -822,6 +822,44 @@ try{
     const box=document.createElement('div');box.id='prav-auth-user';
     box.innerHTML='<span id="prav-auth-label" style="color:#ff9dce;font-size:13px">حساب: '+String(user.name||user.phone||'مستخدم').replace(/[&<>"']/g,'')+'</span><button type="button" id="prav-auth-profile">الملف الشخصي</button><button type="button" id="prav-auth-logout">تسجيل الخروج</button>';
     top.appendChild(box);
+    (async()=>{
+     try{
+      const token=localStorage.getItem('prav_auth_token');
+      await request('/owner/me',null,token);
+      const ownerBtn=document.createElement('button');
+      ownerBtn.type='button';ownerBtn.id='prav-owner-open';ownerBtn.textContent='لوحة المالك 👑';
+      ownerBtn.style.cssText='margin:5px;padding:9px 13px;border:1px solid #ff1493;border-radius:12px;background:#25101f;color:#ff9dce;font-weight:bold';
+      box.appendChild(ownerBtn);
+      ownerBtn.onclick=async()=>{
+       let modal=document.getElementById('prav-owner-modal');
+       if(modal){modal.remove();return;}
+       modal=document.createElement('div');modal.id='prav-owner-modal';
+       modal.style.cssText='position:fixed;inset:0;z-index:999999;background:#030206ed;backdrop-filter:blur(14px);padding:14px;overflow:auto;direction:rtl;color:white';
+       const panel=document.createElement('section');
+       panel.style.cssText='max-width:850px;margin:24px auto;padding:20px;border:1px solid #ff149377;border-radius:20px;background:#100b13';
+       const title=document.createElement('h2');title.textContent='لوحة المالك — PRAV AI 👑';title.style.color='#ff69b4';
+       const close=document.createElement('button');close.textContent='إغلاق';close.style.cssText='float:left;padding:8px 14px;border:0;border-radius:10px;background:#ff1493;color:white';close.onclick=()=>modal.remove();
+       const hint=document.createElement('p');hint.textContent='إدارة اشتراكات دميمو للمستخدمين. لا يتم تحصيل أي مدفوعات تلقائيًا حاليًا.';
+       const list=document.createElement('div');list.textContent='جارٍ تحميل المستخدمين...';
+       panel.append(title,close,hint,list);modal.appendChild(panel);document.body.appendChild(modal);
+       try{
+        const data=await request('/owner/subscriptions',null,token);
+        list.replaceChildren();
+        (data.users||[]).forEach(u=>{
+         const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff22';
+         const identity=document.createElement('div');identity.textContent=(u.name||'مستخدم')+' — '+(u.phone||'')+' (ID: '+u.user_id+')';
+         const status=document.createElement('select');status.style.cssText='padding:9px;border-radius:9px;background:#211321;color:white;border:1px solid #ff149366';
+         [['inactive','بدون اشتراك'],['active','نشط'],['cancelled','ملغي']].forEach(([v,label])=>{const o=document.createElement('option');o.value=v;o.textContent=label;status.appendChild(o)});status.value=u.status;
+         const expiry=document.createElement('input');expiry.type='date';expiry.value=u.expires_at?String(u.expires_at).slice(0,10):'';expiry.style.cssText='padding:8px;border-radius:9px;background:#211321;color:white;border:1px solid #ff149366';
+         const save=document.createElement('button');save.textContent='حفظ الاشتراك';save.style.cssText='padding:9px;border:0;border-radius:9px;background:#ff1493;color:white';
+         save.onclick=async()=>{save.disabled=true;try{await request('/owner/subscription',{userId:u.user_id,plan:'damimo',status:status.value,expiresAt:expiry.value||null},token);save.textContent='تم الحفظ ✓';}catch(err){alert(err.message)}finally{save.disabled=false}};
+         row.append(identity,status,expiry,save);list.appendChild(row);
+        });
+        if(!data.users||!data.users.length)list.textContent='لا يوجد مستخدمون حتى الآن.';
+       }catch(err){list.textContent='تعذر تحميل البيانات: '+err.message;}
+      };
+     }catch(e){}
+    })();
     document.getElementById('prav-auth-logout').onclick=async()=>{const t=localStorage.getItem('prav_auth_token');try{await request('/auth/logout',{},t)}catch(e){}localStorage.removeItem('prav_auth_token');location.reload();};
     document.getElementById('prav-auth-profile').onclick=()=>{
      if(document.getElementById('prav-profile-modal'))return;
