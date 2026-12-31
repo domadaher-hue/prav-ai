@@ -559,7 +559,7 @@ async function readTextFile(file){return await file.text()}
 async function askTeacher(){
  const input=document.getElementById("question"),button=document.getElementById("askButton");
  const question=input.value.trim();if(button.disabled)return;if(!question&&!selectedFiles.length)return;
- if(!navigator.onLine){addMessage("bot","المدرس الذكي ورفع الملفات يحتاجان إلى اتصال بالإنترنت.");return}
+ if(!navigator.onLine && !(window.PravNative && window.PravNative.isModelReady())){addMessage("bot","المدرس الذكي يحتاج إلى اتصال بالإنترنت أو تنزيل النموذج المحلي أولاً.");return}
  button.disabled=true;document.getElementById("attachButton").disabled=true;
  let userLabel=question;
  if(selectedFiles.length)userLabel+=(userLabel?"\n":"")+"📎 "+selectedFiles.map(f=>f.name).join("، ");
@@ -612,7 +612,7 @@ function addVentMessage(role,text){const chat=document.getElementById("ventChat"
 function restoreVentHistory(){if(ventHistory.length){const w=document.getElementById("ventWelcome");if(w)w.remove();ventHistory.forEach(m=>addVentMessage(m.role==="user"?"user":"bot",m.text))}}
 async function sendVent(){
  const input=document.getElementById("ventQuestion"),button=document.getElementById("ventSendButton"),question=input.value.trim();
- if(!question||button.disabled)return;if(!navigator.onLine){addVentMessage("bot","الفضفضة محتاجة إنترنت حاليًا. أول ما الاتصال يرجع ابعتلي تاني.");return}
+ if(!question||button.disabled)return;if(!navigator.onLine && !(window.PravNative && window.PravNative.isModelReady())){addVentMessage("bot","الفضفضة محتاجة إنترنت أو تنزيل النموذج المحلي أولاً.");return}
  button.disabled=true;addVentMessage("user",question);ventHistory.push({role:"user",text:question});saveVentHistory();input.value="";input.style.height="45px";
  const typing=addVentMessage("bot","ثانية واحدة، أنا سامعك...");typing.querySelector(".bubble").classList.add("typing");
  try{
