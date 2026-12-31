@@ -1037,5 +1037,47 @@ try{
 }
 })();
 </script>
-</body>
+
+<script id="prav-pro-tools">
+(()=> {
+ const API='https://prav-ai-api-new.domahER.workers.dev'.replace('domahER','domaher');
+ const token=()=>localStorage.getItem('prav_auth_token');
+ const req=async(path,body)=>{const h={'Content-Type':'application/json'};if(token())h.Authorization='Bearer '+token();const r=await fetch(API+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'تعذر إتمام الطلب');return d;};
+ const css='position:fixed;inset:0;z-index:1000000;background:rgba(4,3,10,.88);backdrop-filter:blur(20px);display:grid;place-items:center;padding:16px;direction:rtl;color:#fff';
+ const modal=(title,body)=>{const el=document.createElement('div');el.style.cssText=css;const box=document.createElement('section');box.style.cssText='width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px;border:1px solid #ffffff35;border-radius:26px;background:linear-gradient(145deg,rgba(48,31,65,.97),rgba(10,8,18,.98));box-shadow:0 22px 65px #0009';const h=document.createElement('h2');h.textContent=title;h.style.cssText='margin:0 0 12px;color:#ff8ccc';const close=document.createElement('button');close.textContent='إغلاق';close.style.cssText='float:left;padding:8px 14px;border:1px solid #ffffff30;border-radius:12px;background:#ffffff12;color:#fff';close.onclick=()=>el.remove();box.append(h,close,body);el.append(box);document.body.append(el);return el;};
+ const button=(label)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #ffffff3d;border-radius:15px;background:linear-gradient(120deg,#ff3ba9,#a66aff 60%,#4ccfff);color:#fff;font-weight:800;cursor:pointer';return b;};
+ async function openPro(){
+  if(!token()){alert('سجّل الدخول أولاً.');return;}
+  const d=await req('/api/account/subscription');
+  const body=document.createElement('div');const p=document.createElement('p');p.textContent=d.isPro?'اشتراك دميمو PRO نشط حتى '+(d.expiresAt||'غير محدد'):'دميمو PRO مقابل 50 جنيهًا شهريًا. التحويل اليدوي إلى 01069323268. لا يتم التفعيل إلا بعد مراجعة إثبات الدفع.';p.style.cssText='line-height:1.9;color:#eee';
+  body.append(p);
+  if(!d.isPro){const ref=document.createElement('input');ref.placeholder='رقم العملية (اختياري)';ref.style.cssText='width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff10;color:#fff';const file=document.createElement('input');file.type='file';file.accept='image/*';file.style.cssText='display:block;width:100%;margin:15px 0;color:#fff';const send=button('إرسال إثبات التحويل للمراجعة');const status=document.createElement('p');status.style.color='#ff9dce';send.onclick=async()=>{if(!file.files[0]){status.textContent='اختار صورة الإيصال أولاً.';return;}send.disabled=true;try{const f=file.files[0];if(f.size>2*1024*1024)throw new Error('حجم الصورة يجب ألا يتجاوز 2 ميجابايت.');const imageData=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});const result=await req('/api/subscription/proof',{imageData,contentType:f.type||'image/jpeg',reference:ref.value});status.textContent=result.message||'تم الإرسال للمراجعة.';}catch(e){status.textContent=e.message;}finally{send.disabled=false;}};body.append(ref,file,send,status);}
+  modal('دميمو PRO ✨',body);
+ }
+ async function openImage(){
+  if(!token()){alert('سجّل الدخول أولاً.');return;}
+  const d=await req('/api/account/subscription');if(!d.isPro){openPro();return;}
+  const body=document.createElement('div');const input=document.createElement('textarea');input.placeholder='اوصف الصورة بالتفصيل...';input.style.cssText='width:100%;min-height:110px;padding:13px;border-radius:14px;border:1px solid #ffffff33;background:#ffffff10;color:white';const go=button('إنشاء الصورة');const out=document.createElement('div');go.onclick=async()=>{go.disabled=true;out.textContent='دميمو بيجهز الصورة...';try{const result=await req('/api/ai/image',{prompt:input.value});const img=document.createElement('img');img.src=result.imageData;img.style.cssText='width:100%;border-radius:16px;margin-top:12px';out.replaceChildren(img);}catch(e){out.textContent=e.message;}finally{go.disabled=false;}};body.append(input,go,out);modal('إنشاء صورة مع دميمو 🎨',body);
+ }
+ async function openAnalyze(){
+  if(!token()){alert('سجّل الدخول أولاً.');return;}
+  const body=document.createElement('div');const file=document.createElement('input');file.type='file';file.accept='.pdf,.txt,.md,.csv,text/plain,application/pdf';file.style.cssText='display:block;width:100%;margin:15px 0;color:#fff';const go=button('تحليل الملف');const out=document.createElement('pre');out.style.cssText='white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere';go.onclick=async()=>{const f=file.files[0];if(!f){out.textContent='اختار ملفًا أولاً.';return;}go.disabled=true;out.textContent='جارٍ استخراج النص وتحليله...';try{let content='';if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){if(!window.pdfjsLib){const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.append(sc);await new Promise((ok,no)=>{sc.onload=ok;sc.onerror=no;});}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=Math.min(pdf.numPages,40);i++){const page=await pdf.getPage(i);const tc=await page.getTextContent();content+=tc.items.map(x=>x.str).join(' ')+'\n';if(content.length>18000)break;}}else content=await f.text();if(!content.trim())throw new Error('لم أستطع استخراج نص من الملف.');const result=await req('/api/ai/analyze',{fileName:f.name,text:content.slice(0,18000)});out.textContent=result.reply||'لا توجد نتيجة.';}catch(e){out.textContent=e.message;}finally{go.disabled=false;}};body.append(file,go,out);modal('تحليل الملفات 📄',body);
+ }
+ async function openProofs(){
+  const data=await req('/owner/payment-proofs');const body=document.createElement('div');if(!data.proofs?.length)body.textContent='لا توجد إثباتات دفع معلقة.';for(const p of data.proofs||[]){const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff22';const label=document.createElement('p');label.textContent=p.name+' — '+p.phone+' — '+p.amount+' جنيه — '+p.created_at;const img=document.createElement('img');img.src=p.image_data;img.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#000';const approve=button('موافقة وتفعيل 30 يومًا');approve.onclick=async()=>{approve.disabled=true;try{await req('/owner/payment-proof/approve',{proofId:p.id});row.remove();alert('تم تفعيل الاشتراك 30 يومًا.');}catch(e){alert(e.message);approve.disabled=false;}};row.append(label,img,approve);body.append(row);}modal('مراجعة إثباتات الدفع 👑',body);
+ }
+ function addButtons(){
+  if(!token()||document.getElementById('prav-pro-center-button'))return false;
+  const top=document.querySelector('.prav-topbar')||document.querySelector('#prav-main');if(!top)return false;
+  const wrap=document.createElement('div');wrap.id='prav-pro-center-button';wrap.style.cssText='display:flex;gap:7px;flex-wrap:wrap;align-items:center';
+  const pro=button('✨ PRO');pro.style.width='auto';pro.onclick=()=>openPro().catch(e=>alert(e.message));
+  const image=button('🎨 صورة');image.style.width='auto';image.onclick=()=>openImage().catch(e=>alert(e.message));
+  const analyze=button('📄 ملف');analyze.style.width='auto';analyze.onclick=()=>openAnalyze();
+  wrap.append(pro,image,analyze);top.append(wrap);
+  req('/owner/me').then(()=>{const owner=button('👑 إثباتات الدفع');owner.style.width='auto';owner.onclick=()=>openProofs().catch(e=>alert(e.message));wrap.append(owner);}).catch(()=>{});
+  return true;
+ }
+ const timer=setInterval(()=>{if(addButtons())clearInterval(timer);},700);setTimeout(()=>clearInterval(timer),60000);
+})();
+</script></body>
 </html>
