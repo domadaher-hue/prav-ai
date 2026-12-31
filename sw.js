@@ -1,4 +1,4 @@
-const CACHE_NAME = "prav-ai-v3";
+const CACHE_NAME = "prav-ai-v4";
 
 const FILES_TO_CACHE = [
   "./",
