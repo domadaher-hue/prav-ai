@@ -275,6 +275,50 @@ body{background:radial-gradient(ellipse at 80% 20%,#4b0640 0,transparent 33%),ra
 .feature-tile button{margin-top:10px;padding:10px 16px;border-radius:22px;border:1px solid #ff1493;background:#a90070;color:white}
 @media(max-width:850px){.prav-side .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:thin}.prav-side .tab{flex:0 0 auto;width:auto;min-height:44px;font-size:12px!important}.prav-side .tab:before{display:none}.prav-side .tab small{margin-right:3px}.message{max-width:96%!important}}
 
+
+/* Final reference layout pass */
+html,body{background:#030106!important;color:#fff!important}
+.shell{width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:16px 18px!important;display:grid!important;grid-template-columns:310px minmax(0,1fr)!important;grid-template-rows:76px minmax(0,1fr)!important;gap:14px 24px!important}
+.prav-side{grid-column:1!important;grid-row:1/3!important;min-height:calc(100vh - 32px)!important;padding:18px 13px!important;display:flex!important;flex-direction:column!important;gap:18px!important;border:1px solid #ff27b7a8!important;border-radius:27px!important;background:linear-gradient(155deg,rgba(25,5,25,.96),rgba(4,3,9,.96))!important;box-shadow:0 0 30px #ff14932c,inset 0 1px #fff2!important;backdrop-filter:blur(28px)!important}
+.prav-side-brand{display:flex;align-items:center;gap:12px;padding:5px 4px 18px;border-bottom:1px solid #ff3ac044}
+.prav-side-cap{font-size:55px!important;filter:drop-shadow(0 0 13px #ff1493)}
+.prav-side-brand h1{font-size:29px!important}.prav-side-brand h1 span{color:#ff1493}.prav-side-brand p{font-size:15px;color:#f1d6ed;margin-top:2px}
+.prav-side .tabs{width:100%!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.prav-side .tab{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:51px!important;flex:none!important;text-align:right!important;padding:10px 12px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#f7eaf4!important;font-size:15px!important}
+.prav-side .tab:before{display:grid!important;place-items:center!important;flex:0 0 35px!important;width:35px!important;margin:0!important;font-size:23px!important}
+#homeTab:before{content:"⌂"}#teacherTab:before{content:"🤖"}#damimoTab:before{content:"◇"}#translatorTab:before{content:"🎙"}#plannerTab:before{content:"▦"}#toolsTab:before{content:"⚒"}#chatsTab:before{content:"☏"}#settingsTab:before{content:"⚙"}#ownerTab:before{content:"♛"}
+.prav-side .tab.active{background:linear-gradient(100deg,#f00091,#a00068)!important;border-color:#ff9cdd!important;box-shadow:0 0 18px #ff14935a,inset 0 1px #fff6!important}
+.prav-side .tab small{margin-right:auto!important;white-space:nowrap;padding:5px 9px;border-radius:22px;background:linear-gradient(110deg,#f00091,#ff9a00);color:white;font-size:11px;box-shadow:0 0 12px #ff149366}
+.prav-side .owner-tab{margin-top:3px!important;border:1px solid #ffb000!important;background:linear-gradient(100deg,#291000,#10060a)!important;color:#ffe3a1!important;box-shadow:0 0 14px #ffad0030!important}
+.prav-side-foot{margin-top:auto!important;padding:13px 8px!important;text-align:center;border:1px solid #ff29b477!important;border-radius:19px!important;background:linear-gradient(145deg,#28051f,#08050c)!important;color:#f5d5ed!important;font-size:14px!important;line-height:1.8!important}
+.shell>header{grid-column:2!important;grid-row:1!important;margin:0!important;padding:10px 20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;border:1px solid #ff35b555!important;border-radius:25px!important;background:rgba(12,4,16,.7)!important;box-shadow:0 0 22px #ff149326!important;backdrop-filter:blur(28px)!important}
+.shell>header .brand{display:none!important}
+.shell>header:before{content:"ذكاء اصطناعي للتعليم المصري　🇪🇬";font-size:19px;font-weight:750;padding:11px 30px;border:1px solid #ff1493;border-radius:35px;background:rgba(20,5,24,.68);box-shadow:0 0 18px #ff14933b}
+.shell>main{grid-column:2!important;grid-row:2!important;min-width:0!important;display:flex!important;flex-direction:column!important}
+#teacherSection{display:flex;flex-direction:column;min-height:calc(100vh - 122px)!important;overflow:hidden!important;border:1px solid #ff14936b!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(30,7,34,.72),rgba(5,4,10,.85))!important;box-shadow:0 0 30px #ff149323,inset 0 1px #fff2!important}
+.teacher-head{position:relative!important;min-height:195px!important;padding:30px 35px!important;border:0!important;border-bottom:1px solid #ff14932c!important;border-radius:0!important;background:radial-gradient(ellipse at 80% 45%,#5d0750aa,transparent 45%),linear-gradient(100deg,#100510,#170719)!important;overflow:hidden}
+.teacher-head h2{max-width:68%!important;font-size:clamp(23px,3vw,36px)!important}.teacher-head p{max-width:66%!important;color:#e8c8e2!important;font-size:15px!important}
+.prav-hero-robot{position:absolute;right:4%;bottom:-22px;width:190px;height:205px;filter:drop-shadow(0 0 20px #ff1493)}
+.chat{flex:1!important;height:auto!important;min-height:300px!important;padding:22px 24px!important;background:radial-gradient(ellipse at 70% 90%,#32064a33,transparent 40%)!important}
+.message{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;column-gap:10px!important;align-items:start!important;max-width:88%!important;gap:5px 10px!important}
+.message .sender{grid-column:2!important;grid-row:1!important;padding:0 5px!important;color:#e6bce0!important;font-size:12px!important}
+.message .bubble{grid-column:2!important;grid-row:2!important;padding:14px 17px!important;border:1px solid #a64aff88!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(84,30,133,.62),rgba(20,7,39,.8))!important;box-shadow:inset 0 1px #fff2,0 0 17px #9c31ff20!important;font-size:15px!important}
+.message.user .bubble{background:linear-gradient(125deg,rgba(111,24,151,.7),rgba(21,11,57,.9))!important;border-color:#ff4bc2!important}
+.message:before{content:"";grid-column:1!important;grid-row:1/3!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border-radius:50%!important;border:1px solid #ff70ca!important;background:radial-gradient(circle at 35% 25%,#fff,#ff8de0 18%,#9d1a9c 50%,#13072b 80%)!important;box-shadow:0 0 14px #ff14934a!important}
+.message.user:before{content:"👤"!important;font-size:22px!important;background:linear-gradient(145deg,#f8d8ef,#a34cbb)!important}
+.message.bot:before{content:"🤖"!important;font-size:22px!important;background:linear-gradient(145deg,#8a4bff,#111b5a)!important;border-color:#8e75ff!important;box-shadow:0 0 14px #754bff55!important}
+.message.user{align-self:flex-start!important}.message.bot{align-self:flex-end!important}
+.composer-wrap{padding:10px 14px 13px!important;border-top:1px solid #ff14934a!important;background:rgba(12,3,17,.72)!important}
+.composer{border-radius:35px!important;border:1px solid #ff1493a8!important;background:rgba(24,5,29,.78)!important;padding:8px!important;box-shadow:0 0 20px #ff149329!important}
+#pravMicOpen{flex:0 0 48px!important;width:48px!important;height:48px!important;border-radius:50%!important;background:rgba(255,20,147,.16)!important;border-color:#ff1493!important}
+.send,.attach{border-radius:50%!important;width:50px!important;height:50px!important;flex:0 0 50px!important}
+.send{font-size:27px!important}
+#question{min-height:50px!important;font-size:16px!important}
+#pravVoiceStage{display:none!important}#pravVoiceStage.voice-open{display:flex!important;position:fixed!important;z-index:1000!important;inset:4vh 4vw!important;min-height:0!important;border:1px solid #ff39c2!important;border-radius:30px!important;box-shadow:0 0 80px #f0009170!important;background:radial-gradient(ellipse at center,#32043d,#09030e 70%)!important}
+.voice-orb{width:205px!important;height:205px!important}
+@media(max-width:850px){.shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;padding:9px!important;gap:9px!important}.prav-side{grid-column:1!important;grid-row:2!important;min-height:0!important;padding:8px!important;border-radius:19px!important}.prav-side-brand,.prav-side-foot{display:none!important}.prav-side .tabs{flex-direction:row!important;overflow-x:auto!important;scrollbar-width:thin}.prav-side .tab{flex:0 0 auto!important;width:auto!important;min-height:44px!important;font-size:12px!important;padding:9px 12px!important}.prav-side .tab:before{display:none!important}.prav-side .tab small{margin-right:3px!important}.shell>header{grid-column:1!important;grid-row:1!important;padding:10px!important}.shell>header:before{font-size:12px;padding:9px 12px}.shell>main{grid-column:1!important;grid-row:3!important}#teacherSection{min-height:calc(100vh - 145px)!important}.teacher-head{min-height:145px!important;padding:20px!important}.prav-hero-robot{width:135px;height:150px;right:1%;bottom:-12px}.teacher-head h2,.teacher-head p{max-width:68%!important}.chat{min-height:260px!important;padding:14px!important}.message{max-width:96%!important}}
+@media(max-width:460px){.shell>header:before{font-size:10px}.online{font-size:10px!important}.prav-hero-robot{width:100px;height:120px}.teacher-head{min-height:125px!important}.voice-orb{width:145px!important;height:145px!important}}
+
 </style>
 </head>
 <body>
@@ -302,7 +346,33 @@ body{background:radial-gradient(ellipse at 80% 20%,#4b0640 0,transparent 33%),ra
 </nav>
 <main>
 <section id="teacherSection" class="panel">
-  <div class="teacher-head"><h2>إيه اللي حابب تعرفه؟ ✨</h2><p>اسأل سؤالك أو أرفق صورة أو ملف، وهنساعدك تفهمه.</p></div>
+  <div class="teacher-head"><svg class="prav-hero-robot" viewBox="0 0 220 230" role="img" aria-label="روبوت PRAV AI ثلاثي الأبعاد">
+<defs>
+ <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e8dfff"/><stop offset=".7" stop-color="#8c72c8"/><stop offset="1" stop-color="#28134e"/></linearGradient>
+ <linearGradient id="rbPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb4f2"/><stop offset=".45" stop-color="#ff1493"/><stop offset="1" stop-color="#7c0a9e"/></linearGradient>
+ <linearGradient id="rbFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#241047"/><stop offset="1" stop-color="#02030d"/></linearGradient>
+ <linearGradient id="rbBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9cfaff"/><stop offset=".5" stop-color="#3b65ff"/><stop offset="1" stop-color="#a100ff"/></linearGradient>
+ <radialGradient id="rbShine" cx="30%" cy="15%"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <filter id="rbGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="112" cy="217" rx="76" ry="10" fill="#ec13d9" opacity=".35"/>
+<path d="M62 78 Q38 36 72 15 Q113 -7 159 15 Q185 29 177 77 L161 92 L71 92Z" fill="#130522" stroke="#a72aff" stroke-width="4"/>
+<path d="M55 61 Q104 12 177 55 L171 70 Q110 39 61 77Z" fill="#1c123a" stroke="#ff32d0" stroke-width="4"/>
+<path d="M165 35 L191 60 L180 66 L158 42Z" fill="#ff1493"/><circle cx="190" cy="62" r="6" fill="#ffcb38"/>
+<rect x="42" y="53" width="142" height="116" rx="48" fill="url(#rbBody)" stroke="#fff" stroke-width="3"/>
+<rect x="54" y="68" width="118" height="86" rx="38" fill="url(#rbFace)" stroke="#e9cfff" stroke-width="5"/>
+<rect x="58" y="72" width="110" height="78" rx="34" fill="url(#rbShine)" opacity=".45"/>
+<g filter="url(#rbGlow)" fill="none" stroke="#54dfff" stroke-width="5" stroke-linecap="round"><path d="M81 108 Q88 91 98 108"/><path d="M128 108 Q136 91 146 108"/><path d="M101 126 Q114 137 128 126"/></g>
+<rect x="30" y="91" width="26" height="48" rx="13" fill="url(#rbPink)" stroke="#ffc3fa" stroke-width="3"/><circle cx="43" cy="115" r="8" fill="#26114b" stroke="#5feaff" stroke-width="2"/>
+<rect x="170" y="91" width="26" height="48" rx="13" fill="url(#rbPink)" stroke="#ffc3fa" stroke-width="3"/><circle cx="183" cy="115" r="8" fill="#26114b" stroke="#5feaff" stroke-width="2"/>
+<path d="M78 163 Q111 148 148 163 L180 221 L40 221Z" fill="url(#rbBody)" stroke="#d9baff" stroke-width="3"/>
+<path d="M88 166 L111 187 L137 165 L153 220 L70 220Z" fill="#26104c" stroke="#ff8be8" stroke-width="2"/>
+<rect x="82" y="187" width="62" height="27" rx="8" fill="#10051d" stroke="#ff45ce" stroke-width="2"/>
+<text x="113" y="205" text-anchor="middle" font-size="11" font-weight="bold" fill="#ff8be8">PRAV AI</text>
+<path d="M52 178 Q17 159 17 134 Q17 122 27 123 Q36 124 41 140 L49 151 Q57 158 64 166Z" fill="url(#rbBody)" stroke="#d9baff" stroke-width="3"/>
+<path d="M18 131 Q6 117 13 108 Q20 101 27 110 L35 120 Q47 115 51 126 Q54 137 43 145 L31 151Z" fill="url(#rbBody)" stroke="#fff" stroke-width="3"/>
+<path d="M13 122 L23 128 L29 121" fill="none" stroke="#ff8be8" stroke-width="3"/>
+</svg><h2>إيه اللي حابب تعرفه؟ ✨</h2><p>اسأل سؤالك أو أرفق صورة أو ملف، وهنساعدك تفهمه.</p></div>
   <div class="voice-stage" id="pravVoiceStage"><div class="voice-waves" aria-hidden="true"><i style="--h:18px;--d:0s"></i><i style="--h:55px;--d:-0.11s"></i><i style="--h:92px;--d:-0.22s"></i><i style="--h:46px;--d:-0.33s"></i><i style="--h:83px;--d:-0.44s"></i><i style="--h:37px;--d:-0.55s"></i><i style="--h:74px;--d:-0.66s"></i><i style="--h:28px;--d:-0.77s"></i><i style="--h:65px;--d:-0.88s"></i><i style="--h:19px;--d:0s"></i><i style="--h:56px;--d:-0.11s"></i><i style="--h:93px;--d:-0.22s"></i><i style="--h:47px;--d:-0.33s"></i><i style="--h:84px;--d:-0.44s"></i><i style="--h:38px;--d:-0.55s"></i><i style="--h:75px;--d:-0.66s"></i><i style="--h:29px;--d:-0.77s"></i><i style="--h:66px;--d:-0.88s"></i><i style="--h:20px;--d:0s"></i><i style="--h:57px;--d:-0.11s"></i><i style="--h:94px;--d:-0.22s"></i><i style="--h:48px;--d:-0.33s"></i><i style="--h:85px;--d:-0.44s"></i><i style="--h:39px;--d:-0.55s"></i><i style="--h:76px;--d:-0.66s"></i><i style="--h:30px;--d:-0.77s"></i><i style="--h:67px;--d:-0.88s"></i><i style="--h:21px;--d:0s"></i><i style="--h:58px;--d:-0.11s"></i><i style="--h:95px;--d:-0.22s"></i><i style="--h:49px;--d:-0.33s"></i><i style="--h:86px;--d:-0.44s"></i><i style="--h:40px;--d:-0.55s"></i></div><div class="voice-orb"></div><div class="voice-caption"><strong id="pravVoiceStatus">PRAV AI معاك دايمًا ✨</strong><span>اضغط الميكروفون واتكلم معايا</span></div><div class="voice-actions"><button type="button" id="pravVoiceButton">🎙️ ابدأ المحادثة الصوتية</button></div></div>
   <div class="chat" id="chat">
     <div class="welcome" id="welcome"><div class="welcome-mark">✦</div><h3>أهلاً بيك في PRAV AI</h3><p>اكتب سؤالك أو اضغط 📎 لإرفاق صورة أو ملف.</p></div>
@@ -310,6 +380,7 @@ body{background:radial-gradient(ellipse at 80% 20%,#4b0640 0,transparent 33%),ra
   <div class="composer-wrap">
     <div id="filePreview" class="hidden"></div>
     <div class="composer">
+      <button class="attach" type="button" id="pravMicOpen" aria-label="فتح المحادثة الصوتية">🎙️</button>
       <input class="file-input" id="fileInput" type="file" multiple accept="image/*,.pdf,.docx,.pptx,.txt">
       <button class="attach" type="button" id="attachButton" onclick="document.getElementById('fileInput').click()" aria-label="إرفاق ملف">📎</button>
       <textarea id="question" rows="1" placeholder="اكتب أي حاجة..."></textarea>
