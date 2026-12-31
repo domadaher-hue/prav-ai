@@ -557,7 +557,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   if(name==='home'||name==='teacher'){document.getElementById('teacherSection').classList.remove('hidden');document.getElementById(name==='home'?'homeTab':'teacherTab').classList.add('active');return}
   const tab=document.getElementById(name+'Tab');if(tab)tab.classList.add('active');
   if(name==='translator'){document.getElementById('translatorSection').classList.remove('hidden');return}
-  if(name==='chats'){document.getElementById('ventSection').classList.remove('hidden');return}
+  if(name==='chats'||name==='vent'){document.getElementById('ventSection').classList.remove('hidden');return}
+ if(name==='pdf'){document.getElementById('pdfSection').classList.remove('hidden');return}
   const extra=document.getElementById('extraSection'),box=document.getElementById('extraContent');extra.classList.remove('hidden');
   const pages={
    damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
