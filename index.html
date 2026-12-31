@@ -222,6 +222,19 @@ body{min-height:100vh;color:#f8f5ff;background:radial-gradient(ellipse at 75% 5%
 @media(prefers-reduced-motion:no-preference){.prav-card,.prav-nav button,.prav-pill{transition:all .25s ease} .prav-hero,.prav-card{animation:lg-rise .65s both}@keyframes lg-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 
+
+<style id="prav-3d-finish">
+/* Consistent dimensional 3D finish across the complete PRAV AI website */
+.prav-logo-mark,.prav-card .card-icon,.prav-nav button .ico,.prav-hero .prav-robot,.prav-chat-intro .mini-bot{filter:drop-shadow(0 5px 7px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(255,70,190,.28))}
+.prav-card,.prav-pill,.prav-tagline,.prav-nav button,.prav-sidebar-bottom,#prav-app-content .panel,.prav-extra,.prav-extra-btn,#prav-owner-dashboard .owner-card,#prav-owner-dashboard .owner-row{transform-style:preserve-3d;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.22),0 12px 0 rgba(45,20,75,.30),0 18px 34px rgba(0,0,0,.38),0 0 22px rgba(255,55,180,.12)}
+.prav-card,.prav-nav button,.prav-extra-btn,#prav-app-content button,#prav-owner-dashboard button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.prav-card:active,.prav-nav button:active,.prav-extra-btn:active,#prav-app-content button:active,#prav-owner-dashboard button:active{transform:translateY(3px) scale(.985);box-shadow:inset 0 2px 5px #0005,0 5px 12px #0005}
+.prav-card:before,.prav-tagline:before,#prav-app-content .panel:before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.18),transparent 24%,transparent 72%,rgba(255,255,255,.06));opacity:.7}
+.prav-card .card-icon{ text-shadow:0 3px 0 rgba(35,15,70,.7),0 0 16px rgba(255,90,210,.55)}
+#prav-owner-dashboard .owner-row{border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:14px;margin:10px 0;background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(30,15,45,.55))}
+#prav-owner-dashboard button{border-radius:14px;padding:10px 16px;color:#fff;background:linear-gradient(145deg,#ff54bb,#a35cff 60%,#4ccfff);border:1px solid #ffffff55;box-shadow:inset 0 2px 0 #ffffff66,0 7px 0 rgba(50,20,90,.45),0 12px 22px #0005}
+@media(prefers-reduced-motion:reduce){.prav-card,.prav-nav button,.prav-extra-btn,#prav-app-content button,#prav-owner-dashboard button{transition:none}}
+</style>
 </head>
 <body>
 <div id="prav-loader" style="min-height:100vh;display:grid;place-items:center;color:#ff69b4;font-size:20px">جاري تشغيل PRAV AI…</div>
@@ -618,10 +631,10 @@ try{
     (users.users||[]).forEach(u=>{
      const row=document.createElement('div');row.className='owner-row';
      const name=document.createElement('p');name.textContent=(u.name||'مستخدم')+' — '+(u.phone||'');
-     const select=document.createElement('select');[['inactive','بدون اشتراك'],['active','نشط'],['cancelled','ملغي']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;select.appendChild(o)});select.value=u.status||'inactive';
-     const expiry=document.createElement('input');expiry.type='date';expiry.value=u.expires_at?String(u.expires_at).slice(0,10):'';
-     const save=document.createElement('button');save.textContent='حفظ الاشتراك';save.onclick=async()=>{save.disabled=true;try{await request('/owner/subscription',{userId:u.user_id,plan:'damimo',status:select.value,expiresAt:expiry.value||null});save.textContent='تم الحفظ ✓';}catch(e){status.textContent=e.message;save.disabled=false;}};
-     row.append(name,select,expiry,save);usersBox.appendChild(row);
+     const active=u.status==='active'&&(!u.expires_at||String(u.expires_at).slice(0,10)>=new Date().toISOString().slice(0,10));
+     const dates=document.createElement('p');dates.style.cssText='color:#d8c9e4;font-size:13px;margin:5px 0 10px';dates.textContent='بداية الاشتراك: '+(u.starts_at||'—')+' | ينتهي: '+(u.expires_at||'—');
+     const action=document.createElement('button');action.textContent=active?'إلغاء الاشتراك':'اشتراك';action.className='prav-extra-btn';action.onclick=async()=>{action.disabled=true;try{await request('/owner/subscription',{userId:u.user_id,plan:'damimo',status:active?'cancelled':'active'});status.textContent=active?'تم إلغاء الاشتراك.':'تم تفعيل الاشتراك لمدة شهر من تاريخ البدء.';await window.pravOwnerRefresh();}catch(e){status.textContent=e.message;action.disabled=false;}};
+     row.append(name,dates,action);usersBox.appendChild(row);
     });
     if(!(users.users||[]).length)usersBox.textContent='لا توجد حسابات.';
     proofBox.replaceChildren();
@@ -629,7 +642,7 @@ try{
      const row=document.createElement('div');row.className='owner-row';
      const label=document.createElement('p');label.textContent=(p.name||'مستخدم')+' — '+(p.phone||'')+' — '+p.amount+' جنيه';
      const img=document.createElement('img');img.src=p.image_data;img.alt='إثبات دفع';img.style.cssText='display:block;width:100%;max-height:190px;object-fit:contain;border-radius:10px;margin:8px 0;background:#000';
-     const approve=document.createElement('button');approve.textContent='موافقة وتفعيل 30 يومًا';approve.onclick=async()=>{approve.disabled=true;try{await request('/owner/payment-proof/approve',{proofId:p.id});row.remove();status.textContent='تم تفعيل الاشتراك 30 يومًا.';}catch(e){status.textContent=e.message;approve.disabled=false;}};
+     const approve=document.createElement('button');approve.textContent='موافقة وتفعيل شهر';approve.onclick=async()=>{approve.disabled=true;try{await request('/owner/payment-proof/approve',{proofId:p.id});row.remove();status.textContent='تم تفعيل الاشتراك لمدة شهر.';}catch(e){status.textContent=e.message;approve.disabled=false;}};
      row.append(label,img,approve);proofBox.appendChild(row);
     });
     if(!(proofs.proofs||[]).length)proofBox.textContent='لا توجد إثباتات دفع معلقة.';
@@ -1116,7 +1129,7 @@ try{
   const body=document.createElement('div');const file=document.createElement('input');file.type='file';file.accept='.pdf,.txt,.md,.csv,text/plain,application/pdf';file.style.cssText='display:block;width:100%;margin:15px 0;color:#fff';const go=button('تحليل الملف');const out=document.createElement('pre');out.style.cssText='white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere';go.onclick=async()=>{const f=file.files[0];if(!f){out.textContent='اختار ملفًا أولاً.';return;}go.disabled=true;out.textContent='جارٍ استخراج النص وتحليله...';try{let content='';if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){if(!window.pdfjsLib){const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';document.head.append(sc);await new Promise((ok,no)=>{sc.onload=ok;sc.onerror=no;});}pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;for(let i=1;i<=Math.min(pdf.numPages,40);i++){const page=await pdf.getPage(i);const tc=await page.getTextContent();content+=tc.items.map(x=>x.str).join(' ')+'\n';if(content.length>18000)break;}}else content=await f.text();if(!content.trim())throw new Error('لم أستطع استخراج نص من الملف.');const result=await req('/api/ai/analyze',{fileName:f.name,text:content.slice(0,18000)});out.textContent=result.reply||'لا توجد نتيجة.';}catch(e){out.textContent=e.message;}finally{go.disabled=false;}};body.append(file,go,out);modal('تحليل الملفات 📄',body);
  }
  async function openProofs(){
-  const data=await req('/owner/payment-proofs');const body=document.createElement('div');if(!data.proofs?.length)body.textContent='لا توجد إثباتات دفع معلقة.';for(const p of data.proofs||[]){const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff22';const label=document.createElement('p');label.textContent=p.name+' — '+p.phone+' — '+p.amount+' جنيه — '+p.created_at;const img=document.createElement('img');img.src=p.image_data;img.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#000';const approve=button('موافقة وتفعيل 30 يومًا');approve.onclick=async()=>{approve.disabled=true;try{await req('/owner/payment-proof/approve',{proofId:p.id});row.remove();alert('تم تفعيل الاشتراك 30 يومًا.');}catch(e){alert(e.message);approve.disabled=false;}};row.append(label,img,approve);body.append(row);}modal('مراجعة إثباتات الدفع 👑',body);
+  const data=await req('/owner/payment-proofs');const body=document.createElement('div');if(!data.proofs?.length)body.textContent='لا توجد إثباتات دفع معلقة.';for(const p of data.proofs||[]){const row=document.createElement('div');row.style.cssText='padding:12px 0;border-bottom:1px solid #ffffff22';const label=document.createElement('p');label.textContent=p.name+' — '+p.phone+' — '+p.amount+' جنيه — '+p.created_at;const img=document.createElement('img');img.src=p.image_data;img.style.cssText='width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#000';const approve=button('موافقة وتفعيل شهر');approve.onclick=async()=>{approve.disabled=true;try{await req('/owner/payment-proof/approve',{proofId:p.id});row.remove();alert('تم تفعيل الاشتراك لمدة شهر.');}catch(e){alert(e.message);approve.disabled=false;}};row.append(label,img,approve);body.append(row);}modal('مراجعة إثباتات الدفع 👑',body);
  }
  function addButtons(){
   if(!token()||document.getElementById('prav-pro-center-button'))return false;
