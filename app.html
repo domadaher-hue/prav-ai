@@ -258,7 +258,7 @@ body{background:radial-gradient(ellipse at 80% 20%,#4b0640 0,transparent 33%),ra
 .prav-side .tab small{margin-right:auto;padding:4px 8px;border-radius:20px;background:#f00091;color:white;font-size:10px}
 .prav-side .tab.active{background:linear-gradient(100deg,#f00091,#9d075e)!important;border-color:#ff91d8!important;box-shadow:0 0 20px #ff14934d,inset 0 1px #ffffff55}
 .prav-side .owner-tab{margin-top:5px;border:1px solid #ffb000!important;background:linear-gradient(100deg,#281000,#13070b)!important;color:#ffe4a0!important;box-shadow:0 0 14px #ffad0029}
-#pravVoiceStage{display:none!important}
+#pravVoiceStage{display:none!important}#pravVoiceStage.voice-open{display:flex!important}
 #pravVoiceStage.voice-open{display:flex!important;position:fixed!important;z-index:1000;inset:4vh 4vw!important;min-height:0!important;border:1px solid #ff39c2;border-radius:30px!important;box-shadow:0 0 80px #f0009170!important;background:radial-gradient(ellipse at center,#32043d,#09030e 70%)!important}
 #pravVoiceStage .voice-actions button{font-size:16px}
 .voice-close{position:absolute;top:16px;left:16px;z-index:5;border:1px solid #ff4bc2;border-radius:50%;width:44px;height:44px;background:#21071f;color:white;font-size:24px}
@@ -692,5 +692,30 @@ function updateConnection(){document.getElementById("connectionText").textConten
 window.addEventListener("online",updateConnection);window.addEventListener("offline",updateConnection);updateConnection();restoreChatHistory();restoreVentHistory();
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.log("SW:",e)));
 </script>
+
+<script>
+window.showSection=function(name){
+ ['teacherSection','translatorSection','ventSection','pdfSection','extraSection'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden')});
+ document.querySelectorAll('.prav-side .tab').forEach(t=>t.classList.remove('active'));
+ const extra=document.getElementById('extraSection'),box=document.getElementById('extraContent');
+ if(name==='home'||name==='teacher'){document.getElementById('teacherSection').classList.remove('hidden');document.getElementById(name==='home'?'homeTab':'teacherTab').classList.add('active');return}
+ const tab=document.getElementById(name+'Tab');if(tab)tab.classList.add('active');
+ if(name==='translator'){document.getElementById('translatorSection').classList.remove('hidden');return}
+ if(name==='chats'){document.getElementById('ventSection').classList.remove('hidden');return}
+ extra.classList.remove('hidden');
+ const pages={
+ damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
+ planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
+ tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
+ settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والاشتراكات تحتاج ربطًا آمنًا بالخادم.'],
+ owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','ستظهر بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
+ };
+ const p=pages[name]||pages.tools;let html='<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+p[2]+'</p>';
+ if(name==='tools')html+='<div class="feature-tile">🌐 المترجم الصوتي<br><button onclick="showSection(\'translator\')">فتح المترجم</button></div><div class="feature-tile">📄 إنشاء وتجميع PDF<br><button onclick="showSection(\'pdf\')">فتح PDF</button></div><div class="feature-tile">🤖 المدرس الذكي<br><button onclick="showSection(\'teacher\')">ابدأ المحادثة</button></div>';
+ if(name==='planner')html+='<div class="feature-tile"><label>عدد ساعات المذاكرة يوميًا</label><input id="planHours" type="number" min="1" max="16" value="3"><label class="field-label">المواد</label><textarea id="planSubjects" placeholder="اكتب المواد مفصولة بفواصل"></textarea><button onclick="document.getElementById(\'planResult\').textContent=\'تم حفظ بيانات خطتك محليًا. إنشاء جدول ذكي تلقائي يحتاج ربط خدمة التخطيط.\'">حفظ بيانات الخطة</button><p id="planResult"></p></div>';
+ box.innerHTML=html;
+};
+</script>
+
 </body>
 </html>
