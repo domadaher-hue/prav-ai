@@ -822,6 +822,14 @@ try{
     const box=document.createElement('div');box.id='prav-auth-user';
     box.innerHTML='<span id="prav-auth-label" style="color:#ff9dce;font-size:13px">حساب: '+String(user.name||user.phone||'مستخدم').replace(/[&<>"']/g,'')+'</span><button type="button" id="prav-auth-profile">الملف الشخصي</button><button type="button" id="prav-auth-logout">تسجيل الخروج</button>';
     top.appendChild(box);
+    const settingsSection=document.getElementById('prav-settings');
+    const settingsActions=document.createElement('div');settingsActions.id='prav-account-actions';settingsActions.style.cssText='display:flex;flex-wrap:wrap;gap:9px;margin:16px 0;padding:14px;border:1px solid #ff149955;border-radius:16px;background:#100b13';
+    const settingsHeading=document.createElement('strong');settingsHeading.textContent='الحساب';settingsHeading.style.cssText='width:100%;color:#ff9dce';
+    settingsActions.appendChild(settingsHeading);
+    const profileButton=document.getElementById('prav-auth-profile');
+    const logoutButton=document.getElementById('prav-auth-logout');
+    [profileButton,logoutButton].forEach(btn=>{if(btn){btn.style.cssText='padding:10px 14px;border:1px solid #ff149977;border-radius:11px;background:#211321;color:#fff';settingsActions.appendChild(btn);}});
+    if(settingsSection)settingsSection.appendChild(settingsActions);
     (async()=>{
      try{
       const token=localStorage.getItem('prav_auth_token');
@@ -829,7 +837,8 @@ try{
       const ownerBtn=document.createElement('button');
       ownerBtn.type='button';ownerBtn.id='prav-owner-open';ownerBtn.textContent='لوحة المالك 👑';
       ownerBtn.style.cssText='margin:5px;padding:9px 13px;border:1px solid #ff1493;border-radius:12px;background:#25101f;color:#ff9dce;font-weight:bold';
-      box.appendChild(ownerBtn);
+      ownerBtn.style.cssText='padding:10px 14px;border:1px solid #ff1493;border-radius:11px;background:#25101f;color:#ff9dce;font-weight:bold';
+      settingsActions.appendChild(ownerBtn);
       ownerBtn.onclick=async()=>{
        let modal=document.getElementById('prav-owner-modal');
        if(modal){modal.remove();return;}
