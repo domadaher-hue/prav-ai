@@ -24,6 +24,7 @@ button{font:inherit}
 .prav-nav button .ico{width:29px;text-align:center;font-size:23px;color:#ff79c6}
 .prav-nav button:hover,.prav-nav button.active{background:linear-gradient(100deg,#ff1493,#b90079);box-shadow:0 0 20px rgba(255,20,147,.36);border-color:#ff8bce}
 .prav-nav button.active .ico{color:white}
+.prav-pro-badge{margin-right:auto;padding:4px 8px;border:1px solid rgba(255,105,180,.45);border-radius:999px;background:linear-gradient(135deg,rgba(255,20,147,.22),rgba(124,58,237,.22));color:#ff9bd2;font-size:10px;font-weight:800;letter-spacing:.7px;box-shadow:0 0 12px rgba(255,20,147,.18)}
 .prav-sidebar-bottom{margin-top:auto;border:1px solid var(--line);border-radius:19px;padding:14px;text-align:center;background:rgba(255,20,147,.07);line-height:1.8}
 .prav-sidebar-bottom strong{font-size:18px}.prav-sidebar-bottom span{color:var(--pink);font-size:22px}
 #prav-main{min-width:0;display:flex;flex-direction:column;gap:18px}
@@ -501,6 +502,7 @@ try{
    <nav class="prav-nav">
     <button class="active" data-home onclick="pravHome()"><span class="ico">⌂</span>الرئيسية</button>
     <button data-section="teacher" onclick="pravGo('teacher',this)"><span class="ico">▣</span>المدرس الذكي</button>
+    <button data-section="teacher" onclick="pravGo('teacher',this)" title="دميمو — ميزة مميزة"><span class="ico">✦</span>دميمو <small class="prav-pro-badge">PRO</small></button>
     <button data-section="translator" onclick="pravGo('translator',this)"><span class="ico">◎</span>المترجم الذكي</button>
     <button data-section="planner" onclick="pravGo('planner',this)"><span class="ico">▥</span>مخطط المذاكرة</button>
     <button data-section="exam" onclick="pravGo('exam',this)"><span class="ico">✓</span>الاختبارات</button>
