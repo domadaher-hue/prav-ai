@@ -627,6 +627,50 @@ try{
  </div>
  <script>
  function pravSetActive(el){document.querySelectorAll('.prav-nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active')}
+ async function pravOpenOwner(){
+  const token=localStorage.getItem('prav_auth_token');
+  if(!token){alert('سجّل الدخول أولاً.');return;}
+  const api='https://prav-ai-api-new.domawaher.workers.dev';
+  const request=async(path,body)=>{const res=await fetch(api+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:body?JSON.stringify(body):undefined});let data={};try{data=await res.json()}catch(e){}if(!res.ok||data.success===false)throw new Error(data.error||data.message||'تعذر تنفيذ الطلب');return data;};
+  try{await request('/owner/me');}catch(e){alert(e.message);return;}
+  let root=document.getElementById('prav-owner-dashboard');
+  if(!root){
+   root=document.createElement('div');root.id='prav-owner-dashboard';
+   root.innerHTML='<section class="owner-card"><button class="owner-close" id="prav-owner-close">إغلاق ✕</button><h2 style="color:#ff8dca;margin:4px 0 8px">لوحة المالك 👑</h2><p style="color:#cdbbd0;margin:0 0 18px">إدارة حسابات PRAV AI والاشتراكات وإثباتات الدفع.</p><div class="owner-grid"><div class="owner-row"><h3>إدارة الاشتراكات</h3><div id="prav-owner-users">جارٍ تحميل الحسابات...</div></div><div class="owner-row"><h3>إثباتات الدفع المعلقة</h3><div id="prav-owner-proofs">جارٍ تحميل الإثباتات...</div></div></div><p id="prav-owner-status" style="color:#ffabd4;margin-top:12px"></p><button id="prav-owner-refresh">تحديث البيانات ↻</button></section>';
+   document.body.appendChild(root);
+   root.querySelector('#prav-owner-close').onclick=()=>root.classList.remove('open');
+   root.querySelector('#prav-owner-refresh').onclick=()=>pravOwnerRefresh();
+  }
+  root.classList.add('open');
+  window.pravOwnerRefresh=async()=>{
+   const usersBox=root.querySelector('#prav-owner-users'),proofBox=root.querySelector('#prav-owner-proofs'),status=root.querySelector('#prav-owner-status');
+   usersBox.textContent='جارٍ تحميل الحسابات...';proofBox.textContent='جارٍ تحميل الإثباتات...';
+   try{
+    const [users,proofs]=await Promise.all([request('/owner/subscriptions'),request('/owner/payment-proofs')]);
+    usersBox.replaceChildren();
+    (users.users||[]).forEach(u=>{
+     const row=document.createElement('div');row.className='owner-row';
+     const name=document.createElement('p');name.textContent=(u.name||'مستخدم')+' — '+(u.phone||'');
+     const select=document.createElement('select');[['inactive','بدون اشتراك'],['active','نشط'],['cancelled','ملغي']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;select.appendChild(o)});select.value=u.status||'inactive';
+     const expiry=document.createElement('input');expiry.type='date';expiry.value=u.expires_at?String(u.expires_at).slice(0,10):'';
+     const save=document.createElement('button');save.textContent='حفظ الاشتراك';save.onclick=async()=>{save.disabled=true;try{await request('/owner/subscription',{userId:u.user_id,plan:'damimo',status:select.value,expiresAt:expiry.value||null});save.textContent='تم الحفظ ✓';}catch(e){status.textContent=e.message;save.disabled=false;}};
+     row.append(name,select,expiry,save);usersBox.appendChild(row);
+    });
+    if(!(users.users||[]).length)usersBox.textContent='لا توجد حسابات.';
+    proofBox.replaceChildren();
+    (proofs.proofs||[]).forEach(p=>{
+     const row=document.createElement('div');row.className='owner-row';
+     const label=document.createElement('p');label.textContent=(p.name||'مستخدم')+' — '+(p.phone||'')+' — '+p.amount+' جنيه';
+     const img=document.createElement('img');img.src=p.image_data;img.alt='إثبات دفع';img.style.cssText='display:block;width:100%;max-height:190px;object-fit:contain;border-radius:10px;margin:8px 0;background:#000';
+     const approve=document.createElement('button');approve.textContent='موافقة وتفعيل 30 يومًا';approve.onclick=async()=>{approve.disabled=true;try{await request('/owner/payment-proof/approve',{proofId:p.id});row.remove();status.textContent='تم تفعيل الاشتراك 30 يومًا.';}catch(e){status.textContent=e.message;approve.disabled=false;}};
+     row.append(label,img,approve);proofBox.appendChild(row);
+    });
+    if(!(proofs.proofs||[]).length)proofBox.textContent='لا توجد إثباتات دفع معلقة.';
+   }catch(e){status.textContent='تعذر تحميل بيانات لوحة المالك: '+e.message;}
+  };
+  await window.pravOwnerRefresh();
+ }
+
  function pravGo(section,el){
   const standard=['teacher','translator','vent','pdf'];
   document.querySelectorAll('.prav-extra').forEach(x=>x.classList.remove('active'));
