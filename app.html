@@ -74,7 +74,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.a
 <div class="auth" id="authLayer"><div class="auth-card"><h2>مرحبًا بك في PRAV AI</h2><p id="authCaption">سجّل الدخول للمتابعة واستخدام المدرس الذكي.</p><input id="authName" placeholder="الاسم بالكامل" autocomplete="name" class="hidden"><input id="authPhone" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><input id="authPassword" placeholder="كلمة المرور (8 أحرف على الأقل)" type="password" autocomplete="current-password"><div class="auth-actions"><button class="primary" id="authSubmit">تسجيل الدخول</button><button class="secondary" id="authSwitch">إنشاء حساب جديد</button></div><div class="status" id="authMessage"></div></div></div>
 <script>
 (()=>{
-const API="https://prav-ai-api.domadaher.workers.dev";
+const API="https://prav-ai-api-new.domadaher.workers.dev";
 const $=id=>document.getElementById(id);
 const token=()=>localStorage.getItem("prav_auth_token")||"";
 const profile=()=>{try{return JSON.parse(localStorage.getItem("prav_user_profile")||"{}")}catch{return{}}};
