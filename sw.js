@@ -1,9 +1,9 @@
-const CACHE_NAME = "prav-ai-v9";
+const CACHE_NAME = "prav-ai-v10";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
-  "./app.html?v=20270101-login-refresh-3",
+  "./app.html?v=20270101-owner-3d-4",
   "./manifest.json"
 ];
 
