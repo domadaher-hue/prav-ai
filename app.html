@@ -567,7 +567,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
    planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
    tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
    settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والإعدادات.'],
-  subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.','']
+  subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.',''],
    owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','سيتم عرضها بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
   };
   const p=pages[name]||pages.tools;
@@ -577,7 +577,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   box.innerHTML=html;
   if(name==='subscription')loadSubscriptionPage();
  };
- async function loadSubscriptionPage(){
+ window.loadSubscriptionPage=async function(){
   const box=document.getElementById('extraContent');if(!box)return;
   box.innerHTML='<h2>💎 اشتراك دميمو</h2><p>الاشتراك الشهري: <b>50 جنيه مصري</b> — مدة الاشتراك شهر من تاريخ التفعيل.</p><div class="feature-tile" id="subscriptionState">جاري تحميل حالة اشتراكك...</div><div class="feature-tile"><h3>طريقة الاشتراك</h3><p>حوّل 50 جنيه على رقم <b dir="ltr">01069323268</b>، ثم ارفع صورة واضحة لإثبات التحويل.</p><label>رقم العملية (اختياري)</label><input id="subscriptionReference" type="text" placeholder="اكتب رقم العملية"><label>صورة إيصال التحويل</label><input id="subscriptionProof" type="file" accept="image/jpeg,image/png,image/webp"><button id="sendSubscriptionProof" type="button">إرسال إثبات الدفع</button><p id="subscriptionMessage" role="status"></p><small>لن يتفعل الاشتراك تلقائيًا؛ يتم تفعيله بعد مراجعة المالك لإثبات الدفع.</small></div>';
   try{
@@ -602,7 +602,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     msg.textContent='✅ '+(d.message||'تم إرسال إثبات الدفع للمراجعة.');
    }catch(e){msg.textContent=e.message}finally{send.disabled=false}
   };
- }
+ };
 })();
 </script>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
@@ -897,13 +897,15 @@ window.showSection=function(name){
  damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
  planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
  tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
- settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والاشتراكات تحتاج ربطًا آمنًا بالخادم.'],
+ settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والإعدادات.'],
+ subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.','']
  owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','ستظهر بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
  };
  const p=pages[name]||pages.tools;let html='<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+p[2]+'</p>';
  if(name==='tools')html+='<div class="feature-tile">🌐 المترجم الصوتي<br><button onclick="showSection(\'translator\')">فتح المترجم</button></div><div class="feature-tile">📄 إنشاء وتجميع PDF<br><button onclick="showSection(\'pdf\')">فتح PDF</button></div><div class="feature-tile">🤖 المدرس الذكي<br><button onclick="showSection(\'teacher\')">ابدأ المحادثة</button></div>';
  if(name==='planner')html+='<div class="feature-tile"><label>عدد ساعات المذاكرة يوميًا</label><input id="planHours" type="number" min="1" max="16" value="3"><label class="field-label">المواد</label><textarea id="planSubjects" placeholder="اكتب المواد مفصولة بفواصل"></textarea><button onclick="document.getElementById(\'planResult\').textContent=\'تم حفظ بيانات خطتك محليًا. إنشاء جدول ذكي تلقائي يحتاج ربط خدمة التخطيط.\'">حفظ بيانات الخطة</button><p id="planResult"></p></div>';
  box.innerHTML=html;
+ if(name==='subscription'&&window.loadSubscriptionPage)window.loadSubscriptionPage();
 };
 </script>
 
