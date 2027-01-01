@@ -425,6 +425,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <button class="tab active" id="homeTab" onclick="showSection('home')">الرئيسية</button>
 <button class="tab" id="teacherTab" onclick="showSection('teacher')">المدرس الذكي</button>
 <button class="tab" id="damimoTab" onclick="showSection('damimo')">دميمو <small>✦ PRO</small></button>
+<button class="tab" id="subscriptionTab" onclick="showSection('subscription')">اشتراكي 💎</button>
 <button class="tab" id="translatorTab" onclick="showSection('translator')">المترجم الصوتي</button>
 <button class="tab" id="plannerTab" onclick="showSection('planner')">مخطط المذاكرة</button>
 <button class="tab" id="toolsTab" onclick="showSection('tools')">الأدوات التعليمية</button>
@@ -565,7 +566,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
    damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
    planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
    tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
-   settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والاشتراكات تحتاج ربطًا آمنًا بالخادم.'],
+   settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والإعدادات.'],
+  subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.','']
    owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','سيتم عرضها بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
   };
   const p=pages[name]||pages.tools;
@@ -573,7 +575,34 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   if(name==='tools')html+='<div class="feature-tile">🌐 المترجم الصوتي<br><button onclick="showSection(\'translator\')">فتح المترجم</button></div><div class="feature-tile">📄 إنشاء وتجميع PDF<br><button onclick="showSection(\'pdf\')">فتح PDF</button></div><div class="feature-tile">🤖 المدرس الذكي<br><button onclick="showSection(\'teacher\')">ابدأ المحادثة</button></div>';
   if(name==='planner')html+='<div class="feature-tile"><label>عدد ساعات المذاكرة يوميًا</label><input id="planHours" type="number" min="1" max="16" value="3"><label class="field-label">المواد</label><textarea id="planSubjects" placeholder="اكتب المواد مفصولة بفواصل"></textarea><button onclick="document.getElementById(\'planResult\').textContent=\'تم حفظ بيانات خطتك محليًا. إنشاء جدول ذكي تلقائي يحتاج ربط خدمة التخطيط.\'">حفظ بيانات الخطة</button><p id="planResult"></p></div>';
   box.innerHTML=html;
+  if(name==='subscription')loadSubscriptionPage();
  };
+ async function loadSubscriptionPage(){
+  const box=document.getElementById('extraContent');if(!box)return;
+  box.innerHTML='<h2>💎 اشتراك دميمو</h2><p>الاشتراك الشهري: <b>50 جنيه مصري</b> — مدة الاشتراك شهر من تاريخ التفعيل.</p><div class="feature-tile" id="subscriptionState">جاري تحميل حالة اشتراكك...</div><div class="feature-tile"><h3>طريقة الاشتراك</h3><p>حوّل 50 جنيه على رقم <b dir="ltr">01069323268</b>، ثم ارفع صورة واضحة لإثبات التحويل.</p><label>رقم العملية (اختياري)</label><input id="subscriptionReference" type="text" placeholder="اكتب رقم العملية"><label>صورة إيصال التحويل</label><input id="subscriptionProof" type="file" accept="image/jpeg,image/png,image/webp"><button id="sendSubscriptionProof" type="button">إرسال إثبات الدفع</button><p id="subscriptionMessage" role="status"></p><small>لن يتفعل الاشتراك تلقائيًا؛ يتم تفعيله بعد مراجعة المالك لإثبات الدفع.</small></div>';
+  try{
+   const token=localStorage.getItem('prav_auth_token');if(!token)throw new Error('سجّل الدخول أولاً.');
+   const res=await fetch('https://prav-ai-api-new.domaher.workers.dev/api/account/subscription',{headers:{Authorization:'Bearer '+token}});
+   const d=await res.json();if(!res.ok)throw new Error(d.error||'تعذر جلب حالة الاشتراك.');
+   const state=document.getElementById('subscriptionState');
+   state.innerHTML=d.isPro?'<h3>✅ اشتراكك نشط</h3><p>ينتهي في: '+(d.expiresAt||'بعد شهر من التفعيل')+'</p>':'<h3>اشتراكك غير نشط</h3><p>ارفع إثبات التحويل لإرسال طلب التفعيل.</p>';
+  }catch(e){document.getElementById('subscriptionState').textContent=e.message}
+  const send=document.getElementById('sendSubscriptionProof');
+  send.onclick=async()=>{
+   const file=document.getElementById('subscriptionProof').files[0],msg=document.getElementById('subscriptionMessage');
+   if(!file){msg.textContent='اختَر صورة إيصال التحويل أولاً.';return}
+   if(file.size>1900000){msg.textContent='حجم الصورة كبير. اختَر صورة أقل من 1.9 ميجابايت.';return}
+   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg.textContent='الصيغ المدعومة: JPG أو PNG أو WEBP.';return}
+   send.disabled=true;msg.textContent='جارٍ إرسال الإثبات...';
+   try{
+    const imageData=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(file)});
+    const token=localStorage.getItem('prav_auth_token');
+    const res=await fetch('https://prav-ai-api-new.domaher.workers.dev/api/subscription/proof',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({imageData,contentType:file.type,reference:document.getElementById('subscriptionReference').value.trim()})});
+    const d=await res.json();if(!res.ok)throw new Error(d.error||'تعذر إرسال الإثبات.');
+    msg.textContent='✅ '+(d.message||'تم إرسال إثبات الدفع للمراجعة.');
+   }catch(e){msg.textContent=e.message}finally{send.disabled=false}
+  };
+ }
 })();
 </script>
 <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
