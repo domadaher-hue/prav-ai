@@ -1,1054 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090d">
-<link rel="manifest" href="./manifest.json">
-<title>PRAV AI</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090611"><meta name="description" content="PRAV AI — المدرس الذكي للتعليم المصري">
+<link rel="manifest" href="./manifest.json"><title>PRAV AI | المدرس الذكي</title>
 <style>
-:root{--pink:#ff4fa3;--pink2:#ff83bd;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#aaa6b4}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-body{min-height:100vh;color:#fff;background:radial-gradient(ellipse at 15% 5%,rgba(255,55,153,.22),transparent 38%),radial-gradient(ellipse at 90% 75%,rgba(117,65,255,.16),transparent 40%),linear-gradient(145deg,#08080d,#111018 55%,#08080d);background-attachment:fixed}
-.shell{width:min(900px,94%);margin:auto;padding:26px 0 24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:17px;color:#fff;font-size:25px;font-weight:800;background:linear-gradient(145deg,rgba(255,79,163,.35),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 30px rgba(255,45,145,.2),inset 0 1px 0 #ffffff55;backdrop-filter:blur(22px)}
-.brand h1{font-size:23px;letter-spacing:1.4px}.brand p{color:var(--muted);font-size:12px;margin-top:4px}
-.online{display:flex;align-items:center;gap:7px;color:#c9c5d1;font-size:12px;padding:9px 12px;border-radius:30px;border:1px solid var(--line);background:rgba(255,255,255,.055);backdrop-filter:blur(18px)}
-.dot{width:7px;height:7px;border-radius:50%;background:#48df9a;box-shadow:0 0 10px #48df9a}
-.tabs{display:flex;gap:8px;padding:6px;margin-bottom:17px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.055);box-shadow:0 12px 35px #0005;backdrop-filter:blur(25px)}
-.tab{flex:1;padding:13px 10px;border:1px solid transparent;border-radius:14px;color:#c9c5d1;background:transparent;font-size:14px;font-weight:700;cursor:pointer}
-.tab.active{color:#fff;border-color:#ffffff22;background:linear-gradient(135deg,rgba(255,79,163,.28),rgba(255,255,255,.09));box-shadow:inset 0 1px 0 #ffffff25,0 5px 18px #0003}
-.panel{border:1px solid rgba(255,255,255,.15);border-radius:27px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(30px)}
-.teacher-head{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.09)}.teacher-head h2{font-size:19px;margin-bottom:7px}.teacher-head p{color:var(--muted);font-size:13px;line-height:1.7}
-.chat{height:min(54vh,520px);min-height:290px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
-.welcome{margin:auto;max-width:470px;text-align:center;padding:25px 12px;color:#e9e5ee}.welcome-mark{width:66px;height:66px;display:grid;place-items:center;margin:0 auto 16px;border-radius:23px;font-size:31px;background:linear-gradient(145deg,rgba(255,79,163,.35),rgba(255,255,255,.08));border:1px solid #ffffff25;box-shadow:0 10px 35px #ff39952b,inset 0 1px 0 #ffffff44}.welcome h3{font-size:21px;margin-bottom:9px}.welcome p{color:var(--muted);font-size:14px;line-height:1.9}
-.message{display:flex;flex-direction:column;max-width:88%;gap:6px}.message.user{align-self:flex-start}.message.bot{align-self:flex-end}.sender{color:#aaa6b4;font-size:11px;padding:0 8px}
-.bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:14px;padding:12px 16px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.075);border-radius:19px 19px 5px 19px;box-shadow:inset 0 1px 0 #ffffff12;backdrop-filter:blur(18px)}
-.user .bubble{background:linear-gradient(135deg,rgba(255,79,163,.25),rgba(255,255,255,.07));border-color:rgba(255,100,175,.25);border-radius:19px 19px 19px 5px}
-.typing{color:var(--pink2);font-size:13px;padding:5px 8px}
-.composer-wrap{padding:14px;border-top:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.12)}
-.composer{display:flex;align-items:flex-end;gap:8px;padding:8px;border-radius:21px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.075);box-shadow:inset 0 1px 0 #ffffff12,0 8px 25px #0003;backdrop-filter:blur(25px)}
-textarea,input,select{width:100%;color:#fff;outline:none;border:0;background:transparent;font-size:15px}
-#question{resize:none;min-height:45px;max-height:130px;padding:11px 10px;line-height:1.6;flex:1}
-#question::placeholder,input::placeholder,textarea::placeholder{color:#aaa5b2}
-.send,.attach{flex:0 0 44px;height:44px;border:1px solid #ffffff25;border-radius:15px;color:#fff;cursor:pointer}
-.send{font-size:20px;background:linear-gradient(145deg,#ff5bab,#d92d91);box-shadow:0 5px 18px #ff39954a}
-.send:disabled{opacity:.55;cursor:wait}
-.attach{font-size:21px;background:rgba(255,255,255,.09);border-color:var(--line)}
-.file-input{display:none}
-.file-chip{display:flex;align-items:center;gap:9px;margin:0 4px 9px;padding:9px 12px;border:1px solid #ff83bd55;border-radius:13px;background:rgba(255,79,163,.09);font-size:12px;color:#f5dce9}
-.file-chip button{border:0;background:transparent;color:#ff9bc9;font-size:18px;cursor:pointer}
-.hint{color:#85818e;font-size:11px;text-align:center;margin-top:9px}
-.translator{padding:22px}.translator h2{font-size:19px;margin-bottom:17px}.field-label{display:block;color:#d9d4df;font-size:13px;margin:14px 0 8px}
-.select-row{display:flex;gap:10px;align-items:center}.select-box,.translate-input{border:1px solid var(--line);background:rgba(0,0,0,.19);border-radius:15px;padding:13px;backdrop-filter:blur(15px)}
-select option{color:#fff;background:#17131e}.swap{flex:0 0 42px;height:42px;border:1px solid var(--line);border-radius:14px;color:#fff;background:rgba(255,255,255,.08);font-size:18px;cursor:pointer}
-#translateInput{min-height:110px;resize:vertical;line-height:1.7}.actions{display:flex;gap:9px;margin-top:12px}
-.action-btn{flex:1;padding:13px;border:1px solid var(--line);border-radius:14px;color:#fff;background:rgba(255,255,255,.07);cursor:pointer;font-weight:650}
-.primary{width:100%;margin-top:12px;padding:14px;border:1px solid #ffffff22;border-radius:15px;color:#fff;cursor:pointer;font-weight:750;background:linear-gradient(135deg,#ff5bab,#c832a2);box-shadow:0 8px 25px #ff39952b}
-.result{display:none;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:15px;padding:15px;border:1px solid rgba(255,100,175,.25);border-radius:16px;background:rgba(255,79,163,.08);line-height:1.9}
-.status{text-align:center;color:var(--pink2);font-size:12px;margin-top:12px}footer{text-align:center;color:#77727f;font-size:11px;padding:22px 0 5px}
-.creator-watermark{position:fixed;left:50%;bottom:9px;transform:translateX(-50%);z-index:20;pointer-events:none;white-space:nowrap;color:rgba(255,255,255,.42);font-size:11px;font-weight:650;letter-spacing:2.2px;text-transform:lowercase;text-shadow:0 0 12px rgba(255,79,163,.28)}
-.hidden{display:none!important}
-#ventQuestion{resize:none;min-height:45px;max-height:130px;padding:11px 10px;line-height:1.6;flex:1}
-@media(max-width:520px){.shell{width:94%;padding-top:18px}.brand h1{font-size:20px}.online{font-size:10px;padding:8px 9px}.chat{height:54vh;padding:15px}.message{max-width:94%}.teacher-head{padding:18px}.translator{padding:17px}.composer{gap:6px;padding:6px}.send,.attach{flex-basis:40px;height:40px}}
-/* PRAV AI - BLACK & NEON PINK DESIGN */
-:root{
- --pink:#ff1493;
- --pink2:#ff69b4;
- --glass:rgba(255,255,255,.055);
- --line:rgba(255,20,147,.35);
- --muted:#c9b8cc;
-}
-html{scroll-behavior:smooth}
-body{
- background:
- radial-gradient(ellipse at 75% 15%,rgba(255,20,147,.18),transparent 35%),
- radial-gradient(ellipse at 10% 85%,rgba(180,0,120,.12),transparent 35%),
- #050407!important;
- color:white!important;
-}
-.shell{max-width:1180px!important}
-header{
- padding:16px!important;
- border:1px solid var(--line)!important;
- border-radius:24px!important;
- background:rgba(18,10,22,.8)!important;
- box-shadow:0 0 28px rgba(255,20,147,.12)!important;
- backdrop-filter:blur(18px);
-}
-.brand-icon{
- background:linear-gradient(145deg,#ff1493,#8c176a)!important;
- box-shadow:0 0 22px rgba(255,20,147,.55);
-}
-.tabs{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:10px;
- background:transparent!important;
-}
-.tab{
- border:1px solid var(--line)!important;
- border-radius:15px!important;
- background:rgba(255,20,147,.06)!important;
- color:white!important;
- padding:13px 5px!important;
-}
-.tab.active{
- background:linear-gradient(135deg,#ff1493,#a90070)!important;
- box-shadow:0 0 18px rgba(255,20,147,.3);
-}
-.panel{
- border:1px solid var(--line)!important;
- border-radius:28px!important;
- background:linear-gradient(145deg,rgba(30,17,34,.85),rgba(8,7,12,.95))!important;
- box-shadow:0 18px 55px rgba(0,0,0,.35),0 0 24px rgba(255,20,147,.08)!important;
- backdrop-filter:blur(18px);
- padding:22px!important;
-}
-.teacher-head{
- position:relative;
- overflow:hidden;
- min-height:240px;
- padding:35px!important;
- border:1px solid var(--line)!important;
- border-radius:25px!important;
- background:
- radial-gradient(circle at 20% 50%,rgba(255,20,147,.2),transparent 35%),
- linear-gradient(110deg,#100812,#26091f)!important;
-}
-.teacher-head:after{
- content:"🤖";
- position:absolute;
- left:5%;
- top:50%;
- transform:translateY(-50%);
- font-size:clamp(100px,15vw,180px);
- filter:drop-shadow(0 0 22px #ff1493);
-}
-.teacher-head h2{
- font-size:clamp(25px,4vw,40px)!important;
- max-width:65%;
-}
-.teacher-head p{
- max-width:60%;
- color:#e8cde1!important;
- line-height:1.9;
-}
-.chat{
- border-color:rgba(255,20,147,.2)!important;
- background:rgba(0,0,0,.2)!important;
- border-radius:22px!important;
-}
-.composer{
- border:1px solid rgba(255,20,147,.5)!important;
- border-radius:28px!important;
- background:rgba(15,9,19,.95)!important;
- box-shadow:0 0 20px rgba(255,20,147,.12);
- padding:10px!important;
-}
-.send,.primary{
- background:linear-gradient(135deg,#ff1493,#b00075)!important;
- border:1px solid #ff70c2!important;
- box-shadow:0 0 18px rgba(255,20,147,.3);
-}
-.attach,.action-btn,.swap{
- border:1px solid var(--line)!important;
- background:rgba(255,20,147,.1)!important;
- color:#ffd9ef!important;
- border-radius:14px!important;
-}
-.select-box,.result{
- border-color:var(--line)!important;
- background:rgba(5,4,8,.7)!important;
-}
-input,textarea,select{
- color:white!important;
-}
-input::placeholder,textarea::placeholder{
- color:#b9a5b5!important;
-}
-.message .bubble{
- border:1px solid rgba(255,20,147,.2);
- border-radius:18px!important;
-}
-footer{color:#c9a8c0!important}
-.creator-watermark{color:#d7b8d0!important}
-
-@media(max-width:600px){
- .shell{width:94%!important}
- .panel{padding:13px!important}
- .teacher-head{
-  min-height:190px;
-  padding:22px!important;
- }
- .teacher-head:after{
-  font-size:85px;
-  left:1%;
-  opacity:.75;
- }
- .teacher-head h2{
-  font-size:23px!important;
-  max-width:72%;
- }
- .teacher-head p{
-  font-size:13px;
-  max-width:72%;
- }
- .tabs{gap:5px}
- .tab{font-size:12px!important}
-  }
-
-/* PRAV AI — reference-matched Liquid Glass interface */
-:root{--hot:#f20aa4;--violet:#8b45ff;--cyan:#39d8ff;--glass:rgba(30,12,37,.48);--edge:rgba(255,37,183,.48)}
-html,body{min-height:100%;background:#050208!important}
-body{background:radial-gradient(ellipse at 80% 20%,#4b0640 0,transparent 33%),radial-gradient(ellipse at 45% 90%,#21083b 0,transparent 35%),#050208!important;color:#fff}
-.shell{width:100%!important;max-width:none!important;min-height:100vh;margin:0!important;padding:16px 18px!important;display:grid;grid-template-columns:308px minmax(0,1fr);grid-template-rows:76px 1fr;gap:14px 26px}
-.prav-side{grid-column:1;grid-row:1/3;min-height:calc(100vh - 32px);padding:20px 14px;display:flex;flex-direction:column;gap:18px;border:1px solid rgba(255,30,175,.55);border-radius:27px;background:linear-gradient(160deg,rgba(24,7,27,.88),rgba(5,4,10,.88));box-shadow:0 0 32px #ff149326,inset 0 1px #ffffff20;backdrop-filter:blur(28px)}
-.prav-side-brand{display:flex;align-items:center;gap:12px;padding:6px 4px 20px;border-bottom:1px solid #ff35b533}
-.prav-side-cap{font-size:47px;color:#ff1493;filter:drop-shadow(0 0 12px #ff1493)}
-.prav-side-brand h1{font-size:29px;letter-spacing:1px}.prav-side-brand h1 span{color:#ff1493}.prav-side-brand p{font-size:15px;color:#e5cde2;margin-top:3px}
-.prav-side .tabs{display:flex;flex-direction:column;gap:8px;padding:0;margin:0;border:0;background:transparent;box-shadow:none}
-.prav-side .tab{flex:none;text-align:right;padding:14px 15px!important;border:1px solid transparent!important;border-radius:16px!important;background:transparent!important;color:#f4eaf4!important;font-size:16px!important}
-.prav-side .tab:before{display:inline-grid;place-items:center;width:36px;margin-left:13px;font-size:22px}
-#teacherTab:before{content:"⌂"}#translatorTab:before{content:"文"}#ventTab:before{content:"☏"}#pdfTab:before{content:"▧"}
-.prav-side .tab.active{background:linear-gradient(100deg,#ff1493,#a90070)!important;border-color:#ff8bd5!important;box-shadow:0 0 20px #ff14934d,inset 0 1px #ffffff55}
-.prav-side-foot{margin-top:auto;padding:16px 10px;text-align:center;border:1px solid #ff2cb455;border-radius:19px;background:linear-gradient(145deg,#25051f,#08050c);color:#f5d5ed;font-size:14px;line-height:1.8}
-.prav-side-foot b{color:#ff69c6}
-.shell>header{grid-column:2;grid-row:1;margin:0!important;padding:12px 22px!important;border:1px solid #ff35b544!important;border-radius:26px!important;background:rgba(13,5,17,.58)!important;box-shadow:0 0 22px #ff14931a!important;backdrop-filter:blur(28px);min-width:0}
-.brand{display:none!important}.online{font-size:15px!important;border:0!important;background:transparent!important}
-.shell>header:before{content:"ذكاء اصطناعي للتعليم المصري　🇪🇬";font-size:19px;font-weight:700;padding:12px 30px;border:1px solid #ff1493;border-radius:35px;background:rgba(20,5,24,.58);box-shadow:0 0 18px #ff14932b}
-.shell>main{grid-column:2;grid-row:2;min-width:0;display:flex;flex-direction:column}
-.panel{padding:0!important;border:1px solid #ff14936b!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(30,7,34,.72),rgba(5,4,10,.83))!important;box-shadow:0 0 28px #ff14931c,inset 0 1px #ffffff18!important;backdrop-filter:blur(30px)}
-#teacherSection{display:flex;flex-direction:column;min-height:calc(100vh - 122px);overflow:hidden}
-.teacher-head{position:relative;min-height:160px!important;padding:24px 30px!important;border:0!important;border-bottom:1px solid #ff14932c!important;border-radius:0!important;background:radial-gradient(ellipse at 80% 45%,#5d0750aa,transparent 45%),linear-gradient(100deg,#100510,#170719)!important}
-.teacher-head:after{content:"🤖";font-size:112px!important;left:4%!important;opacity:.85;filter:drop-shadow(0 0 20px #ff1493)!important}
-.teacher-head h2{max-width:70%!important;font-size:clamp(23px,3vw,35px)!important}.teacher-head p{max-width:68%!important;color:#e8c8e2!important;font-size:15px!important}
-.voice-stage{position:relative;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:24px 12px 18px;background:radial-gradient(ellipse at center,rgba(99,0,105,.32),transparent 52%),linear-gradient(180deg,rgba(8,3,14,.25),rgba(9,3,15,.65))}
-.voice-stage:before,.voice-stage:after{content:"";position:absolute;width:520px;height:150px;border:1px solid #ad27ff25;border-radius:50%;transform:rotate(-8deg);pointer-events:none}
-.voice-stage:after{width:640px;height:190px;transform:rotate(8deg)}
-.voice-orb{width:205px;height:205px;border-radius:50%;position:relative;z-index:1;background:radial-gradient(circle at 34% 24%,#fff 0 2%,#ffb8ff 4%,#dc27ff 22%,#6b1aff 48%,#1611a4 67%,#09c8ff 82%,#ef39f9 100%);box-shadow:0 0 22px #ff38ff,0 0 65px #b000ff9c,0 0 115px #4a17ff63,inset -15px -18px 35px #05035c,inset 12px 10px 35px #ffb8ff;animation:orbPulse 3.4s ease-in-out infinite}
-.voice-orb:before{content:"";position:absolute;inset:13px;border-radius:50%;border:2px solid #ffffff83;box-shadow:inset 0 0 25px #ffffff45;transform:rotate(-25deg) scaleY(.56)}
-.voice-orb:after{content:"";position:absolute;inset:48px -12px;border-radius:50%;border-top:9px solid #ffbaffc9;border-bottom:7px solid #4ce7ffb0;filter:blur(1px);transform:rotate(-25deg)}
-.voice-waves{position:absolute;top:48%;left:5%;right:5%;height:110px;display:flex;align-items:center;justify-content:space-around;gap:5px;opacity:.85}
-.voice-waves i{width:5px;height:var(--h);border-radius:9px;background:linear-gradient(#f600bd,#7a39ff,#35cfff);box-shadow:0 0 12px #e800e9;animation:wave 1s ease-in-out infinite alternate;animation-delay:var(--d)}
-.voice-caption{position:relative;z-index:2;margin-top:48px;text-align:center}.voice-caption strong{display:block;font-size:24px}.voice-caption span{display:block;margin-top:8px;font-size:17px;color:#e2a8ef}
-.voice-actions{position:relative;z-index:2;margin-top:16px}.voice-actions button{padding:12px 28px;border-radius:30px;border:1px solid #ff4bc2;color:#fff;background:rgba(25,5,31,.7);box-shadow:0 0 18px #ff14933b;cursor:pointer}
-.chat{height:190px!important;min-height:120px!important;padding:15px 20px!important;background:rgba(0,0,0,.19)!important;border:0!important;border-top:1px solid #ff14932a!important;border-radius:0!important}
-.composer-wrap{padding:10px 14px 13px!important;border-top:1px solid #ff14934a!important;background:rgba(12,3,17,.68)!important}
-.composer{border-radius:35px!important;border:1px solid #ff1493a8!important;background:rgba(24,5,29,.68)!important;padding:8px!important;box-shadow:0 0 20px #ff149329!important}
-.send,.attach{border-radius:50%!important;width:52px;height:52px;flex-basis:52px!important}
-.send{font-size:27px!important}.attach{font-size:22px!important}
-#question{min-height:50px!important;font-size:16px!important}
-.hint{display:none!important}
-.translator{padding:24px!important}
-.creator-watermark{display:none}
-@keyframes orbPulse{0%,100%{transform:scale(.97);filter:hue-rotate(0)}50%{transform:scale(1.04);filter:hue-rotate(22deg)}}
-@keyframes wave{from{transform:scaleY(.55);opacity:.65}to{transform:scaleY(1.18);opacity:1}}
-@media(max-width:850px){.shell{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;padding:9px!important;gap:9px}.prav-side{grid-column:1;grid-row:2;min-height:0;padding:8px;border-radius:19px}.prav-side-brand,.prav-side-foot{display:none}.prav-side .tabs{flex-direction:row;overflow-x:auto}.prav-side .tab{white-space:nowrap;font-size:12px!important;padding:10px 12px!important}.prav-side .tab:before{display:none}.shell>header{grid-column:1;grid-row:1;padding:10px!important}.shell>header:before{font-size:13px;padding:9px 12px}.shell>main{grid-column:1;grid-row:3}#teacherSection{min-height:calc(100vh - 145px)}.teacher-head{min-height:120px!important;padding:18px!important}.teacher-head:after{font-size:72px!important}.voice-stage{min-height:280px}.voice-orb{width:160px;height:160px}.voice-waves{left:2%;right:2%}.voice-caption{margin-top:35px}.voice-caption strong{font-size:19px}.chat{height:160px!important}}
-@media(max-width:460px){.shell>header:before{font-size:11px}.online{font-size:11px!important}.voice-stage{min-height:255px}.voice-orb{width:135px;height:135px}.voice-waves i{width:3px}.teacher-head h2,.teacher-head p{max-width:72%!important}.teacher-head:after{left:0!important}}
-
-
-/* Navigation, avatars and voice modal refinement */
-.prav-side .tabs{display:flex;flex-direction:column;gap:7px;padding:0;margin:0;border:0;background:transparent;box-shadow:none;width:100%}
-.prav-side .tab{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:right;white-space:normal;padding:11px 12px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#f7eaf4!important;font-size:15px!important}
-.prav-side .tab:before{display:grid;place-items:center;flex:0 0 34px;width:34px;margin:0;font-size:22px}
-#homeTab:before{content:"⌂"}#teacherTab:before{content:"🤖"}#damimoTab:before{content:"▧"}#translatorTab:before{content:"文"}#plannerTab:before{content:"▦"}#toolsTab:before{content:"⚒"}#chatsTab:before{content:"☏"}#settingsTab:before{content:"⚙"}#ownerTab:before{content:"♛"}
-.prav-side .tab small{margin-right:auto;padding:4px 8px;border-radius:20px;background:#f00091;color:white;font-size:10px}
-.prav-side .tab.active{background:linear-gradient(100deg,#f00091,#9d075e)!important;border-color:#ff91d8!important;box-shadow:0 0 20px #ff14934d,inset 0 1px #ffffff55}
-.prav-side .owner-tab{margin-top:5px;border:1px solid #ffb000!important;background:linear-gradient(100deg,#281000,#13070b)!important;color:#ffe4a0!important;box-shadow:0 0 14px #ffad0029}
-#pravVoiceStage{display:none!important}#pravVoiceStage.voice-open{display:flex!important}
-#pravVoiceStage.voice-open{display:flex!important;position:fixed!important;z-index:1000;inset:4vh 4vw!important;min-height:0!important;border:1px solid #ff39c2;border-radius:30px!important;box-shadow:0 0 80px #f0009170!important;background:radial-gradient(ellipse at center,#32043d,#09030e 70%)!important}
-#pravVoiceStage .voice-actions button{font-size:16px}
-.voice-close{position:absolute;top:16px;left:16px;z-index:5;border:1px solid #ff4bc2;border-radius:50%;width:44px;height:44px;background:#21071f;color:white;font-size:24px}
-#pravMicOpen{flex:0 0 48px!important;width:48px;height:48px!important;background:rgba(255,20,147,.16)!important;border-color:#ff1493!important}
-.message{display:grid!important;grid-template-columns:38px minmax(0,1fr);column-gap:9px;align-items:start;max-width:90%!important}
-.message .sender{grid-column:2;grid-row:1;padding:0 5px}
-.message .bubble{grid-column:2;grid-row:2}
-.message:before{grid-column:1;grid-row:1/3;content:"";width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:1px solid #ff70ca;background:linear-gradient(145deg,#ff1493,#7e1aff);box-shadow:0 0 14px #ff14934a}
-.message.user:before{content:"👤";background:linear-gradient(145deg,#ff1493,#9b1e76)}
-.message.bot:before{content:"🤖";background:linear-gradient(145deg,#32204b,#0d1634);border-color:#7d6aff;box-shadow:0 0 14px #754bff55}
-.message.user{align-self:flex-start}.message.bot{align-self:flex-end}
-#extraContent h2{font-size:25px;margin-bottom:12px}#extraContent p{color:#d8c4d7;line-height:1.9;margin:8px 0}
-.feature-tile{padding:18px;margin:12px 0;border:1px solid #ff14934d;border-radius:18px;background:rgba(255,255,255,.045)}
-.feature-tile button{margin-top:10px;padding:10px 16px;border-radius:22px;border:1px solid #ff1493;background:#a90070;color:white}
-@media(max-width:850px){.prav-side .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:thin}.prav-side .tab{flex:0 0 auto;width:auto;min-height:44px;font-size:12px!important}.prav-side .tab:before{display:none}.prav-side .tab small{margin-right:3px}.message{max-width:96%!important}}
-
-
-/* Final reference layout pass */
-html,body{background:#030106!important;color:#fff!important}
-.shell{width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:16px 18px!important;display:grid!important;grid-template-columns:310px minmax(0,1fr)!important;grid-template-rows:76px minmax(0,1fr)!important;gap:14px 24px!important}
-.prav-side{grid-column:1!important;grid-row:1/3!important;min-height:calc(100vh - 32px)!important;padding:18px 13px!important;display:flex!important;flex-direction:column!important;gap:18px!important;border:1px solid #ff27b7a8!important;border-radius:27px!important;background:linear-gradient(155deg,rgba(25,5,25,.96),rgba(4,3,9,.96))!important;box-shadow:0 0 30px #ff14932c,inset 0 1px #fff2!important;backdrop-filter:blur(28px)!important}
-.prav-side-brand{display:flex;align-items:center;gap:12px;padding:5px 4px 18px;border-bottom:1px solid #ff3ac044}
-.prav-side-cap{font-size:55px!important;filter:drop-shadow(0 0 13px #ff1493)}
-.prav-side-brand h1{font-size:29px!important}.prav-side-brand h1 span{color:#ff1493}.prav-side-brand p{font-size:15px;color:#f1d6ed;margin-top:2px}
-.prav-side .tabs{width:100%!important;display:flex!important;flex-direction:column!important;gap:7px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-.prav-side .tab{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:51px!important;flex:none!important;text-align:right!important;padding:10px 12px!important;border:1px solid transparent!important;border-radius:15px!important;background:transparent!important;color:#f7eaf4!important;font-size:15px!important}
-.prav-side .tab:before{display:grid!important;place-items:center!important;flex:0 0 35px!important;width:35px!important;margin:0!important;font-size:23px!important}
-#homeTab:before{content:"⌂"}#teacherTab:before{content:"🤖"}#damimoTab:before{content:"◇"}#translatorTab:before{content:"🎙"}#plannerTab:before{content:"▦"}#toolsTab:before{content:"⚒"}#chatsTab:before{content:"☏"}#settingsTab:before{content:"⚙"}#ownerTab:before{content:"♛"}
-.prav-side .tab.active{background:linear-gradient(100deg,#f00091,#a00068)!important;border-color:#ff9cdd!important;box-shadow:0 0 18px #ff14935a,inset 0 1px #fff6!important}
-.prav-side .tab small{margin-right:auto!important;white-space:nowrap;padding:5px 9px;border-radius:22px;background:linear-gradient(110deg,#f00091,#ff9a00);color:white;font-size:11px;box-shadow:0 0 12px #ff149366}
-.prav-side .owner-tab{margin-top:3px!important;border:1px solid #ffb000!important;background:linear-gradient(100deg,#291000,#10060a)!important;color:#ffe3a1!important;box-shadow:0 0 14px #ffad0030!important}
-.prav-side-foot{margin-top:auto!important;padding:13px 8px!important;text-align:center;border:1px solid #ff29b477!important;border-radius:19px!important;background:linear-gradient(145deg,#28051f,#08050c)!important;color:#f5d5ed!important;font-size:14px!important;line-height:1.8!important}
-.shell>header{grid-column:2!important;grid-row:1!important;margin:0!important;padding:10px 20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;border:1px solid #ff35b555!important;border-radius:25px!important;background:rgba(12,4,16,.7)!important;box-shadow:0 0 22px #ff149326!important;backdrop-filter:blur(28px)!important}
-.shell>header .brand{display:none!important}
-.shell>header:before{content:"ذكاء اصطناعي للتعليم المصري　🇪🇬";font-size:19px;font-weight:750;padding:11px 30px;border:1px solid #ff1493;border-radius:35px;background:rgba(20,5,24,.68);box-shadow:0 0 18px #ff14933b}
-.shell>main{grid-column:2!important;grid-row:2!important;min-width:0!important;display:flex!important;flex-direction:column!important}
-#teacherSection{display:flex;flex-direction:column;min-height:calc(100vh - 122px)!important;overflow:hidden!important;border:1px solid #ff14936b!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(30,7,34,.72),rgba(5,4,10,.85))!important;box-shadow:0 0 30px #ff149323,inset 0 1px #fff2!important}
-.teacher-head{position:relative!important;min-height:195px!important;padding:30px 35px!important;border:0!important;border-bottom:1px solid #ff14932c!important;border-radius:0!important;background:radial-gradient(ellipse at 80% 45%,#5d0750aa,transparent 45%),linear-gradient(100deg,#100510,#170719)!important;overflow:hidden}
-.teacher-head h2{max-width:68%!important;font-size:clamp(23px,3vw,36px)!important}.teacher-head p{max-width:66%!important;color:#e8c8e2!important;font-size:15px!important}
-.prav-hero-robot{position:absolute;right:4%;bottom:-22px;width:190px;height:205px;filter:drop-shadow(0 0 20px #ff1493)}
-.chat{flex:1!important;height:auto!important;min-height:300px!important;padding:22px 24px!important;background:radial-gradient(ellipse at 70% 90%,#32064a33,transparent 40%)!important}
-.message{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;column-gap:10px!important;align-items:start!important;max-width:88%!important;gap:5px 10px!important}
-.message .sender{grid-column:2!important;grid-row:1!important;padding:0 5px!important;color:#e6bce0!important;font-size:12px!important}
-.message .bubble{grid-column:2!important;grid-row:2!important;padding:14px 17px!important;border:1px solid #a64aff88!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(84,30,133,.62),rgba(20,7,39,.8))!important;box-shadow:inset 0 1px #fff2,0 0 17px #9c31ff20!important;font-size:15px!important}
-.message.user .bubble{background:linear-gradient(125deg,rgba(111,24,151,.7),rgba(21,11,57,.9))!important;border-color:#ff4bc2!important}
-.message:before{content:"";grid-column:1!important;grid-row:1/3!important;width:44px!important;height:44px!important;display:grid!important;place-items:center!important;border-radius:50%!important;border:1px solid #ff70ca!important;background:radial-gradient(circle at 35% 25%,#fff,#ff8de0 18%,#9d1a9c 50%,#13072b 80%)!important;box-shadow:0 0 14px #ff14934a!important}
-.message.user:before{content:"👤"!important;font-size:22px!important;background:linear-gradient(145deg,#f8d8ef,#a34cbb)!important}
-.message.bot:before{content:"🤖"!important;font-size:22px!important;background:linear-gradient(145deg,#8a4bff,#111b5a)!important;border-color:#8e75ff!important;box-shadow:0 0 14px #754bff55!important}
-.message.user{align-self:flex-start!important}.message.bot{align-self:flex-end!important}
-.composer-wrap{padding:10px 14px 13px!important;border-top:1px solid #ff14934a!important;background:rgba(12,3,17,.72)!important}
-.composer{border-radius:35px!important;border:1px solid #ff1493a8!important;background:rgba(24,5,29,.78)!important;padding:8px!important;box-shadow:0 0 20px #ff149329!important}
-#pravMicOpen{flex:0 0 48px!important;width:48px!important;height:48px!important;border-radius:50%!important;background:rgba(255,20,147,.16)!important;border-color:#ff1493!important}
-.send,.attach{border-radius:50%!important;width:50px!important;height:50px!important;flex:0 0 50px!important}
-.send{font-size:27px!important}
-#question{min-height:50px!important;font-size:16px!important}
-#pravVoiceStage{display:none!important}#pravVoiceStage.voice-open{display:flex!important;position:fixed!important;z-index:1000!important;inset:4vh 4vw!important;min-height:0!important;border:1px solid #ff39c2!important;border-radius:30px!important;box-shadow:0 0 80px #f0009170!important;background:radial-gradient(ellipse at center,#32043d,#09030e 70%)!important}
-.voice-orb{width:205px!important;height:205px!important}
-@media(max-width:850px){.shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;padding:9px!important;gap:9px!important}.prav-side{grid-column:1!important;grid-row:2!important;min-height:0!important;padding:8px!important;border-radius:19px!important}.prav-side-brand,.prav-side-foot{display:none!important}.prav-side .tabs{flex-direction:row!important;overflow-x:auto!important;scrollbar-width:thin}.prav-side .tab{flex:0 0 auto!important;width:auto!important;min-height:44px!important;font-size:12px!important;padding:9px 12px!important}.prav-side .tab:before{display:none!important}.prav-side .tab small{margin-right:3px!important}.shell>header{grid-column:1!important;grid-row:1!important;padding:10px!important}.shell>header:before{font-size:12px;padding:9px 12px}.shell>main{grid-column:1!important;grid-row:3!important}#teacherSection{min-height:calc(100vh - 145px)!important}.teacher-head{min-height:145px!important;padding:20px!important}.prav-hero-robot{width:135px;height:150px;right:1%;bottom:-12px}.teacher-head h2,.teacher-head p{max-width:68%!important}.chat{min-height:260px!important;padding:14px!important}.message{max-width:96%!important}}
-@media(max-width:460px){.shell>header:before{font-size:10px}.online{font-size:10px!important}.prav-hero-robot{width:100px;height:120px}.teacher-head{min-height:125px!important}.voice-orb{width:145px!important;height:145px!important}}
-
-
-/* PRAV AI — Native companion visual match */
-:root{--prav-ink:#080812;--prav-pink:#ff2ca6;--prav-violet:#9668ff;--prav-cyan:#54dfff;--prav-glass:rgba(255,255,255,.075);--prav-stroke:rgba(255,255,255,.17)}
-html{background:#080812}
-body{background-color:#080812!important;background-image:radial-gradient(ellipse at 12% 4%,rgba(255,44,166,.19),transparent 34%),radial-gradient(ellipse at 88% 13%,rgba(137,91,255,.19),transparent 34%),radial-gradient(ellipse at 65% 100%,rgba(63,203,255,.11),transparent 38%),linear-gradient(145deg,#080812,#100d1b 55%,#070811)!important;background-attachment:fixed!important}
-.shell{width:min(1500px,100%);max-width:1500px;padding:18px 18px calc(22px + env(safe-area-inset-bottom))!important;gap:16px!important;grid-template-columns:250px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
-.prav-side{grid-column:1!important;grid-row:1/3!important;position:sticky!important;top:18px!important;height:calc(100vh - 36px)!important;min-height:620px!important;padding:18px 14px!important;border:1px solid var(--prav-stroke)!important;border-radius:30px!important;background:linear-gradient(155deg,rgba(34,25,52,.78),rgba(9,9,19,.76))!important;box-shadow:inset 0 1px 0 #ffffff30,0 20px 55px #0006,0 0 38px #8d55ff16!important;backdrop-filter:blur(28px) saturate(160%)!important;-webkit-backdrop-filter:blur(28px) saturate(160%)!important}
-.prav-side-brand{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:9px 5px 22px!important;margin-bottom:16px!important;border-bottom:1px solid #ffffff18!important}
-.prav-side-brand h1{font-size:27px!important;letter-spacing:1px!important}.prav-side-brand h1 span{background:linear-gradient(100deg,#ff56b8,#b28aff 55%,#68dfff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-.prav-side-cap{width:54px!important;height:54px!important;display:grid!important;place-items:center!important;border-radius:19px!important;font-size:28px!important;background:linear-gradient(145deg,rgba(255,65,174,.3),rgba(135,100,255,.22),rgba(70,210,255,.12))!important;border:1px solid #ffffff35!important;box-shadow:inset 0 1px 0 #ffffff55,0 8px 25px #a45aff30!important}
-.prav-side .tabs{display:grid!important;gap:8px!important;overflow:visible!important}
-.prav-side .tab{width:100%!important;min-height:47px!important;text-align:right!important;padding:11px 14px!important;border:1px solid #ffffff10!important;border-radius:17px!important;color:#f5efff!important;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))!important;box-shadow:inset 0 1px 0 #ffffff12!important;backdrop-filter:blur(16px)!important}
-.prav-side .tab:hover,.prav-side .tab.active{border-color:#ffffff38!important;background:linear-gradient(115deg,rgba(255,44,166,.28),rgba(145,94,255,.22),rgba(73,205,255,.12))!important;box-shadow:inset 0 1px 0 #ffffff3a,0 8px 24px #9b55ff20!important;transform:translateX(-2px)}
-.prav-side .tab small{color:#ffd0ef!important}
-.prav-side-foot{margin-top:auto!important;padding:14px 8px!important;text-align:center!important;border:1px solid #ffffff1b!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025))!important;color:#e7dcf5!important;box-shadow:inset 0 1px 0 #ffffff1c!important}
-.prav-side-foot b{border-color:#ffffff24!important;background:linear-gradient(100deg,rgba(255,44,166,.18),rgba(137,91,255,.16))!important;color:#ffd8f0!important}
-.shell>header{grid-column:2!important;grid-row:1!important;min-height:66px!important;padding:10px 18px!important;border:1px solid var(--prav-stroke)!important;border-radius:23px!important;background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;box-shadow:inset 0 1px 0 #ffffff24,0 12px 35px #0003!important;backdrop-filter:blur(26px) saturate(155%)!important;-webkit-backdrop-filter:blur(26px) saturate(155%)!important}
-.shell>header:before{content:"ذكاء اصطناعي للتعليم المصري　🇪🇬"!important;font-size:clamp(13px,1.5vw,18px)!important;font-weight:800!important;padding:10px 18px!important;border:1px solid #ffffff24!important;border-radius:30px!important;background:linear-gradient(110deg,rgba(255,44,166,.15),rgba(145,94,255,.13),rgba(73,205,255,.08))!important;box-shadow:inset 0 1px 0 #ffffff28,0 6px 20px #9b55ff18!important}
-.online{border-color:#ffffff20!important;background:rgba(255,255,255,.06)!important;border-radius:30px!important}
-.shell>main{grid-column:2!important;grid-row:2!important;min-width:0!important}
-#teacherSection{min-height:calc(100vh - 120px)!important;border:1px solid #ffffff20!important;border-radius:30px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.022))!important;box-shadow:inset 0 1px 0 #ffffff25,0 20px 55px #0005!important;backdrop-filter:blur(24px) saturate(145%)!important;-webkit-backdrop-filter:blur(24px) saturate(145%)!important}
-.teacher-head{min-height:205px!important;padding:30px 36px!important;border-bottom:1px solid #ffffff17!important;background:radial-gradient(ellipse at 78% 45%,rgba(255,44,166,.20),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(112,78,255,.15),transparent 50%),linear-gradient(110deg,rgba(12,10,25,.55),rgba(35,18,48,.55))!important}
-.teacher-head h2{color:#fff!important;text-shadow:0 4px 25px #a65bff55!important}.teacher-head p{color:#d8d0e7!important}
-.prav-hero-robot{filter:drop-shadow(0 0 15px #ff4db855) drop-shadow(0 10px 18px #0008)!important;animation:pravRobotFloat 5s ease-in-out infinite}
-@keyframes pravRobotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.chat{background:radial-gradient(ellipse at 80% 90%,rgba(130,70,255,.10),transparent 42%)!important}
-.message .bubble{border:1px solid rgba(255,255,255,.17)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(135,80,190,.24),rgba(22,18,40,.72))!important;box-shadow:inset 0 1px 0 #ffffff20,0 10px 28px #0003!important}
-.message.user .bubble{background:linear-gradient(120deg,rgba(255,44,166,.23),rgba(130,85,255,.16))!important;border-color:rgba(255,110,196,.34)!important}
-.message:before{box-shadow:0 0 17px #a55aff38,inset 0 1px 0 #ffffff55!important}
-.composer-wrap{border-top:1px solid #ffffff18!important;background:rgba(9,8,18,.55)!important}
-.composer{border:1px solid rgba(255,255,255,.22)!important;border-radius:28px!important;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.045))!important;box-shadow:inset 0 1px 0 #ffffff32,0 12px 30px #0004!important;backdrop-filter:blur(25px) saturate(160%)!important}
-#question{color:#fff!important;background:transparent!important}
-#question::placeholder{color:#b9afc8!important}
-#pravMicOpen{background:linear-gradient(145deg,rgba(255,44,166,.24),rgba(145,94,255,.20))!important;border:1px solid #ffffff30!important;box-shadow:inset 0 1px 0 #ffffff35,0 5px 15px #ff2ca625!important}
-.send,.attach{border:1px solid #ffffff35!important;box-shadow:inset 0 1px 0 #ffffff55,0 8px 22px #965bff35!important}
-.send{background:linear-gradient(135deg,#ff3cae,#a66aff 58%,#4ccfff)!important}
-.attach{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045))!important}
-#pravVoiceStage.voice-open{border:1px solid #ffffff35!important;background:radial-gradient(ellipse at center,rgba(91,42,145,.7),rgba(8,7,18,.96) 70%)!important;box-shadow:0 0 80px #a54dff45!important}
-.voice-orb{filter:drop-shadow(0 0 28px #a65aff88)!important}
-button,input,textarea,select{accent-color:#ff4cae}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #67dfff!important;outline-offset:3px}
-@media(max-width:850px){
-.shell{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr)!important;padding:10px 10px calc(14px + env(safe-area-inset-bottom))!important;gap:10px!important}
-.prav-side{grid-column:1!important;grid-row:2!important;position:relative!important;top:auto!important;height:auto!important;min-height:0!important;padding:9px!important;border-radius:22px!important}
-.prav-side-brand,.prav-side-foot{display:none!important}
-.prav-side .tabs{display:flex!important;gap:7px!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;padding:1px!important}
-.prav-side .tabs::-webkit-scrollbar{display:none}
-.prav-side .tab{flex:0 0 auto!important;width:auto!important;min-height:43px!important;padding:9px 13px!important;font-size:12px!important;white-space:nowrap!important}
-.prav-side .tab:hover,.prav-side .tab.active{transform:none!important}
-.shell>header{grid-column:1!important;grid-row:1!important;min-height:55px!important;padding:8px 10px!important}
-.shell>header:before{font-size:12px!important;padding:8px 11px!important}
-.shell>main{grid-column:1!important;grid-row:3!important}
-#teacherSection{min-height:calc(100dvh - 145px - env(safe-area-inset-bottom))!important}
-.teacher-head{min-height:155px!important;padding:20px 17px!important}
-.prav-hero-robot{width:135px!important;height:150px!important;right:1%!important;bottom:-12px!important}
-.teacher-head h2,.teacher-head p{max-width:67%!important}
-.chat{min-height:260px!important;padding:14px!important}
-.message{max-width:96%!important}
-}
-@media(max-width:460px){
-.shell{padding:7px 7px calc(10px + env(safe-area-inset-bottom))!important;gap:8px!important}
-.shell>header:before{font-size:10px!important;padding:8px!important}
-.online{font-size:10px!important;padding:7px 9px!important}
-.teacher-head{min-height:132px!important;padding:16px 12px!important}
-.teacher-head h2{font-size:20px!important}.teacher-head p{font-size:12px!important}
-.prav-hero-robot{width:105px!important;height:122px!important}
-.voice-orb{width:145px!important;height:145px!important}
-.composer{padding:6px!important}
-#pravMicOpen{width:44px!important;height:44px!important;flex-basis:44px!important}
-.send,.attach{width:44px!important;height:44px!important;flex-basis:44px!important}
-}
-@media(prefers-reduced-motion:reduce){.prav-hero-robot{animation:none!important}}
-
-/* Layout correction: keep navigation inside the sidebar */
-.shell{grid-template-columns:250px minmax(0,1fr)!important;grid-template-rows:66px minmax(0,1fr)!important;align-items:stretch!important}
-.prav-side{grid-column:1!important;grid-row:1/3!important;align-self:stretch!important;min-width:0!important;overflow-y:auto!important;overflow-x:hidden!important}
-.prav-side .tabs{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
-.prav-side .tab{flex:0 0 auto!important;min-width:0!important;width:100%!important;white-space:normal!important}
-.shell>header{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
-.shell>main{grid-column:2!important;grid-row:2!important;min-width:0!important;width:100%!important}
-@media(max-width:850px){
- .shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)!important;align-items:start!important}
- .prav-side{grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important}
- .prav-side .tabs{display:flex!important;flex-direction:row!important;align-items:center!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important}
- .prav-side .tab{width:auto!important;flex:0 0 auto!important;white-space:nowrap!important}
- .shell>header{grid-column:1!important;grid-row:1!important;width:100%!important}
- .shell>main{grid-column:1!important;grid-row:3!important;width:100%!important}
-}
+:root{color-scheme:dark;--bg:#08050d;--panel:rgba(28,14,35,.72);--glass:rgba(255,255,255,.065);--line:rgba(255,94,190,.25);--pink:#ff299d;--pink2:#ff80c5;--violet:#8e5bff;--cyan:#55d9ff;--text:#fff;--muted:#b8aabd;--shadow:0 20px 60px #0008, inset 0 1px #ffffff1a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{background:radial-gradient(ellipse at 80% 0%,#5a104c66,transparent 38%),radial-gradient(ellipse at 0% 90%,#28105a66,transparent 40%),#08050d;background-attachment:fixed}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:auto}
+.sidebar,.topbar,.surface,.auth-card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,19,48,.82),rgba(12,8,19,.84));box-shadow:var(--shadow);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+.sidebar{border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:18px;min-height:calc(100vh - 36px);position:sticky;top:18px;height:calc(100vh - 36px)}
+.logo{display:flex;align-items:center;gap:12px;padding:6px 4px 18px;border-bottom:1px solid #ffffff18}.logo-mark{width:54px;height:54px;border-radius:19px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#ff6bc2,#9b30ef 65%,#2424a8);box-shadow:0 8px 25px #e52ba955,inset 0 2px 4px #fff9}.logo strong{font-size:22px;letter-spacing:1px}.logo small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.nav{display:grid;gap:7px;overflow:auto}.nav button{border:1px solid transparent;background:transparent;border-radius:15px;padding:12px 13px;text-align:right;color:#eee3f1;display:flex;align-items:center;gap:12px;font-size:14px;transition:.2s}.nav button .ico{width:28px;text-align:center;font-size:20px}.nav button:hover{background:#ffffff0b;border-color:#ffffff15;transform:translateX(-2px)}.nav button.active{background:linear-gradient(110deg,#f5239c,#8e36d9);border-color:#ffb1dc88;box-shadow:0 7px 22px #ef249b44,inset 0 1px #ffffff55}
+.side-foot{margin-top:auto;border:1px solid #ff69bb44;border-radius:18px;padding:14px;text-align:center;color:#e9cce5;background:linear-gradient(145deg,#36102f88,#100a18)}.side-foot b{color:#ff8aca}
+.main{min-width:0;display:flex;flex-direction:column;gap:16px}.topbar{min-height:76px;border-radius:24px;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}.top-title{font-size:17px;font-weight:750}.top-sub{font-size:11px;color:var(--muted);margin-top:4px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--pink),var(--violet));box-shadow:0 5px 18px #ff299d55}.profile-name{font-size:13px;font-weight:700}.profile-state{font-size:10px;color:#83e8b5;margin-top:3px}
+.surface{border-radius:28px;min-height:calc(100vh - 130px);overflow:hidden}.view{display:none;height:100%;min-height:inherit}.view.active{display:flex;flex-direction:column}
+.hero{position:relative;overflow:hidden;padding:22px 28px;min-height:154px;background:radial-gradient(circle at 78% 50%,#a10a7866,transparent 36%),linear-gradient(110deg,#16091e,#24102c 60%,#0c0a19);border-bottom:1px solid #ff65bd25;display:flex;align-items:center}.hero-copy{max-width:72%;position:relative;z-index:2}.hero h1{font-size:clamp(22px,3vw,34px);margin:0 0 7px}.hero p{color:#e4cde2;line-height:1.7;font-size:13px;margin:0}.bot-art{position:absolute;left:4%;font-size:clamp(76px,10vw,125px);filter:drop-shadow(0 0 20px #ff38b9);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}
+.chat-toolbar{display:flex;align-items:center;justify-content:space-between;padding:9px 15px;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:12px}.soft-btn{border:1px solid #ff6db955;background:#ff299d12;border-radius:12px;padding:7px 11px;font-size:11px;color:#ffd9ee}
+.chat{height:clamp(220px,42vh,480px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:13px;scroll-behavior:smooth}.welcome{margin:auto;text-align:center;max-width:450px;padding:22px}.welcome-icon{font-size:44px;filter:drop-shadow(0 0 15px #ff43b5)}.welcome h2{font-size:21px;margin:8px 0}.welcome p{color:var(--muted);line-height:1.8;font-size:13px}
+.msg{max-width:min(82%,760px);display:flex;flex-direction:column;gap:5px}.msg.user{align-self:flex-start}.msg.ai{align-self:flex-end}.msg-label{font-size:10px;color:var(--muted);padding:0 7px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:14px;padding:11px 15px;border-radius:18px 18px 5px 18px;border:1px solid #ffffff1b;background:#ffffff0a;box-shadow:inset 0 1px #ffffff12}.user .bubble{background:linear-gradient(130deg,#e9229740,#7d35d52b);border-color:#ff55b844;border-radius:18px 18px 18px 5px}
+.composer-area{padding:12px 15px 15px;border-top:1px solid #ffffff12;background:#09060e88}.composer{display:flex;align-items:flex-end;gap:8px;border:1px solid #ff4eac77;border-radius:22px;padding:7px;background:#120a1cdd;box-shadow:0 0 22px #ff299d19}.composer textarea{flex:1;min-width:0;max-height:110px;min-height:42px;resize:none;border:0;outline:0;background:transparent;color:white;padding:10px;font-size:14px;line-height:1.6}.composer textarea::placeholder,input::placeholder{color:#aa98ae}.icon-btn,.send-btn{width:42px;height:42px;flex:0 0 42px;border:1px solid #ffffff25;border-radius:15px;background:#ffffff0d;font-size:18px}.send-btn{background:linear-gradient(145deg,#ff4eae,#a12be1);box-shadow:0 5px 16px #ff299d55;font-size:23px}.hint{text-align:center;color:#897b90;font-size:10px;margin-top:8px}
+.content-pad{padding:24px}.section-title{font-size:22px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.tile{padding:18px;border:1px solid #ffffff19;border-radius:20px;background:linear-gradient(145deg,#ffffff0c,#ffffff04);box-shadow:inset 0 1px #ffffff10}.tile h3{margin:0 0 8px;font-size:16px}.tile p{color:var(--muted);font-size:12px;line-height:1.7}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#e7d8e9}.field input,.field textarea,.field select{width:100%;border:1px solid #ffffff25;border-radius:13px;padding:12px;background:#0e0915;color:#fff;outline:none}.field textarea{min-height:100px;resize:vertical}.primary{border:1px solid #ff9bd4;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,#ff299d,#9632df);box-shadow:0 7px 20px #ff299d33;color:#fff;font-weight:700}.secondary{border:1px solid #ffffff2b;border-radius:14px;padding:11px 16px;background:#ffffff0b;color:#fff}.status{font-size:12px;color:#ffc1e1;margin-top:12px;line-height:1.8}.price{font-size:36px;font-weight:850;color:#ff8aca}.pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#ff299d20;border:1px solid #ff299d55;color:#ffb8dc;font-size:11px}
+.table-wrap{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}th,td{text-align:right;padding:11px;border-bottom:1px solid #ffffff18}th{color:#ff9bd1}
+.auth{position:fixed;inset:0;z-index:99;background:#05030bdc;backdrop-filter:blur(18px);display:none;place-items:center;padding:18px}.auth.open{display:grid}.auth-card{width:min(420px,100%);padding:24px;border-radius:26px}.auth-card h2{margin:0 0 7px;color:#ff8bcb}.auth-card p{font-size:12px;color:var(--muted);line-height:1.7}.auth-card input{width:100%;margin:7px 0;padding:13px;border-radius:13px;border:1px solid #ffffff24;background:#0d0814;color:white;outline:0}.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}
+@media(max-width:850px){.app{display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{position:static;height:auto;min-height:0;padding:9px;border-radius:20px;order:2}.logo,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:6px}.nav button{flex:0 0 auto;padding:9px 12px;font-size:11px;white-space:nowrap}.nav button .ico{width:auto;font-size:16px}.main{order:1;gap:9px}.topbar{min-height:60px;padding:9px 13px;border-radius:18px}.surface{min-height:calc(100dvh - 170px);border-radius:21px}.hero{min-height:112px;padding:16px}.hero h1{font-size:20px}.hero p{font-size:11px}.bot-art{font-size:70px;left:2%}.chat{height:clamp(160px,29vh,270px);padding:12px}.composer-area{padding:8px}.composer{padding:5px}.icon-btn,.send-btn{width:36px;height:36px;flex-basis:36px;border-radius:13px}.composer textarea{min-height:36px;font-size:13px}.content-pad{padding:17px}.grid{grid-template-columns:1fr}.msg{max-width:94%}}
+@media(max-width:430px){.nav button{padding:8px 10px}.top-title{font-size:14px}.profile-name{font-size:11px}.hero-copy{max-width:75%}.chat{height:clamp(145px,25vh,225px)}}
 </style>
 </head>
 <body>
-<div class="shell">
-
-<div class="prav-side">
- <div class="prav-side-brand"><div class="prav-side-cap">🎓</div><div><h1>PRAV <span>AI</span></h1><p>المدرس الذكي</p></div></div>
-  <div class="prav-side-foot">⭐ معاً نحو مستقبل أفضل<br><b>by adam daher</b><br>📖</div>
-</div>
-
-<header>
-  <div class="brand"><div class="brand-icon">P</div><div><h1>PRAV AI</h1><p>مساعدك الذكي في كل وقت</p></div></div>
-  <div class="online"><span class="dot"></span><span id="connectionText">متصل بالإنترنت</span></div>
-</header>
-<nav class="tabs" aria-label="القائمة الرئيسية">
-<button class="tab active" id="homeTab" onclick="showSection('home')">الرئيسية</button>
-<button class="tab" id="teacherTab" onclick="showSection('teacher')">المدرس الذكي</button>
-<button class="tab" id="damimoTab" onclick="showSection('damimo')">دميمو <small>✦ PRO</small></button>
-<button class="tab" id="subscriptionTab" onclick="showSection('subscription')">اشتراكي 💎</button>
-<button class="tab" id="translatorTab" onclick="showSection('translator')">المترجم الصوتي</button>
-<button class="tab" id="plannerTab" onclick="showSection('planner')">مخطط المذاكرة</button>
-<button class="tab" id="toolsTab" onclick="showSection('tools')">الأدوات التعليمية</button>
-<button class="tab" id="chatsTab" onclick="showSection('chats')">محادثاتي</button>
-<button class="tab" id="settingsTab" onclick="showSection('settings')">الإعدادات</button>
-<button class="tab owner-tab" id="ownerTab" onclick="showSection('owner')">لوحة المالك 👑</button>
-</nav>
-<main>
-<section id="teacherSection" class="panel">
-  <div class="teacher-head"><svg class="prav-hero-robot" viewBox="0 0 220 230" role="img" aria-label="روبوت PRAV AI ثلاثي الأبعاد">
-<defs>
- <linearGradient id="rbBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#e8dfff"/><stop offset=".7" stop-color="#8c72c8"/><stop offset="1" stop-color="#28134e"/></linearGradient>
- <linearGradient id="rbPink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb4f2"/><stop offset=".45" stop-color="#ff1493"/><stop offset="1" stop-color="#7c0a9e"/></linearGradient>
- <linearGradient id="rbFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#241047"/><stop offset="1" stop-color="#02030d"/></linearGradient>
- <linearGradient id="rbBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9cfaff"/><stop offset=".5" stop-color="#3b65ff"/><stop offset="1" stop-color="#a100ff"/></linearGradient>
- <radialGradient id="rbShine" cx="30%" cy="15%"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <filter id="rbGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<ellipse cx="112" cy="217" rx="76" ry="10" fill="#ec13d9" opacity=".35"/>
-<path d="M62 78 Q38 36 72 15 Q113 -7 159 15 Q185 29 177 77 L161 92 L71 92Z" fill="#130522" stroke="#a72aff" stroke-width="4"/>
-<path d="M55 61 Q104 12 177 55 L171 70 Q110 39 61 77Z" fill="#1c123a" stroke="#ff32d0" stroke-width="4"/>
-<path d="M165 35 L191 60 L180 66 L158 42Z" fill="#ff1493"/><circle cx="190" cy="62" r="6" fill="#ffcb38"/>
-<rect x="42" y="53" width="142" height="116" rx="48" fill="url(#rbBody)" stroke="#fff" stroke-width="3"/>
-<rect x="54" y="68" width="118" height="86" rx="38" fill="url(#rbFace)" stroke="#e9cfff" stroke-width="5"/>
-<rect x="58" y="72" width="110" height="78" rx="34" fill="url(#rbShine)" opacity=".45"/>
-<g filter="url(#rbGlow)" fill="none" stroke="#54dfff" stroke-width="5" stroke-linecap="round"><path d="M81 108 Q88 91 98 108"/><path d="M128 108 Q136 91 146 108"/><path d="M101 126 Q114 137 128 126"/></g>
-<rect x="30" y="91" width="26" height="48" rx="13" fill="url(#rbPink)" stroke="#ffc3fa" stroke-width="3"/><circle cx="43" cy="115" r="8" fill="#26114b" stroke="#5feaff" stroke-width="2"/>
-<rect x="170" y="91" width="26" height="48" rx="13" fill="url(#rbPink)" stroke="#ffc3fa" stroke-width="3"/><circle cx="183" cy="115" r="8" fill="#26114b" stroke="#5feaff" stroke-width="2"/>
-<path d="M78 163 Q111 148 148 163 L180 221 L40 221Z" fill="url(#rbBody)" stroke="#d9baff" stroke-width="3"/>
-<path d="M88 166 L111 187 L137 165 L153 220 L70 220Z" fill="#26104c" stroke="#ff8be8" stroke-width="2"/>
-<rect x="82" y="187" width="62" height="27" rx="8" fill="#10051d" stroke="#ff45ce" stroke-width="2"/>
-<text x="113" y="205" text-anchor="middle" font-size="11" font-weight="bold" fill="#ff8be8">PRAV AI</text>
-<path d="M52 178 Q17 159 17 134 Q17 122 27 123 Q36 124 41 140 L49 151 Q57 158 64 166Z" fill="url(#rbBody)" stroke="#d9baff" stroke-width="3"/>
-<path d="M18 131 Q6 117 13 108 Q20 101 27 110 L35 120 Q47 115 51 126 Q54 137 43 145 L31 151Z" fill="url(#rbBody)" stroke="#fff" stroke-width="3"/>
-<path d="M13 122 L23 128 L29 121" fill="none" stroke="#ff8be8" stroke-width="3"/>
-</svg><h2>إيه اللي حابب تعرفه؟ ✨</h2><p>اسأل سؤالك أو أرفق صورة أو ملف، وهنساعدك تفهمه.</p></div>
-  <div class="voice-stage" id="pravVoiceStage"><div class="voice-waves" aria-hidden="true"><i style="--h:18px;--d:0s"></i><i style="--h:55px;--d:-0.11s"></i><i style="--h:92px;--d:-0.22s"></i><i style="--h:46px;--d:-0.33s"></i><i style="--h:83px;--d:-0.44s"></i><i style="--h:37px;--d:-0.55s"></i><i style="--h:74px;--d:-0.66s"></i><i style="--h:28px;--d:-0.77s"></i><i style="--h:65px;--d:-0.88s"></i><i style="--h:19px;--d:0s"></i><i style="--h:56px;--d:-0.11s"></i><i style="--h:93px;--d:-0.22s"></i><i style="--h:47px;--d:-0.33s"></i><i style="--h:84px;--d:-0.44s"></i><i style="--h:38px;--d:-0.55s"></i><i style="--h:75px;--d:-0.66s"></i><i style="--h:29px;--d:-0.77s"></i><i style="--h:66px;--d:-0.88s"></i><i style="--h:20px;--d:0s"></i><i style="--h:57px;--d:-0.11s"></i><i style="--h:94px;--d:-0.22s"></i><i style="--h:48px;--d:-0.33s"></i><i style="--h:85px;--d:-0.44s"></i><i style="--h:39px;--d:-0.55s"></i><i style="--h:76px;--d:-0.66s"></i><i style="--h:30px;--d:-0.77s"></i><i style="--h:67px;--d:-0.88s"></i><i style="--h:21px;--d:0s"></i><i style="--h:58px;--d:-0.11s"></i><i style="--h:95px;--d:-0.22s"></i><i style="--h:49px;--d:-0.33s"></i><i style="--h:86px;--d:-0.44s"></i><i style="--h:40px;--d:-0.55s"></i></div><div class="voice-orb"></div><div class="voice-caption"><strong id="pravVoiceStatus">PRAV AI معاك دايمًا ✨</strong><span>اضغط الميكروفون واتكلم معايا</span></div><div class="voice-actions"><button type="button" id="pravVoiceButton">🎙️ ابدأ المحادثة الصوتية</button></div></div>
-  <div class="chat-tools"><span>المحادثة</span><button type="button" onclick="clearTeacherChat()">🗑️ تصفير الدردشة</button></div>
-  <div class="chat" id="chat">
-    <div class="welcome" id="welcome"><div class="welcome-mark">✦</div><h3>أهلاً بيك في PRAV AI</h3><p>اكتب سؤالك أو اضغط 📎 لإرفاق صورة أو ملف.</p></div>
-  </div>
-  <div class="composer-wrap">
-    <div id="filePreview" class="hidden"></div>
-    <div class="composer">
-      <button class="attach" type="button" id="pravMicOpen" aria-label="فتح المحادثة الصوتية">🎙️</button>
-      <input class="file-input" id="fileInput" type="file" multiple accept="image/*,.pdf,.docx,.pptx,.txt">
-      <button class="attach" type="button" id="attachButton" onclick="document.getElementById('fileInput').click()" aria-label="إرفاق ملف">📎</button>
-      <textarea id="question" rows="1" placeholder="اكتب أي حاجة..."></textarea>
-      <button class="send" id="askButton" onclick="askTeacher()" aria-label="إرسال">↑</button>
-    </div>
-    <div class="hint">يدعم الصور وPDF وWord وPowerPoint وTXT • حتى 100 ملف/صورة (بحد إجمالي 15MB) • آخر 50 رسالة محفوظة</div>
-  </div>
-</section>
-<section id="translatorSection" class="panel hidden">
-  <div class="translator">
-    <h2>🌐 المترجم الذكي</h2>
-    <label class="field-label">لغة النص</label>
-    <div class="select-row">
-      <div class="select-box" style="flex:1"><select id="fromLang"><option value="ar">العربية</option><option value="en">الإنجليزية</option></select></div>
-      <button class="swap" onclick="swapLanguages()" aria-label="تبديل اللغات">⇄</button>
-      <div class="select-box" style="flex:1"><select id="toLang"><option value="en">الإنجليزية</option><option value="ar">العربية</option></select></div>
-    </div>
-    <label class="field-label">اكتب النص أو استخدم الميكروفون</label>
-    <div class="select-box"><textarea id="translateInput" placeholder="اكتب النص الذي تريد ترجمته..."></textarea></div>
-    <div class="actions"><button class="action-btn" onclick="startVoice()">🎤 تحدث</button><button class="action-btn" onclick="clearTranslation()">مسح</button></div>
-    <button class="primary" id="translateButton" onclick="translateText()">ترجم الآن</button>
-    <div class="result" id="translationResult"></div>
-    <div class="actions"><button class="action-btn" onclick="speakTranslation()">🔊 استمع</button><button class="action-btn" onclick="copyTranslation()">📋 نسخ</button></div>
-    <div class="status" id="translatorStatus"></div>
-  </div>
-</section>
-<section id="pdfSection" class="panel hidden">
-  <div class="translator">
-    <h2>📄 إنشاء وتجميع PDF</h2>
-    <p style="color:var(--muted);font-size:13px;line-height:1.8">اكتب محتوى الملف بالعربي أو الإنجليزي، أو اختر صورًا متعددة لدمجها في ملف PDF واحد. بعد الضغط على إنشاء PDF هيتحمّل ملف PDF حقيقي مباشرة على جهازك.</p>
-    <label class="field-label" for="pdfTitle">عنوان الملف</label>
-    <div class="select-box"><input id="pdfTitle" type="text" placeholder="مثلاً: ملخص الدرس"></div>
-    <label class="field-label" for="pdfText">النص (اختياري)</label>
-    <div class="select-box"><textarea id="pdfText" style="min-height:150px;resize:vertical;line-height:1.9" placeholder="اكتب أو الصق النص هنا... العربية والإنجليزية مدعومتان"></textarea></div>
-    <label class="field-label">أو اختر صورًا لدمجها بالترتيب</label>
-    <input id="pdfImages" type="file" accept="image/*" multiple style="display:block;padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.19)">
-    <div id="pdfImageNames" class="status"></div>
-    <button class="primary" type="button" onclick="makePDF()">📥 إنشاء PDF وتحميله</button>
-    <div class="hint">الصور تظهر كل صورة في صفحة مستقلة. يمكنك اختيار النص والصور معًا.</div>
-  </div>
-</section>
-<section id="ventSection" class="panel hidden">
-  <div class="teacher-head"><h2>مساحة فضفضة 💬</h2><p>اتكلم براحتك بالمصري. هسمعك من غير حكم، والهزار والشتيمة العادية مسموحين من غير تحريض على أذى.</p></div>
-  <div class="chat-tools"><span>الفضفضة</span><button type="button" onclick="clearVentChat()">🗑️ تصفير الدردشة</button></div>
-  <div class="chat" id="ventChat"><div class="welcome" id="ventWelcome"><div class="welcome-mark">☕</div><h3>فضفض براحتك</h3><p>يومك كان عامل إيه؟ احكي اللي مضايقك، أو تعالى نهزر شوية.</p></div></div>
-  <div class="composer-wrap"><div class="composer"><textarea id="ventQuestion" rows="1" placeholder="احكي اللي في قلبك..."></textarea><button class="send" id="ventSendButton" onclick="sendVent()" aria-label="إرسال">↑</button></div><div class="hint">محادثة منفصلة عن المدرس الذكي • آخر 50 رسالة محفوظة</div></div>
-</section>
-<section id="extraSection" class="panel hidden" style="padding:22px!important;min-height:320px"><div id="extraContent"></div></section>
-</main>
-<footer>PRAV AI © 2026 — مساعدك الذكي</footer>
-</div>
-<div class="creator-watermark" aria-label="Created by Adam Daher">by adam daher</div>
-
-
-<script>
-(function(){
- const tabs=document.querySelector('.tabs'),side=document.querySelector('.prav-side');
- if(tabs&&side)side.insertBefore(tabs,side.querySelector('.prav-side-foot'));
- const h=document.querySelector('.shell>header');
- if(h){const user=document.createElement('div');user.className='online';user.innerHTML='<span style="font-size:24px;color:#ff1493">●</span> <b id="pravHeaderName">حساب PRAV AI</b>';h.appendChild(user)}
- const btn=document.getElementById('pravVoiceButton'),status=document.getElementById('pravVoiceStatus'),input=document.getElementById('question');
- if(!btn||!input)return;
- let rec=null;
- btn.addEventListener('click',()=>{
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){status.textContent='المتصفح لا يدعم التعرف على الصوت';return}
-  if(rec){rec.stop();rec=null;btn.textContent='🎙️ ابدأ المحادثة الصوتية';return}
-  rec=new SR();rec.lang='ar-EG';rec.interimResults=false;rec.maxAlternatives=1;
-  rec.onstart=()=>{status.textContent='جاري الاستماع إليك...';btn.textContent='⏹ إيقاف الاستماع'};
-  rec.onresult=e=>{input.value=e.results[0][0].transcript;status.textContent='وصلني سؤالك، لحظة واحدة...';if(typeof askTeacher==='function')askTeacher()};
-  rec.onerror=()=>{status.textContent='تعذر تشغيل الميكروفون. تحقق من صلاحية الصوت.';rec=null;btn.textContent='🎙️ ابدأ المحادثة الصوتية'};
-  rec.onend=()=>{rec=null;btn.textContent='🎙️ ابدأ المحادثة الصوتية';if(status.textContent==='جاري الاستماع إليك...')status.textContent='اضغط الميكروفون واتكلم معايا'};
-  try{rec.start()}catch(e){status.textContent='تعذر بدء الميكروفون'}
- });
-})();
-</script>
-
-<script>
-(function(){
- const stage=document.getElementById('pravVoiceStage'),open=document.getElementById('pravMicOpen');
- if(stage&&!stage.querySelector('.voice-close')){const close=document.createElement('button');close.className='voice-close';close.type='button';close.textContent='×';close.setAttribute('aria-label','إغلاق المحادثة الصوتية');close.onclick=()=>stage.classList.remove('voice-open');stage.appendChild(close)}
- if(open&&stage)open.addEventListener('click',()=>stage.classList.add('voice-open'));
- window.showSection=function(name){
-  const ids=['teacher','translator','vent','pdf','extra'];
-  ids.forEach(id=>{const el=document.getElementById(id+'Section');if(el)el.classList.add('hidden')});
-  const tabs=document.querySelectorAll('.prav-side .tab');tabs.forEach(t=>t.classList.remove('active'));
-  const home=document.getElementById('homeTab');
-  if(name==='home'||name==='teacher'){document.getElementById('teacherSection').classList.remove('hidden');document.getElementById(name==='home'?'homeTab':'teacherTab').classList.add('active');return}
-  const tab=document.getElementById(name+'Tab');if(tab)tab.classList.add('active');
-  if(name==='translator'){document.getElementById('translatorSection').classList.remove('hidden');return}
-  if(name==='chats'||name==='vent'){document.getElementById('ventSection').classList.remove('hidden');return}
- if(name==='pdf'){document.getElementById('pdfSection').classList.remove('hidden');return}
-  const extra=document.getElementById('extraSection'),box=document.getElementById('extraContent');extra.classList.remove('hidden');
-  const pages={
-   damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
-   planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
-   tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
-   settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والإعدادات.'],
-  subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.',''],
-   owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','سيتم عرضها بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
-  };
-  const p=pages[name]||pages.tools;
-  let html='<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+p[2]+'</p>';
-  if(name==='tools')html+='<div class="feature-tile">🌐 المترجم الصوتي<br><button onclick="showSection(\'translator\')">فتح المترجم</button></div><div class="feature-tile">📄 إنشاء وتجميع PDF<br><button onclick="showSection(\'pdf\')">فتح PDF</button></div><div class="feature-tile">🤖 المدرس الذكي<br><button onclick="showSection(\'teacher\')">ابدأ المحادثة</button></div>';
-  if(name==='planner')html+='<div class="feature-tile"><label>عدد ساعات المذاكرة يوميًا</label><input id="planHours" type="number" min="1" max="16" value="3"><label class="field-label">المواد</label><textarea id="planSubjects" placeholder="اكتب المواد مفصولة بفواصل"></textarea><button onclick="document.getElementById(\'planResult\').textContent=\'تم حفظ بيانات خطتك محليًا. إنشاء جدول ذكي تلقائي يحتاج ربط خدمة التخطيط.\'">حفظ بيانات الخطة</button><p id="planResult"></p></div>';
-  box.innerHTML=html;
-  if(name==='subscription')loadSubscriptionPage();
- };
- window.loadSubscriptionPage=async function(){
-  const box=document.getElementById('extraContent');if(!box)return;
-  box.innerHTML='<h2>💎 اشتراك دميمو</h2><p>الاشتراك الشهري: <b>50 جنيه مصري</b> — مدة الاشتراك شهر من تاريخ التفعيل.</p><div class="feature-tile" id="subscriptionState">جاري تحميل حالة اشتراكك...</div><div class="feature-tile"><h3>طريقة الاشتراك</h3><p>حوّل 50 جنيه على رقم <b dir="ltr">01069323268</b>، ثم ارفع صورة واضحة لإثبات التحويل.</p><label>رقم العملية (اختياري)</label><input id="subscriptionReference" type="text" placeholder="اكتب رقم العملية"><label>صورة إيصال التحويل</label><input id="subscriptionProof" type="file" accept="image/jpeg,image/png,image/webp"><button id="sendSubscriptionProof" type="button">إرسال إثبات الدفع</button><p id="subscriptionMessage" role="status"></p><small>لن يتفعل الاشتراك تلقائيًا؛ يتم تفعيله بعد مراجعة المالك لإثبات الدفع.</small></div>';
-  try{
-   const token=localStorage.getItem('prav_auth_token');if(!token)throw new Error('سجّل الدخول أولاً.');
-   const res=await fetch('https://prav-ai-api-new.domaher.workers.dev/api/account/subscription',{headers:{Authorization:'Bearer '+token}});
-   const d=await res.json();if(!res.ok)throw new Error(d.error||'تعذر جلب حالة الاشتراك.');
-   const state=document.getElementById('subscriptionState');
-   state.innerHTML=d.isPro?'<h3>✅ اشتراكك نشط</h3><p>ينتهي في: '+(d.expiresAt||'بعد شهر من التفعيل')+'</p>':'<h3>اشتراكك غير نشط</h3><p>ارفع إثبات التحويل لإرسال طلب التفعيل.</p>';
-  }catch(e){document.getElementById('subscriptionState').textContent=e.message}
-  const send=document.getElementById('sendSubscriptionProof');
-  send.onclick=async()=>{
-   const file=document.getElementById('subscriptionProof').files[0],msg=document.getElementById('subscriptionMessage');
-   if(!file){msg.textContent='اختَر صورة إيصال التحويل أولاً.';return}
-   if(file.size>1900000){msg.textContent='حجم الصورة كبير. اختَر صورة أقل من 1.9 ميجابايت.';return}
-   if(!['image/jpeg','image/png','image/webp'].includes(file.type)){msg.textContent='الصيغ المدعومة: JPG أو PNG أو WEBP.';return}
-   send.disabled=true;msg.textContent='جارٍ إرسال الإثبات...';
-   try{
-    const imageData=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=reject;fr.readAsDataURL(file)});
-    const token=localStorage.getItem('prav_auth_token');
-    const res=await fetch('https://prav-ai-api-new.domaher.workers.dev/api/subscription/proof',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({imageData,contentType:file.type,reference:document.getElementById('subscriptionReference').value.trim()})});
-    const d=await res.json();if(!res.ok)throw new Error(d.error||'تعذر إرسال الإثبات.');
-    msg.textContent='✅ '+(d.message||'تم إرسال إثبات الدفع للمراجعة.');
-   }catch(e){msg.textContent=e.message}finally{send.disabled=false}
-  };
- };
-})();
-</script>
-<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script>
-const API_URL="https://prav-ai-api.domadaher.workers.dev/";
-const HISTORY_KEY="prav_ai_chat_history_v1";
-const MAX_MESSAGES=50;
-const MAX_FILE_BYTES=12*1024*1024;
-const MAX_FILES=100;
-let chatHistory=loadChatHistory();
-let lastTranslation="";
-let recognition=null;
-let selectedFiles=[];
-
-function loadChatHistory(){try{const saved=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");return Array.isArray(saved)?saved.slice(-MAX_MESSAGES):[]}catch(e){return[]}}
-function saveChatHistory(){chatHistory=chatHistory.slice(-MAX_MESSAGES);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chatHistory))}catch(e){console.warn("تعذر حفظ المحادثة",e)}}
-function restoreChatHistory(){const chat=document.getElementById("chat");if(chatHistory.length){const w=document.getElementById("welcome");if(w)w.remove();chatHistory.forEach(m=>addMessage(m.role==="user"?"user":"bot",m.text));chat.scrollTop=chat.scrollHeight}}
-function showSection(s){["teacher","translator","vent","pdf"].forEach(x=>{document.getElementById(x+"Section").classList.toggle("hidden",s!==x);document.getElementById(x+"Tab").classList.toggle("active",s===x)});if(s==="vent")document.getElementById("ventQuestion").focus()}
-function addMessage(role,text){const chat=document.getElementById("chat");const w=document.getElementById("welcome");if(w)w.remove();const wrap=document.createElement("div");wrap.className="message "+(role==="user"?"user":"bot");const sender=document.createElement("div");sender.className="sender";sender.textContent=role==="user"?"أنت":"PRAV AI";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;wrap.append(sender,bubble);if(role!=="user"){const pdfBtn=document.createElement("button");pdfBtn.type="button";pdfBtn.className="action-btn";pdfBtn.style.marginTop="6px";pdfBtn.textContent="📄 حفظ الرد PDF";pdfBtn.onclick=()=>makePDFFromText(text);wrap.appendChild(pdfBtn)}chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;return wrap}
-function addToHistory(role,text){chatHistory.push({role,text});chatHistory=chatHistory.slice(-MAX_MESSAGES);saveChatHistory()}
-function trimVisibleMessages(){const chat=document.getElementById("chat");while(chat.querySelectorAll(".message").length>MAX_MESSAGES)chat.querySelector(".message").remove()}
-function clearTeacherChat(){
- if(!confirm("هل تريد تصفير محادثة المدرس الذكي ومسح سجلها المحفوظ؟"))return;
- chatHistory=[];localStorage.removeItem(HISTORY_KEY);
- const chat=document.getElementById("chat");chat.innerHTML='<div class="welcome" id="welcome"><div class="welcome-mark">✦</div><h3>أهلاً بيك في PRAV AI</h3><p>اكتب سؤالك أو اضغط 📎 لإرفاق صورة أو ملف.</p></div>';
-}
-function clearVentChat(){
- if(!confirm("هل تريد تصفير محادثة الفضفضة ومسح سجلها المحفوظ؟"))return;
- ventHistory=[];localStorage.removeItem(VENT_HISTORY_KEY);
- const chat=document.getElementById("ventChat");chat.innerHTML='<div class="welcome" id="ventWelcome"><div class="welcome-mark">☕</div><h3>فضفض براحتك</h3><p>يومك كان عامل إيه؟ احكي اللي مضايقك، أو تعالى نهزر شوية.</p></div>';
-}
-function showSelectedFiles(){
- const box=document.getElementById("filePreview");box.innerHTML="";
- if(!selectedFiles.length){box.classList.add("hidden");return}
- box.classList.remove("hidden");
- selectedFiles.forEach((file,index)=>{
-   const chip=document.createElement("div");chip.className="file-chip";
-   const label=document.createElement("span");label.textContent="📎 "+file.name;
-   const remove=document.createElement("button");remove.type="button";remove.textContent="×";
-   remove.setAttribute("aria-label","إزالة "+file.name);
-   remove.onclick=()=>{selectedFiles.splice(index,1);showSelectedFiles()};
-   chip.append(label,remove);box.appendChild(chip);
- });
- if(selectedFiles.some(f=>f.type.startsWith("image/"))){const pdfBtn=document.createElement("button");pdfBtn.type="button";pdfBtn.className="action-btn";pdfBtn.style.margin="4px";pdfBtn.textContent="📄 جمع الصور المحددة في PDF";pdfBtn.onclick=()=>makePDF("",selectedFiles.filter(f=>f.type.startsWith("image/")));box.appendChild(pdfBtn)}
-}
-document.getElementById("fileInput").addEventListener("change",e=>{
- const incoming=Array.from(e.target.files||[]);
- if(!incoming.length)return;
- const combined=[...selectedFiles];
- for(const file of incoming){
-   if(combined.length>=MAX_FILES){alert("يمكنك اختيار حتى 100 ملف أو صورة في المرة الواحدة.");break}
-   if(file.size>12*1024*1024){alert("الملف "+file.name+" أكبر من 12 ميجابايت، فتم تجاهله.");continue}
-   const total=combined.reduce((sum,f)=>sum+f.size,0)+file.size;
-   if(total>15*1024*1024){alert("إجمالي الملفات يجب ألا يتجاوز 15 ميجابايت في الرسالة الواحدة.");break}
-   const n=file.name.toLowerCase();
-   const ok=file.type.startsWith("image/")||file.type==="application/pdf"||n.endsWith(".docx")||n.endsWith(".pptx")||n.endsWith(".txt");
-   if(!ok){alert("الأنواع المدعومة: الصور وPDF وWord DOCX وPowerPoint PPTX وTXT.");continue}
-   if(!combined.some(old=>old.name===file.name&&old.size===file.size))combined.push(file);
- }
- selectedFiles=combined;showSelectedFiles();e.target.value="";
-});
-function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("تعذرت قراءة الملف."));r.readAsDataURL(file)})}
-async function extractDocx(file){if(!window.mammoth)throw new Error("تعذر تحميل قارئ Word. تأكد من الإنترنت ثم أعد المحاولة.");const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return result.value.trim()}
-async function extractPptx(file){
- if(!window.JSZip)throw new Error("تعذر تحميل قارئ PowerPoint. تأكد من الإنترنت ثم أعد المحاولة.");
- const zip=await JSZip.loadAsync(await file.arrayBuffer());
- const slideNames=Object.keys(zip.files).filter(name=>/^ppt\/slides\/slide\d+\.xml$/i.test(name)).sort((a,b)=>{
-   const na=Number(a.match(/slide(\d+)/i)[1]),nb=Number(b.match(/slide(\d+)/i)[1]);return na-nb;
- });
- if(!slideNames.length)throw new Error("لم أجد شرائح قابلة للقراءة في ملف PowerPoint.");
- const parts=[];
- for(const name of slideNames){
-   const xml=await zip.files[name].async("text");
-   const doc=new DOMParser().parseFromString(xml,"application/xml");
-   const text=Array.from(doc.getElementsByTagName("a:t")).map(node=>node.textContent||"").join(" ");
-   if(text.trim())parts.push(text.trim());
- }
- return parts.join("\\n\\n").trim();
-}
-async function readTextFile(file){return await file.text()}
-async function askTeacher(){
- const input=document.getElementById("question"),button=document.getElementById("askButton");
- const question=input.value.trim();if(button.disabled)return;if(!question&&!selectedFiles.length)return;
- if(!navigator.onLine && !(window.PravNative && window.PravNative.isModelReady())){addMessage("bot","المدرس الذكي يحتاج إلى اتصال بالإنترنت أو تنزيل النموذج المحلي أولاً.");return}
- button.disabled=true;document.getElementById("attachButton").disabled=true;
- let userLabel=question;
- if(selectedFiles.length)userLabel+=(userLabel?"\n":"")+"📎 "+selectedFiles.map(f=>f.name).join("، ");
- addMessage("user",userLabel);addToHistory("user",userLabel);
- input.value="";input.style.height="45px";
- const typing=addMessage("bot","براجع سؤالك والمرفقات... ✨");typing.querySelector(".bubble").classList.add("typing");
- try{
-   let finalQuestion=question;
-   const attachments=[];
-   for(const file of selectedFiles){
-     const n=file.name.toLowerCase();
-     if(n.endsWith(".docx")){
-       const text=await extractDocx(file);
-       if(!text)throw new Error("ملف Word ("+file.name+") لا يحتوي على نص قابل للقراءة.");
-       finalQuestion+=(finalQuestion?"\n\n":"")+"محتوى ملف Word ("+file.name+"):\n"+text.slice(0,30000);
-     }else if(n.endsWith(".pptx")){
-       const text=await extractPptx(file);
-       if(!text)throw new Error("لم أستطع استخراج نص من PowerPoint ("+file.name+").");
-       finalQuestion+=(finalQuestion?"\n\n":"")+"محتوى عرض PowerPoint ("+file.name+"):\n"+text.slice(0,30000);
-     }else if(n.endsWith(".txt")){
-       const text=await readTextFile(file);
-       finalQuestion+=(finalQuestion?"\n\n":"")+"محتوى الملف النصي ("+file.name+"):\n"+text.slice(0,30000);
-     }else{
-       const dataUrl=await fileToDataURL(file);
-       attachments.push({name:file.name,mimeType:file.type||(n.endsWith(".pdf")?"application/pdf":"image/jpeg"),data:dataUrl});
-     }
-   }
-   const prior=chatHistory.slice(0,-1).slice(-12).map(m=>(m.role==="user"?"الطالب: ":"PRAV AI: ")+m.text).join("\n");
-   if(prior)finalQuestion="سياق المحادثة السابقة:\n"+prior+"\n\nالسؤال الحالي:\n"+finalQuestion;
-   const response=await fetch(PRAV_API+"/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("prav_auth_token")||"")},body:JSON.stringify({stage:"التعليم المصري",grade:"حسب سؤال الطالب",subject:"سؤال عام",question:finalQuestion})});
-   let data;try{data=await response.json()}catch(e){throw new Error("استجابة غير مفهومة من الخادم.")}
-   if(!response.ok||!data.reply)throw new Error(data.error||data.details||"تعذر الحصول على إجابة.");
-   typing.querySelector(".bubble").textContent=data.reply;typing.querySelector(".bubble").classList.remove("typing");addToHistory("assistant",data.reply);
- }catch(error){
-   const msg="حصلت مشكلة: "+(error.message||"تعذر الاتصال بالخادم.");
-   typing.querySelector(".bubble").textContent=msg;typing.querySelector(".bubble").classList.remove("typing");addToHistory("assistant",msg);
- }finally{
-   selectedFiles=[];document.getElementById("fileInput").value="";showSelectedFiles();
-   button.disabled=false;document.getElementById("attachButton").disabled=false;trimVisibleMessages();input.focus();
- }
-}
-document.getElementById("question").addEventListener("input",function(){this.style.height="45px";this.style.height=Math.min(this.scrollHeight,130)+"px"});
-
-
-const VENT_HISTORY_KEY="prav_ai_vent_history_v1";
-let ventHistory=loadVentHistory();
-function loadVentHistory(){try{const a=JSON.parse(localStorage.getItem(VENT_HISTORY_KEY)||"[]");return Array.isArray(a)?a.slice(-50):[]}catch(e){return[]}}
-function saveVentHistory(){ventHistory=ventHistory.slice(-50);try{localStorage.setItem(VENT_HISTORY_KEY,JSON.stringify(ventHistory))}catch(e){}}
-function addVentMessage(role,text){const chat=document.getElementById("ventChat"),w=document.getElementById("ventWelcome");if(w)w.remove();const wrap=document.createElement("div");wrap.className="message "+(role==="user"?"user":"bot");const sender=document.createElement("div");sender.className="sender";sender.textContent=role==="user"?"أنت":"صاحبك في الفضفضة";const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;wrap.append(sender,bubble);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;return wrap}
-function restoreVentHistory(){if(ventHistory.length){const w=document.getElementById("ventWelcome");if(w)w.remove();ventHistory.forEach(m=>addVentMessage(m.role==="user"?"user":"bot",m.text))}}
-async function sendVent(){
- const input=document.getElementById("ventQuestion"),button=document.getElementById("ventSendButton"),question=input.value.trim();
- if(!question||button.disabled)return;if(!navigator.onLine && !(window.PravNative && window.PravNative.isModelReady())){addVentMessage("bot","الفضفضة محتاجة إنترنت أو تنزيل النموذج المحلي أولاً.");return}
- button.disabled=true;addVentMessage("user",question);ventHistory.push({role:"user",text:question});saveVentHistory();input.value="";input.style.height="45px";
- const typing=addVentMessage("bot","ثانية واحدة، أنا سامعك...");typing.querySelector(".bubble").classList.add("typing");
- try{
-  const prior=ventHistory.slice(0,-1).slice(-12).map(m=>(m.role==="user"?"أنت: ":"أنا: ")+m.text).join("\\n");
-  const prompt="أنت صاحب المستخدم المصري في مساحة فضفضة مستقلة، تتكلم باللهجة المصرية الطبيعية جدًا، مش مدرس ولا روبوت رسمي. خليك تلقائي وجدع وخفيف الدم، ورد كأنك صاحب قريب منه. مسموح تستخدم شتايم مصرية قوية وألفاظ عامية جريئة لما السياق يكون هزار أو حد بيتبضن أو بيستفز المستخدم، وممكن تبدأ بتعليق ساخر أو إفيه من نفسك لو الموقف واضح إنه مستفز؛ ما تستناش المستخدم يطلب منك كل مرة. خلي الشتيمة موجهة للتصرف أو للشخص في سياق هزار غير جاد، من غير ألفاظ كراهية ضد فئة أو إهانة على أساس هوية، ومن غير تهديد أو تحريض على أذى حقيقي. لو المستخدم زعلان بجد، اسمعه وسانده وماتحوّلش وجعه لهزار. ما تكررّش اعتذارات رسمية ولا تقول إنك لا تستطيع استخدام الشتائم لمجرد إنها ألفاظ عامية. لو ظهر خطر حقيقي لإيذاء النفس أو الآخرين، اترك الهزار فورًا وكن جادًا وداعمًا وشجعه يتواصل مع شخص موثوق والطوارئ المحلية. لا تدّع أنك إنسان أو معالج نفسي.\n";
-  const full=prompt+(prior?"سياق المحادثة:\\n"+prior+"\\n":"")+"رسالة المستخدم: "+question;
-  const response=await fetch(PRAV_API+"/api/ai/chat",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+(localStorage.getItem("prav_auth_token")||"")},body:JSON.stringify({stage:"فضفضة باللهجة المصرية",grade:"غير محدد",subject:"صديق فضفضة",question:full})});
-  let data;try{data=await response.json()}catch(e){throw new Error("استجابة غير مفهومة من الخادم")}
-  if(!response.ok||!data.reply)throw new Error(data.error||data.details||"تعذر الحصول على رد");
-  typing.querySelector(".bubble").textContent=data.reply;typing.querySelector(".bubble").classList.remove("typing");ventHistory.push({role:"assistant",text:data.reply});saveVentHistory();
- }catch(e){const msg="معلش، حصلت مشكلة في الاتصال: "+(e.message||"حاول تاني.");typing.querySelector(".bubble").textContent=msg;typing.querySelector(".bubble").classList.remove("typing");ventHistory.push({role:"assistant",text:msg});saveVentHistory()}
- finally{button.disabled=false;input.focus()}
-}
-document.getElementById("ventQuestion").addEventListener("input",function(){this.style.height="45px";this.style.height=Math.min(this.scrollHeight,130)+"px"});
-document.getElementById("ventQuestion").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendVent()}});
-
-
-// PDF حقيقي قابل للتحميل مباشرة، دون نافذة الطباعة.
-const pdfImagesInput=document.getElementById("pdfImages");
-if(pdfImagesInput)pdfImagesInput.addEventListener("change",()=>{
- const files=Array.from(pdfImagesInput.files||[]);
- document.getElementById("pdfImageNames").textContent=files.length?`تم اختيار ${files.length} صورة — ترتيبها حسب ترتيب الاختيار.`:"لم يتم اختيار صور بعد.";
-});
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-function makePDFFromText(text){
- document.getElementById("pdfTitle").value="رد PRAV AI";
- document.getElementById("pdfText").value=String(text||"");
- showSection("pdf");
- makePDF(text,[]);
-}
-function readFileAsDataURL(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("تعذرت قراءة الملف: "+file.name));
-  reader.readAsDataURL(file);
- });
-}
-function loadImage(src){
- return new Promise((resolve,reject)=>{
-  const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("تعذر فتح إحدى الصور."));
-  img.src=src;
- });
-}
-function canvasBlob(canvas){
- return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error("تعذر تجهيز صفحة PDF.")),"image/png"));
-}
-async function createTextPageImages(title,content){
- const pageW=1240,pageH=1754,margin=105,lineHeight=54,fontSize=34;
- const paragraphs=String(content).split(/\r?\n/);
- const pages=[];let canvas=document.createElement("canvas"),ctx;
- function newPage(isFirst){
-  canvas=document.createElement("canvas");canvas.width=pageW;canvas.height=pageH;ctx=canvas.getContext("2d");
-  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,pageW,pageH);ctx.fillStyle="#17131e";
-  ctx.direction="rtl";ctx.textAlign="right";ctx.textBaseline="top";
-  if(isFirst){ctx.font="bold 48px Arial, sans-serif";ctx.fillText(title||"PRAV AI",pageW-margin,margin);ctx.font="34px Arial, sans-serif";}
-  else ctx.font="34px Arial, sans-serif";
-  return isFirst?margin+120:margin;
- }
- let y=newPage(true);
- const maxWidth=pageW-margin*2;
- for(const para of paragraphs){
-  const words=para.split(/\s+/);let line="";
-  if(!para.trim()){y+=lineHeight;if(y>pageH-margin){pages.push(await canvasBlob(canvas));y=newPage(false);}continue;}
-  for(const word of words){
-   const test=line?line+" "+word:word;
-   if(ctx.measureText(test).width>maxWidth && line){
-    if(y+lineHeight>pageH-margin){pages.push(await canvasBlob(canvas));y=newPage(false);}
-    ctx.fillText(line,pageW-margin,y,{direction:"rtl"});y+=lineHeight;line=word;
-   }else line=test;
-  }
-  if(line){
-   if(y+lineHeight>pageH-margin){pages.push(await canvasBlob(canvas));y=newPage(false);}
-   ctx.fillText(line,pageW-margin,y,{direction:"rtl"});y+=lineHeight;
-  }
- }
- pages.push(await canvasBlob(canvas));
- return pages;
-}
-async function makePDF(contentOverride=null,filesOverride=null){
- const title=(document.getElementById("pdfTitle").value||"PRAV AI - PDF").trim();
- const content=contentOverride===null?document.getElementById("pdfText").value.trim():String(contentOverride||"").trim();
- const files=filesOverride===null?Array.from(document.getElementById("pdfImages").files||[]):Array.from(filesOverride||[]);
- if(!content&&!files.length){alert("اكتب نصًا أو اختر صورة واحدة على الأقل.");return;}
- if(!window.PDFLib){alert("مكتبة إنشاء PDF لم تُحمّل. اتصل بالإنترنت ثم أعد المحاولة.");return;}
- const button=document.querySelector('#pdfSection .primary');
- const oldText=button?button.textContent:"";
- if(button){button.disabled=true;button.textContent="⏳ جاري إنشاء ملف PDF...";}
- try{
-  const {PDFDocument}=PDFLib;const pdf=await PDFDocument.create();
-  const pageW=595.28,pageH=841.89;
-  if(content){
-   const textPages=await createTextPageImages(title,content);
-   for(const blob of textPages){
-    const bytes=new Uint8Array(await blob.arrayBuffer());const embedded=await pdf.embedPng(bytes);
-    const page=pdf.addPage([pageW,pageH]);page.drawImage(embedded,{x:0,y:0,width:pageW,height:pageH});
-   }
-  }
-  for(const file of files){
-   if(!file.type.startsWith("image/"))throw new Error("الملف ليس صورة: "+file.name);
-   const data=await readFileAsDataURL(file),img=await loadImage(data);
-   const canvas=document.createElement("canvas");canvas.width=img.naturalWidth||img.width;canvas.height=img.naturalHeight||img.height;
-   const c=canvas.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,canvas.width,canvas.height);c.drawImage(img,0,0);
-   const png=new Uint8Array(await (await canvasBlob(canvas)).arrayBuffer());
-   const embedded=await pdf.embedPng(png);const page=pdf.addPage([pageW,pageH]);
-   const scale=Math.min((pageW-36)/embedded.width,(pageH-36)/embedded.height);
-   const w=embedded.width*scale,h=embedded.height*scale;
-   page.drawImage(embedded,{x:(pageW-w)/2,y:(pageH-h)/2,width:w,height:h});
-  }
-  const bytes=await pdf.save();const blob=new Blob([bytes],{type:"application/pdf"});
-  const url=URL.createObjectURL(blob);const a=document.createElement("a");
-  const safeName=(title.replace(/[\\/:*?"<>|]+/g,"-").trim()||"PRAV-AI-PDF")+".pdf";
-  a.href=url;a.download=safeName;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-  const status=document.getElementById("pdfImageNames");
-  if(status)status.textContent=`✅ تم إنشاء ${safeName} — ${pdf.getPageCount()} صفحة. لو لم يبدأ التحميل تلقائيًا اضغط على الرابط التالي.`;
-  let link=document.getElementById("pdfDownloadLink");
-  if(!link){link=document.createElement("a");link.id="pdfDownloadLink";link.className="action-btn";link.style.display="block";link.style.textAlign="center";link.style.marginTop="10px";link.textContent="⬇️ تحميل ملف PDF";document.getElementById("pdfSection").appendChild(link);}
-  link.href=url;link.download=safeName;link.textContent="⬇️ تحميل ملف PDF";
- }catch(error){console.error(error);alert(error.message||"تعذر إنشاء ملف PDF.");}
- finally{if(button){button.disabled=false;button.textContent=oldText;}}
-}
-/* قاموس محلي محدود للترجمة دون إنترنت */
-const dictionary={"مرحبا":"Hello","أهلا":"Hello","صباح الخير":"Good morning","مساء الخير":"Good evening","شكرا":"Thank you","من فضلك":"Please","كيف حالك":"How are you?","أنا بخير":"I am fine","أنا أحبك":"I love you","أحبك":"I love you","مع السلامة":"Goodbye","نعم":"Yes","لا":"No","كتاب":"Book","مدرسة":"School","طالب":"Student","معلم":"Teacher","ماء":"Water","طعام":"Food","بيت":"House","أنا طالب":"I am a student","ما اسمك":"What is your name?","أين أنت":"Where are you?","أنا لا أفهم":"I do not understand","hello":"مرحبا","hi":"أهلا","good morning":"صباح الخير","good evening":"مساء الخير","thank you":"شكرا","please":"من فضلك","how are you":"كيف حالك","i am fine":"أنا بخير","i love you":"أنا أحبك","goodbye":"مع السلامة","yes":"نعم","no":"لا","book":"كتاب","school":"مدرسة","student":"طالب","teacher":"معلم","water":"ماء","food":"طعام","house":"بيت","what is your name":"ما اسمك","where are you":"أين أنت","i do not understand":"أنا لا أفهم"};
-function swapLanguages(){const f=document.getElementById("fromLang"),t=document.getElementById("toLang"),old=f.value;f.value=t.value;t.value=old;const input=document.getElementById("translateInput"),result=document.getElementById("translationResult");if(result.textContent.trim())input.value=result.textContent;result.style.display="none";lastTranslation=""}
-function localTranslate(text){return dictionary[text.trim().toLowerCase()]||null}
-async function translateText(){
- const input=document.getElementById("translateInput"),box=document.getElementById("translationResult"),status=document.getElementById("translatorStatus"),button=document.getElementById("translateButton");
- const text=input.value.trim(),from=document.getElementById("fromLang").value,to=document.getElementById("toLang").value;
- if(!text){alert("اكتب النص الذي تريد ترجمته أولاً.");return}if(from===to){alert("اختار لغتين مختلفتين.");return}
- box.style.display="block";box.textContent="جاري الترجمة...";button.disabled=true;
- try{
-  if(!navigator.onLine)throw new Error("offline");
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"translate",text,from,to})});
-  const data=await response.json();if(!response.ok||!data.reply)throw new Error(data.error||"تعذرت الترجمة.");
-  lastTranslation=data.reply;box.textContent=lastTranslation;status.textContent="🌐 ترجمة بالإنترنت — النطق متاح";
- }catch(error){
-  const local=localTranslate(text);
-  if(local){lastTranslation=local;box.textContent=local;status.textContent="📴 ترجمة محلية بدون نطق"}
-  else{box.textContent=error.message==="offline"?"العبارة غير موجودة في القاموس المحلي. اتصل بالإنترنت للترجمة.":error.message;status.textContent=navigator.onLine?"حدثت مشكلة في الترجمة":"📴 غير متصل بالإنترنت"}
- }finally{button.disabled=false}
-}
-function startVoice(){if(!navigator.onLine){alert("الميكروفون يحتاج إلى الإنترنت.");return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("المتصفح لا يدعم التعرف على الصوت. استخدم Chrome.");return}recognition=new SR();recognition.lang=document.getElementById("fromLang").value==="ar"?"ar-EG":"en-US";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onresult=e=>document.getElementById("translateInput").value=e.results[0][0].transcript;recognition.onerror=()=>alert("لم نتمكن من سماع الصوت. حاول مرة أخرى.");recognition.start()}
-function speakTranslation(){if(!navigator.onLine){alert("النطق الصوتي متاح عند الاتصال بالإنترنت فقط.");return}if(!lastTranslation){alert("ترجم النص أولاً.");return}if(!("speechSynthesis"in window)){alert("المتصفح لا يدعم النطق الصوتي.");return}const u=new SpeechSynthesisUtterance(lastTranslation);u.lang=document.getElementById("toLang").value==="ar"?"ar-EG":"en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}
-function copyTranslation(){if(!lastTranslation){alert("لا توجد ترجمة لنسخها.");return}navigator.clipboard.writeText(lastTranslation).then(()=>alert("تم نسخ الترجمة بنجاح")).catch(()=>alert("تعذر النسخ."))}
-function clearTranslation(){document.getElementById("translateInput").value="";document.getElementById("translationResult").textContent="";document.getElementById("translationResult").style.display="none";document.getElementById("translatorStatus").textContent="";lastTranslation=""}
-function updateConnection(){document.getElementById("connectionText").textContent=navigator.onLine?"متصل بالإنترنت":"بدون إنترنت"}
-window.addEventListener("online",updateConnection);window.addEventListener("offline",updateConnection);updateConnection();restoreChatHistory();restoreVentHistory();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.log("SW:",e)));
-</script>
-
-<script>
-window.showSection=function(name){
- ['teacherSection','translatorSection','ventSection','pdfSection','extraSection'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden')});
- document.querySelectorAll('.prav-side .tab').forEach(t=>t.classList.remove('active'));
- const extra=document.getElementById('extraSection'),box=document.getElementById('extraContent');
- if(name==='home'||name==='teacher'){document.getElementById('teacherSection').classList.remove('hidden');document.getElementById(name==='home'?'homeTab':'teacherTab').classList.add('active');return}
- const tab=document.getElementById(name+'Tab');if(tab)tab.classList.add('active');
- if(name==='translator'){document.getElementById('translatorSection').classList.remove('hidden');return}
- if(name==='chats'){document.getElementById('ventSection').classList.remove('hidden');return}
- extra.classList.remove('hidden');
- const pages={
- damimo:['دميمو ✨','مساحة دميمو للشرح بالصور والرسومات التعليمية وتوليد الصور. هذه الميزة مخصصة للمشتركين.','سيتم ربط الاشتراك وتوليد الصور من الخادم قبل تفعيل الخدمة.'],
- planner:['مخطط المذاكرة 📅','نظّم وقتك الدراسي وحدد المواد والساعات التي تريد مذاكرتها.','ميزة إنشاء الخطة الذكية قيد التجهيز.'],
- tools:['الأدوات التعليمية 🧰','اختَر الأداة التي تحتاجها:',''],
- settings:['الإعدادات ⚙️','إعدادات واجهة PRAV AI وحسابك.','إدارة الحساب والإعدادات.'],
- subscription:['اشتراكي 💎','اشتراك دميمو الشهري — 50 جنيه مصري.',''],
- owner:['لوحة المالك 👑','لوحة إدارة PRAV AI مخصصة للمالك فقط.','ستظهر بعد التحقق من صلاحية المالك من الخادم؛ لن تظهر بيانات الإدارة للمستخدمين العاديين.']
- };
- const p=pages[name]||pages.tools;let html='<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+p[2]+'</p>';
- if(name==='tools')html+='<div class="feature-tile">🌐 المترجم الصوتي<br><button onclick="showSection(\'translator\')">فتح المترجم</button></div><div class="feature-tile">📄 إنشاء وتجميع PDF<br><button onclick="showSection(\'pdf\')">فتح PDF</button></div><div class="feature-tile">🤖 المدرس الذكي<br><button onclick="showSection(\'teacher\')">ابدأ المحادثة</button></div>';
- if(name==='planner')html+='<div class="feature-tile"><label>عدد ساعات المذاكرة يوميًا</label><input id="planHours" type="number" min="1" max="16" value="3"><label class="field-label">المواد</label><textarea id="planSubjects" placeholder="اكتب المواد مفصولة بفواصل"></textarea><button onclick="document.getElementById(\'planResult\').textContent=\'تم حفظ بيانات خطتك محليًا. إنشاء جدول ذكي تلقائي يحتاج ربط خدمة التخطيط.\'">حفظ بيانات الخطة</button><p id="planResult"></p></div>';
- box.innerHTML=html;
- if(name==='subscription'&&window.loadSubscriptionPage)window.loadSubscriptionPage();
-};
-</script>
-
-
-<style id="prav-final-fixes">
-/* Compact chat window and input */
-#teacherSection .chat{height:clamp(135px,22vh,190px)!important;min-height:125px!important;padding:10px 13px!important;gap:8px!important}
-#teacherSection .composer-wrap{padding:8px 11px!important}
-#teacherSection .composer{padding:5px 7px!important;gap:6px!important;border-radius:22px!important}
-#teacherSection #question{min-height:38px!important;max-height:88px!important;padding:8px!important;font-size:14px!important}
-#teacherSection .send,#teacherSection .attach{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:19px!important}
-#teacherSection .hint{font-size:10px!important;margin-top:5px!important}
-#teacherSection .teacher-head{padding:13px 17px!important;min-height:115px!important}
-#teacherSection .teacher-head h2{font-size:18px!important}
-#teacherSection .teacher-head p{font-size:12px!important;line-height:1.55!important}
-@media(max-width:850px){#teacherSection .chat{height:clamp(125px,20vh,165px)!important;min-height:115px!important}#teacherSection .teacher-head{min-height:108px!important}#teacherSection .voice-stage{min-height:190px!important;padding:12px!important}#teacherSection .voice-orb{width:105px!important;height:105px!important}#teacherSection .voice-caption{margin-top:22px!important}}
-#prav-auth-layer{position:fixed;inset:0;z-index:999999;display:none;place-items:center;padding:18px;background:rgba(4,3,9,.88);backdrop-filter:blur(24px);direction:rtl}
-#prav-auth-layer.open{display:grid}
-.prav-auth-card{width:min(430px,100%);padding:24px;border:1px solid #ff4da8a8;border-radius:27px;background:linear-gradient(145deg,#241327,#09070f);box-shadow:0 25px 90px #000b,0 0 40px #ff14932b}
-.prav-auth-card h2{color:#ff78bf;margin:0 0 8px;font-size:25px}.prav-auth-card p{color:#c6b8c9;line-height:1.7;font-size:13px;margin-bottom:16px}
-.prav-auth-card input{display:block;width:100%;margin:9px 0;padding:13px 14px;border:1px solid #ffffff24;border-radius:13px;background:#ffffff0c;color:white}
-.prav-auth-card button{padding:12px 16px;border:1px solid #ff8bc9;border-radius:13px;background:linear-gradient(135deg,#ff1493,#9b126b);color:white;font-weight:700;cursor:pointer}
-.prav-auth-card .secondary{background:#ffffff0c;border-color:#ffffff30;margin-right:7px}
-#prav-auth-message{min-height:22px;color:#ff9acb;font-size:12px;margin-top:12px}
-#prav-owner-panel{direction:rtl;color:#fff}
-#prav-owner-panel .owner-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-#prav-owner-panel button{cursor:pointer;border:1px solid #ff67b8;border-radius:11px;background:linear-gradient(135deg,#ec168b,#8e0b65);color:white;padding:9px 13px}
-#prav-owner-panel .owner-table-wrap{overflow:auto;margin-top:12px}
-#prav-owner-panel table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}
-#prav-owner-panel th,#prav-owner-panel td{padding:10px;border-bottom:1px solid #ffffff19;text-align:right}
-#prav-owner-panel th{color:#ff8dc9}
-#prav-owner-panel .owner-card{padding:13px;margin:10px 0;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08}
-#prav-owner-panel input{padding:9px;border:1px solid #ffffff2a;border-radius:10px;width:100%;margin:6px 0}
-
-/* Chat reset controls + extra compact conversation panels */
-.chat-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 13px;border-bottom:1px solid #ff14932a;background:rgba(8,3,12,.35);color:#e9c6df;font-size:12px}
-.chat-tools button{border:1px solid #ff4da866;border-radius:12px;padding:6px 10px;background:rgba(255,20,147,.10);color:#ffd8ec;font-size:11px;cursor:pointer}
-#teacherSection .chat,#ventSection .chat{height:clamp(88px,13vh,118px)!important;min-height:82px!important;padding:8px 12px!important;gap:7px!important}
-#teacherSection .message .bubble,#ventSection .message .bubble{font-size:13px!important;line-height:1.65!important;padding:9px 12px!important}
-#teacherSection .composer-wrap,#ventSection .composer-wrap{padding:6px 10px 8px!important}
-#teacherSection .composer,#ventSection .composer{padding:4px 6px!important}
-#teacherSection #question,#ventSection #ventQuestion{min-height:34px!important;max-height:68px!important;padding:6px 8px!important;font-size:13px!important}
-#teacherSection .send,#teacherSection .attach,#ventSection .send{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:17px!important}
-@media(max-width:850px){#teacherSection .chat,#ventSection .chat{height:clamp(78px,11vh,100px)!important;min-height:74px!important}}
-</style>
-<div id="prav-auth-layer" aria-modal="true" role="dialog">
- <div class="prav-auth-card">
-  <h2>PRAV AI</h2><p id="prav-auth-caption">سجّل الدخول إلى حسابك للمتابعة.</p>
-  <input id="prav-auth-name" autocomplete="name" placeholder="الاسم بالكامل" style="display:none">
-  <input id="prav-auth-phone" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف">
-  <input id="prav-auth-password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
-  <button id="prav-auth-submit" type="button">تسجيل الدخول</button>
-  <button id="prav-auth-switch" class="secondary" type="button">إنشاء حساب جديد</button>
-  <div id="prav-auth-message"></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo"><div class="logo-mark">✦</div><div><strong>PRAV AI</strong><small>المدرس الذكي المصري</small></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>الرئيسية</button>
+  <button data-view="teacher"><span class="ico">🤖</span>المدرس الذكي</button>
+  <button data-view="damimo"><span class="ico">✨</span>دميمو</button>
+  <button data-view="subscription"><span class="ico">💎</span>اشتراكي</button>
+  <button data-view="translator"><span class="ico">🌐</span>المترجم</button>
+  <button data-view="planner"><span class="ico">📅</span>مخطط المذاكرة</button>
+  <button data-view="pdf"><span class="ico">📄</span>ملفات PDF</button>
+  <button data-view="owner" id="ownerNav"><span class="ico">👑</span>لوحة المالك</button>
+  <button data-view="settings"><span class="ico">⚙️</span>الإعدادات</button>
+ </nav>
+ <div class="side-foot">صُنع بحب للتعليم المصري<br><b>PRAV AI</b> · by adam daher</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="top-title" id="pageTitle">أهلاً بيك في PRAV AI</div><div class="top-sub">مساعدك الذكي للتعليم المصري 🇪🇬</div></div><div class="profile"><div class="avatar">✦</div><div><div class="profile-name" id="profileName">ضيف</div><div class="profile-state" id="profileState">● غير مسجل</div></div></div></header>
+ <div class="surface">
+  <section class="view active" id="view-home">
+   <div class="hero"><div class="hero-copy"><h1>أهلاً بيك في PRAV AI ✨</h1><p>اسأل، اتعلم، وافهم بطريقتك. مدرس ذكي لكل مراحل التعليم المصري.</p></div><div class="bot-art">🤖</div></div>
+   <div class="chat-toolbar"><span>محادثة جديدة</span><button class="soft-btn" id="clearChat">🗑️ تصفير الدردشة</button></div>
+   <div class="chat" id="chat"><div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h2>أنا دميمو، مساعدك الذكي</h2><p>اكتب سؤالك في أي مادة أو مرحلة دراسية، وهشرح لك خطوة بخطوة.</p></div></div>
+   <div class="composer-area"><div class="composer"><textarea id="question" rows="1" placeholder="اكتب سؤالك هنا..."></textarea><button class="icon-btn" id="micBtn" title="إملاء صوتي">🎙️</button><button class="send-btn" id="sendBtn" title="إرسال">↑</button></div><div class="hint">يدعم العربية والإنجليزية • آخر 50 رسالة محفوظة على هذا الجهاز</div></div>
+  </section>
+  <section class="view" id="view-teacher">
+   <div class="hero"><div class="hero-copy"><h1>المدرس الذكي 🎓</h1><p>شرح واضح ومبسط يناسب سؤالك، من غير تعقيد.</p></div><div class="bot-art">🤖</div></div>
+   <div class="content-pad"><h2 class="section-title">ابدأ من المحادثة الرئيسية</h2><p class="muted">اضغط الرئيسية من القائمة لبدء محادثة المدرس الذكي. كل المحادثات محفوظة على جهازك ويمكن تصفيرها في أي وقت.</p><button class="primary" onclick="navigate('home')">افتح المحادثة</button></div>
+  </section>
+  <section class="view" id="view-damimo"><div class="content-pad"><h2 class="section-title">✨ دميمو</h2><p class="muted">شرح بصري بالصور والرسومات التعليمية وتوليد الصور داخل تجربة PRAV AI.</p><div class="tile"><span class="pill">ميزة المشتركين</span><h3>دميمو PRO</h3><p>اشترك لتفعيل مزايا الشرح البصري. سيتم إتاحة الميزة بعد ربط خدمة الصور على الخادم.</p><button class="primary" onclick="navigate('subscription')">عرض الاشتراك</button></div></div></section>
+  <section class="view" id="view-subscription"><div class="content-pad"><h2 class="section-title">💎 اشتراكي</h2><p class="muted">اشتراك دميمو الشهري، مدته شهر من تاريخ التفعيل.</p><div class="grid"><div class="tile"><span class="pill">باقة دميمو</span><div class="price">50 <small style="font-size:14px">جنيه / شهر</small></div><p>يتم التفعيل بعد مراجعة إثبات التحويل من المالك.</p></div><div class="tile"><h3>حالة اشتراكك</h3><div id="subStatus" class="muted">سجّل الدخول لعرض الحالة.</div></div></div>
+   <div class="tile" style="margin-top:15px"><h3>طريقة الاشتراك</h3><p>حوّل 50 جنيه على رقم المحفظة التالي:</p><div class="price" style="font-size:25px;direction:ltr;text-align:right">01069323268</div><div class="field"><label>رقم العملية (اختياري)</label><input id="paymentRef" placeholder="رقم التحويل"></div><div class="field"><label>صورة إيصال التحويل</label><input id="paymentImage" type="file" accept="image/png,image/jpeg,image/webp"></div><button class="primary" id="sendProof">إرسال إثبات الدفع</button><div class="status" id="proofStatus"></div></div>
+  </div></section>
+  <section class="view" id="view-translator"><div class="content-pad"><h2 class="section-title">🌐 المترجم الذكي</h2><p class="muted">ترجمة سريعة بين العربية والإنجليزية.</p><div class="grid"><div class="field"><label>من</label><select id="fromLang"><option value="ar">العربية</option><option value="en">الإنجليزية</option></select></div><div class="field"><label>إلى</label><select id="toLang"><option value="en">الإنجليزية</option><option value="ar">العربية</option></select></div></div><div class="field"><label>النص</label><textarea id="translateInput" placeholder="اكتب النص هنا..."></textarea></div><button class="primary" id="translateBtn">ترجم</button><div class="tile" id="translationResult" style="margin-top:15px;min-height:70px;white-space:pre-wrap"></div></div></section>
+  <section class="view" id="view-planner"><div class="content-pad"><h2 class="section-title">📅 مخطط المذاكرة</h2><p class="muted">نظّم وقتك الدراسي.</p><div class="field"><label>عدد ساعات المذاكرة يوميًا</label><input id="studyHours" type="number" min="1" max="16" value="3"></div><div class="field"><label>المواد</label><textarea id="studySubjects" placeholder="العربي، الرياضيات، الفيزياء..."></textarea></div><button class="primary" id="savePlan">حفظ الخطة على الجهاز</button><div class="status" id="planStatus"></div></div></section>
+  <section class="view" id="view-pdf"><div class="content-pad"><h2 class="section-title">📄 ملفات PDF</h2><p class="muted">اختر صورًا واجمعها في ملف PDF واحد.</p><div class="field"><label>الصور</label><input type="file" id="pdfImages" accept="image/*" multiple></div><button class="primary" id="makePdf">إنشاء وتحميل PDF</button><div class="status" id="pdfStatus"></div></div></section>
+  <section class="view" id="view-owner"><div class="content-pad"><h2 class="section-title">👑 لوحة المالك</h2><p class="muted">إدارة الاشتراكات ومراجعة إثباتات الدفع.</p><button class="secondary" id="refreshOwner">تحديث البيانات</button><div class="status" id="ownerStatus">اضغط تحديث البيانات.</div><h3>المستخدمون والاشتراكات</h3><div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الحالة</th><th>ينتهي في</th><th>الإجراء</th></tr></thead><tbody id="ownerUsers"></tbody></table></div><h3 style="margin-top:24px">إثباتات الدفع</h3><div id="ownerProofs"></div></div></section>
+  <section class="view" id="view-settings"><div class="content-pad"><h2 class="section-title">⚙️ الإعدادات</h2><div class="tile"><h3>الحساب</h3><p class="muted" id="accountInfo">لم تسجل الدخول بعد.</p><button class="primary" id="authOpen">تسجيل الدخول / إنشاء حساب</button> <button class="secondary" id="logoutBtn">تسجيل الخروج</button></div><div class="tile" style="margin-top:14px"><h3>مسح بيانات الدردشة</h3><p class="muted">يمسح سجل المحادثة المحفوظ على هذا الجهاز فقط.</p><button class="soft-btn" id="clearFromSettings">تصفير الدردشة</button></div></div></section>
  </div>
+</main>
 </div>
-<script id="prav-auth-owner-fix">
-(()=> {
- const API=PRAV_API;
- const $=id=>document.getElementById(id);
- const layer=$('prav-auth-layer'),msg=$('prav-auth-message'),submit=$('prav-auth-submit'),sw=$('prav-auth-switch');
- let mode='login',owner=false;
- const token=()=>localStorage.getItem('prav_auth_token')||'';
- async function call(path,body){
-  const headers={'Content-Type':'application/json'};if(token())headers.Authorization='Bearer '+token();
-  const res=await fetch(API+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});
-  const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw new Error(data.error||'تعذر الاتصال بالخادم ('+res.status+').');
-  return data;
- }
- function authOpen(){layer.classList.add('open');}
- function authClose(){layer.classList.remove('open');}
- function showMode(){ $('prav-auth-name').style.display=mode==='register'?'block':'none';$('prav-auth-caption').textContent=mode==='register'?'أنشئ حسابًا جديدًا للبدء.':'سجّل الدخول إلى حسابك للمتابعة.';submit.textContent=mode==='register'?'إنشاء الحساب':'تسجيل الدخول';sw.textContent=mode==='register'?'لديك حساب؟ تسجيل الدخول':'إنشاء حساب جديد';$('prav-auth-password').autocomplete=mode==='register'?'new-password':'current-password';msg.textContent='';}
- sw.onclick=()=>{mode=mode==='login'?'register':'login';showMode()};
- submit.onclick=async()=>{
-  const phone=$('prav-auth-phone').value.trim(),password=$('prav-auth-password').value,name=$('prav-auth-name').value.trim();
-  if(!phone||password.length<8){msg.textContent='اكتب رقم الهاتف وكلمة مرور من 8 أحرف على الأقل.';return}
-  if(mode==='register'&&name.length<2){msg.textContent='اكتب اسمك بالكامل.';return}
-  submit.disabled=true;msg.textContent='جارٍ الاتصال...';
-  try{const d=await call(mode==='register'?'/auth/register':'/auth/login',mode==='register'?{name,phone,password}:{phone,password});localStorage.setItem('prav_auth_token',d.token);if(d.user)localStorage.setItem('prav_user_profile',JSON.stringify(d.user));authClose();await boot();}
-  catch(e){msg.textContent=e.message}finally{submit.disabled=false}
- };
- async function boot(){
-  try{
-   const d=await call('/auth/me');const user=d.user||{};localStorage.setItem('prav_user_profile',JSON.stringify(user));
-   const name=$('pravHeaderName');if(name)name.textContent=user.name||'حساب PRAV AI';
-   authClose();owner=false;
-   const ownerButton=$('ownerTab');if(ownerButton)ownerButton.style.display='';
-   try{await call('/owner/me');owner=true;}catch(e){owner=false}
-   const sub=await call('/api/account/subscription').catch(()=>null);
-   window.pravAccountSubscription=sub;
-  }catch(e){localStorage.removeItem('prav_auth_token');authOpen()}
- }
- function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
- function ownerShell(message){
-  const extra=$('extraSection'),content=$('extraContent');
-  if(extra)extra.classList.remove('hidden');
-  if(content)content.innerHTML='<section id="prav-owner-panel"><h2>👑 لوحة المالك</h2><p>إدارة اشتراكات دميمو ومراجعة إثباتات الدفع.</p><p id="owner-status">'+esc(message||'جاري تحميل البيانات...')+'</p></section>';
- }
- window.pravOwnerRefresh=async function(){
-  const box=$('prav-owner-panel');if(!box)return;
-  box.querySelector('#owner-status').textContent='جاري تحميل بيانات المشتركين وإثباتات الدفع...';
-  try{
-   const [users,proofs]=await Promise.all([call('/owner/subscriptions'),call('/owner/payment-proofs')]);
-   const rows=users.users||[],pending=proofs.proofs||[];
-   box.querySelector('#owner-status').textContent='عدد الحسابات: '+rows.length+' — إثباتات الدفع المعلقة: '+pending.length;
-   box.querySelector('#owner-users').innerHTML=rows.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(u.phone)+'</td><td>'+(u.status==='active'?'نشط':'غير نشط')+'</td><td>'+esc(u.expires_at||'—')+'</td><td><button data-sub="'+u.user_id+'" data-status="active">اشتراك شهر</button> <button data-sub="'+u.user_id+'" data-status="cancelled">إلغاء الاشتراك</button></td></tr>').join('')||'<tr><td colspan="5">لا يوجد مستخدمون بعد.</td></tr>';
-   box.querySelector('#owner-proofs').innerHTML=pending.map(p=>'<div class="owner-card"><b>'+esc(p.name)+'</b> — '+esc(p.phone)+'<br>المبلغ: '+esc(p.amount)+' جنيه — المرجع: '+esc(p.reference||'—')+'<br><img alt="إثبات الدفع" src="'+esc(p.image_data)+'" style="max-width:180px;max-height:180px;object-fit:contain;border-radius:10px;margin:8px 0"><br><button data-proof="'+p.id+'">موافقة وتفعيل شهر</button></div>').join('')||'<p>لا توجد إثباتات دفع معلقة.</p>';
-  }catch(e){box.querySelector('#owner-status').textContent=e.message}
- };
- document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-sub],[data-proof]');if(!b)return;
-  b.disabled=true;
-  try{if(b.dataset.sub)await call('/owner/subscription',{userId:Number(b.dataset.sub),status:b.dataset.status,plan:'damimo'});else await call('/owner/payment-proof/approve',{proofId:Number(b.dataset.proof)});await window.pravOwnerRefresh();}
-  catch(err){alert(err.message);b.disabled=false}
- });
- const ownerButton=$('ownerTab');
- if(ownerButton)ownerButton.onclick=async()=>{
-  if(typeof showSection==='function')showSection('owner');
-  ownerShell('جاري التحقق من صلاحية المالك...');
-  try{
-   await call('/owner/me');owner=true;
-   const content=$('extraContent');
-   content.innerHTML='<section id="prav-owner-panel"><h2>👑 لوحة المالك</h2><p>إدارة اشتراكات دميمو ومراجعة إثباتات الدفع.</p><div class="owner-actions"><button id="owner-refresh" type="button">تحديث البيانات</button></div><p id="owner-status">جاري التحميل...</p><h3>إدارة الاشتراكات</h3><div class="owner-table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الاشتراك</th><th>ينتهي في</th><th>الإجراء</th></tr></thead><tbody id="owner-users"></tbody></table></div><h3 style="margin-top:22px">إثباتات الدفع المعلقة</h3><div id="owner-proofs"></div></section>';
-   $('owner-refresh').onclick=window.pravOwnerRefresh;await window.pravOwnerRefresh();
-  }catch(e){ownerShell('تعذر فتح لوحة المالك: '+e.message+' إذا ظهرت رسالة OWNER_PHONE غير موجود، يجب ضبط سر OWNER_PHONE في إعدادات Cloudflare Worker بنفس رقم حساب المالك.')}
- };
-
- showMode();
- boot();
+<div class="auth" id="authLayer"><div class="auth-card"><h2>مرحبًا بك في PRAV AI</h2><p id="authCaption">سجّل الدخول للمتابعة واستخدام المدرس الذكي.</p><input id="authName" placeholder="الاسم بالكامل" autocomplete="name" class="hidden"><input id="authPhone" placeholder="رقم الهاتف" inputmode="tel" autocomplete="tel"><input id="authPassword" placeholder="كلمة المرور (8 أحرف على الأقل)" type="password" autocomplete="current-password"><div class="auth-actions"><button class="primary" id="authSubmit">تسجيل الدخول</button><button class="secondary" id="authSwitch">إنشاء حساب جديد</button></div><div class="status" id="authMessage"></div></div></div>
+<script>
+(()=>{
+const API="https://prav-ai-api.domadaher.workers.dev";
+const $=id=>document.getElementById(id);
+const token=()=>localStorage.getItem("prav_auth_token")||"";
+const profile=()=>{try{return JSON.parse(localStorage.getItem("prav_user_profile")||"{}")}catch{return{}}};
+const userKey=()=>String(profile().id||profile().user_id||profile().phone||"guest");
+const historyKey=()=>"prav_clean_chat_v2_"+userKey();
+let history=[];let authMode="login";let currentUser=null;
+const titles={home:"الرئيسية",teacher:"المدرس الذكي",damimo:"دميمو",subscription:"اشتراكي",translator:"المترجم الذكي",planner:"مخطط المذاكرة",pdf:"ملفات PDF",owner:"لوحة المالك",settings:"الإعدادات"};
+window.navigate=function(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+ $("pageTitle").textContent=titles[name]||"PRAV AI";
+ if(name==="subscription")loadSubscription();if(name==="owner")refreshOwner();
+};
+function appendMessage(role,text,save=true){
+ const chat=$("chat"),welcome=$("welcome");if(welcome)welcome.remove();
+ const wrap=document.createElement("div");wrap.className="msg "+(role==="user"?"user":"ai");
+ const label=document.createElement("div");label.className="msg-label";label.textContent=role==="user"?"أنت":"PRAV AI";
+ const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;wrap.append(label,bubble);chat.append(wrap);chat.scrollTop=chat.scrollHeight;
+ if(save){history.push({role,text});history=history.slice(-50);localStorage.setItem(historyKey(),JSON.stringify(history))}
+ return wrap;
+}
+function restoreHistory(){try{history=JSON.parse(localStorage.getItem(historyKey())||"[]");if(!Array.isArray(history))history=[]}catch{history=[]}if(history.length)history.forEach(m=>appendMessage(m.role==="user"?"user":"ai",m.text,false))}
+function clearChat(){if(!confirm("تأكيد تصفير الدردشة ومسح الرسائل المحفوظة؟"))return;history=[];localStorage.removeItem(historyKey());$("chat").innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h2>أنا دميمو، مساعدك الذكي</h2><p>اكتب سؤالك في أي مادة أو مرحلة دراسية، وهشرح لك خطوة بخطوة.</p></div>'}
+$("clearChat").onclick=clearChat;$("clearFromSettings").onclick=clearChat;
+async function api(path,body,method){const headers={};if(token())headers.Authorization="Bearer "+token();if(body)headers["Content-Type"]="application/json";const res=await fetch(API+path,{method:method||(body?"POST":"GET"),headers,body:body?JSON.stringify(body):undefined});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||"حدث خطأ في الاتصال ("+res.status+")");return data}
+async function sendChat(){
+ const input=$("question"),text=input.value.trim(),btn=$("sendBtn");if(!text||btn.disabled)return;
+ if(!token()){openAuth();$("authMessage").textContent="سجّل الدخول أولاً لاستخدام المدرس الذكي.";return}
+ btn.disabled=true;appendMessage("user",text);input.value="";input.style.height="42px";
+ const pending=appendMessage("ai","جاري التفكير...");pending.querySelector(".bubble").style.color="#ff9bd1";
+ try{const data=await api("/api/ai/chat",{question:text,stage:"التعليم المصري",grade:"حسب سؤال الطالب",subject:"عام"});pending.querySelector(".bubble").textContent=data.reply||data.text||"لم يصل رد من المساعد."}
+ catch(e){pending.querySelector(".bubble").textContent="تعذر إكمال الطلب: "+e.message}
+ finally{const answer=pending.querySelector(".bubble").textContent;const idx=history.findIndex((m,i)=>i===history.length-1&&m.role==="user");history.push({role:"assistant",text:answer});history=history.slice(-50);localStorage.setItem(historyKey(),JSON.stringify(history));btn.disabled=false;input.focus()}
+}
+$("sendBtn").onclick=sendChat;$("question").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});$("question").addEventListener("input",function(){this.style.height="42px";this.style.height=Math.min(this.scrollHeight,110)+"px"});
+$("micBtn").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("الإملاء الصوتي غير مدعوم في هذا المتصفح.");return}const rec=new SR();rec.lang="ar-EG";rec.onresult=e=>{$("question").value=e.results[0][0].transcript};rec.start()};
+function openAuth(){$("authLayer").classList.add("open")}function closeAuth(){$("authLayer").classList.remove("open")}
+$("authOpen").onclick=openAuth;
+$("authSwitch").onclick=()=>{authMode=authMode==="login"?"register":"login";$("authName").classList.toggle("hidden",authMode!=="register");$("authCaption").textContent=authMode==="register"?"أنشئ حسابك في PRAV AI.":"سجّل الدخول للمتابعة."; $("authSubmit").textContent=authMode==="register"?"إنشاء الحساب":"تسجيل الدخول";$("authSwitch").textContent=authMode==="register"?"لدي حساب بالفعل":"إنشاء حساب جديد";$("authMessage").textContent=""};
+$("authSubmit").onclick=async()=>{const phone=$("authPhone").value.trim(),password=$("authPassword").value,name=$("authName").value.trim();if(!phone||password.length<8){$("authMessage").textContent="أدخل رقم الهاتف وكلمة مرور من 8 أحرف على الأقل.";return}if(authMode==="register"&&name.length<2){$("authMessage").textContent="اكتب اسمك بالكامل.";return}const b=$("authSubmit");b.disabled=true;try{const d=await api(authMode==="register"?"/auth/register":"/auth/login",authMode==="register"?{name,phone,password}:{phone,password});localStorage.setItem("prav_auth_token",d.token);if(d.user)localStorage.setItem("prav_user_profile",JSON.stringify(d.user));closeAuth();await boot()}catch(e){$("authMessage").textContent=e.message}finally{b.disabled=false}};
+$("logoutBtn").onclick=()=>{localStorage.removeItem("prav_auth_token");localStorage.removeItem("prav_user_profile");currentUser=null;boot()};
+async function boot(){if(!token()){$("profileName").textContent="ضيف";$("profileState").textContent="● غير مسجل";$("accountInfo").textContent="لم تسجل الدخول بعد.";return}try{const d=await api("/auth/me");currentUser=d.user||{};localStorage.setItem("prav_user_profile",JSON.stringify(currentUser));$("profileName").textContent=currentUser.name||"حساب PRAV AI";$("profileState").textContent="● متصل";$("accountInfo").textContent=(currentUser.name||"")+(currentUser.phone?" — "+currentUser.phone:"");closeAuth();restoreHistory();try{await api("/owner/me");$("ownerNav").classList.remove("hidden")}catch{$("ownerNav").classList.add("hidden")}}catch(e){localStorage.removeItem("prav_auth_token");$("ownerNav").classList.add("hidden");openAuth()}}
+async function loadSubscription(){if(!token()){$("subStatus").textContent="سجّل الدخول أولاً لعرض حالة الاشتراك.";return}try{const d=await api("/api/account/subscription");$("subStatus").innerHTML=(d.isPro?'<span class="pill">نشط</span>':'<span class="pill">غير نشط</span>')+"<p>تاريخ الانتهاء: "+(d.expiresAt||"—")+"</p>"}catch(e){$("subStatus").textContent=e.message}}
+$("sendProof").onclick=async()=>{if(!token()){openAuth();return}const file=$("paymentImage").files[0];if(!file){$("proofStatus").textContent="اختر صورة إيصال التحويل أولاً.";return}if(file.size>2*1024*1024){$("proofStatus").textContent="حجم الصورة يجب ألا يتجاوز 2 ميجابايت.";return}const b=$("sendProof");b.disabled=true;try{const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});const d=await api("/api/subscription/proof",{imageData:data,contentType:file.type,reference:$("paymentRef").value.trim()});$("proofStatus").textContent=d.message||"تم إرسال الإثبات للمراجعة."}catch(e){$("proofStatus").textContent=e.message}finally{b.disabled=false}};
+$("translateBtn").onclick=async()=>{const text=$("translateInput").value.trim();if(!text)return;$("translationResult").textContent="جاري الترجمة...";try{const d=await api("/api/ai/translate",{text,from:$("fromLang").value,to:$("toLang").value});$("translationResult").textContent=d.reply||d.translation||d.text||"لم تصل ترجمة."}catch(e){$("translationResult").textContent="تعذرت الترجمة: "+e.message}};
+$("savePlan").onclick=()=>{localStorage.setItem("prav_study_plan",JSON.stringify({hours:$("studyHours").value,subjects:$("studySubjects").value}));$("planStatus").textContent="تم حفظ خطتك على هذا الجهاز."};
+$("makePdf").onclick=async()=>{const files=Array.from($("pdfImages").files||[]);if(!files.length){$("pdfStatus").textContent="اختر صورة واحدة على الأقل.";return}if(!window.PDFLib){$("pdfStatus").textContent="مكتبة PDF لم تُحمّل. اتصل بالإنترنت وحاول مرة أخرى.";return}try{const pdf=await PDFLib.PDFDocument.create();for(const f of files){const bytes=await f.arrayBuffer();let img;if(f.type==="image/png")img=await pdf.embedPng(bytes);else img=await pdf.embedJpg(bytes);const page=pdf.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height})}const bytes=await pdf.save(),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PRAV-AI-images.pdf";a.click();URL.revokeObjectURL(url);$("pdfStatus").textContent="تم إنشاء ملف PDF."}catch(e){$("pdfStatus").textContent="تعذر إنشاء PDF: "+e.message}};
+async function refreshOwner(){if(!$("view-owner").classList.contains("active"))return;$("ownerStatus").textContent="جاري تحميل البيانات...";try{await api("/owner/me");const [u,p]=await Promise.all([api("/owner/subscriptions"),api("/owner/payment-proofs")]);$("ownerUsers").innerHTML=(u.users||[]).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.status)+'</td><td>'+esc(x.expires_at||"—")+'</td><td><button class="soft-btn" data-user="'+Number(x.user_id)+'" data-state="active">اشتراك</button> <button class="soft-btn" data-user="'+Number(x.user_id)+'" data-state="cancelled">إلغاء</button></td></tr>').join("")||'<tr><td colspan="5">لا يوجد مستخدمون.</td></tr>';$("ownerProofs").innerHTML=(p.proofs||[]).map(x=>'<div class="tile" style="margin:10px 0"><b>'+esc(x.name)+'</b> — '+esc(x.phone)+'<p>المبلغ: 50 جنيه · المرجع: '+esc(x.reference||"—")+'</p><img src="'+esc(x.image_data)+'" alt="إيصال" style="max-width:180px;max-height:160px;border-radius:12px"><br><button class="primary" data-proof="'+Number(x.id)+'">موافقة وتفعيل شهر</button></div>').join("")||'<p class="muted">لا توجد إثباتات معلقة.</p>';$("ownerStatus").textContent="تم تحميل البيانات."}catch(e){$("ownerStatus").textContent="تعذر تحميل لوحة المالك: "+e.message}}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("refreshOwner").onclick=refreshOwner;
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-user],[data-proof]");if(!b)return;b.disabled=true;try{if(b.dataset.user)await api("/owner/subscription",{userId:Number(b.dataset.user),status:b.dataset.state,plan:"damimo"});else await api("/owner/payment-proof/approve",{proofId:Number(b.dataset.proof)});await refreshOwner()}catch(err){alert(err.message);b.disabled=false}});
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.view)));
+$("authLayer").addEventListener("click",e=>{if(e.target===$("authLayer"))closeAuth()});
+window.addEventListener("online",()=>{$("profileState").textContent=token()?"● متصل":"● غير مسجل"});
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+boot();
 })();
 </script>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</body></html>
