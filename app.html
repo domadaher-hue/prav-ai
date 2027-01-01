@@ -515,6 +515,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <div class="chat" id="ventChat"><div class="welcome" id="ventWelcome"><div class="welcome-mark">☕</div><h3>فضفض براحتك</h3><p>يومك كان عامل إيه؟ احكي اللي مضايقك، أو تعالى نهزر شوية.</p></div></div>
   <div class="composer-wrap"><div class="composer"><textarea id="ventQuestion" rows="1" placeholder="احكي اللي في قلبك..."></textarea><button class="send" id="ventSendButton" onclick="sendVent()" aria-label="إرسال">↑</button></div><div class="hint">محادثة منفصلة عن المدرس الذكي • آخر 50 رسالة محفوظة</div></div>
 </section>
+<section id="extraSection" class="panel hidden" style="padding:22px!important;min-height:320px"><div id="extraContent"></div></section>
 </main>
 <footer>PRAV AI © 2026 — مساعدك الذكي</footer>
 </div>
@@ -880,7 +881,7 @@ window.showSection=function(name){
 
 <style id="prav-final-fixes">
 /* Compact chat window and input */
-#teacherSection .chat{height:clamp(210px,34vh,320px)!important;min-height:190px!important;padding:12px 15px!important;gap:10px!important}
+#teacherSection .chat{height:clamp(135px,22vh,190px)!important;min-height:125px!important;padding:10px 13px!important;gap:8px!important}
 #teacherSection .composer-wrap{padding:8px 11px!important}
 #teacherSection .composer{padding:5px 7px!important;gap:6px!important;border-radius:22px!important}
 #teacherSection #question{min-height:38px!important;max-height:88px!important;padding:8px!important;font-size:14px!important}
@@ -889,7 +890,7 @@ window.showSection=function(name){
 #teacherSection .teacher-head{padding:13px 17px!important;min-height:115px!important}
 #teacherSection .teacher-head h2{font-size:18px!important}
 #teacherSection .teacher-head p{font-size:12px!important;line-height:1.55!important}
-@media(max-width:850px){#teacherSection .chat{height:clamp(190px,30vh,260px)!important;min-height:180px!important}#teacherSection .teacher-head{min-height:108px!important}}
+@media(max-width:850px){#teacherSection .chat{height:clamp(125px,20vh,165px)!important;min-height:115px!important}#teacherSection .teacher-head{min-height:108px!important}#teacherSection .voice-stage{min-height:190px!important;padding:12px!important}#teacherSection .voice-orb{width:105px!important;height:105px!important}#teacherSection .voice-caption{margin-top:22px!important}}
 #prav-auth-layer{position:fixed;inset:0;z-index:999999;display:none;place-items:center;padding:18px;background:rgba(4,3,9,.88);backdrop-filter:blur(24px);direction:rtl}
 #prav-auth-layer.open{display:grid}
 .prav-auth-card{width:min(430px,100%);padding:24px;border:1px solid #ff4da8a8;border-radius:27px;background:linear-gradient(145deg,#241327,#09070f);box-shadow:0 25px 90px #000b,0 0 40px #ff14932b}
@@ -950,13 +951,18 @@ window.showSection=function(name){
    const d=await call('/auth/me');const user=d.user||{};localStorage.setItem('prav_user_profile',JSON.stringify(user));
    const name=$('pravHeaderName');if(name)name.textContent=user.name||'حساب PRAV AI';
    authClose();owner=false;
-   const ownerButton=$('ownerTab');if(ownerButton)ownerButton.style.display='none';
-   try{await call('/owner/me');owner=true;if(ownerButton)ownerButton.style.display='';}catch(e){owner=false}
+   const ownerButton=$('ownerTab');if(ownerButton)ownerButton.style.display='';
+   try{await call('/owner/me');owner=true;}catch(e){owner=false}
    const sub=await call('/api/account/subscription').catch(()=>null);
    window.pravAccountSubscription=sub;
   }catch(e){localStorage.removeItem('prav_auth_token');authOpen()}
  }
  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function ownerShell(message){
+  const extra=$('extraSection'),content=$('extraContent');
+  if(extra)extra.classList.remove('hidden');
+  if(content)content.innerHTML='<section id="prav-owner-panel"><h2>👑 لوحة المالك</h2><p>إدارة اشتراكات دميمو ومراجعة إثباتات الدفع.</p><p id="owner-status">'+esc(message||'جاري تحميل البيانات...')+'</p></section>';
+ }
  window.pravOwnerRefresh=async function(){
   const box=$('prav-owner-panel');if(!box)return;
   box.querySelector('#owner-status').textContent='جاري تحميل بيانات المشتركين وإثباتات الدفع...';
@@ -975,13 +981,17 @@ window.showSection=function(name){
   catch(err){alert(err.message);b.disabled=false}
  });
  const ownerButton=$('ownerTab');
- if(ownerButton)ownerButton.onclick=()=>{
-  if(!owner){alert('لوحة المالك متاحة لحساب المالك فقط. سجّل الدخول بالحساب الصحيح.');return}
+ if(ownerButton)ownerButton.onclick=async()=>{
   if(typeof showSection==='function')showSection('owner');
-  const extra=$('extraSection'),content=$('extraContent');if(extra)extra.classList.remove('hidden');
-  if(content)content.innerHTML='<section id="prav-owner-panel"><h2>👑 لوحة المالك</h2><p>إدارة اشتراكات دميمو ومراجعة إثباتات الدفع.</p><div class="owner-actions"><button id="owner-refresh" type="button">تحديث البيانات</button></div><p id="owner-status">جاري التحميل...</p><h3>إدارة الاشتراكات</h3><div class="owner-table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الاشتراك</th><th>ينتهي في</th><th>الإجراء</th></tr></thead><tbody id="owner-users"></tbody></table></div><h3 style="margin-top:22px">إثباتات الدفع المعلقة</h3><div id="owner-proofs"></div></section>';
-  $('owner-refresh').onclick=window.pravOwnerRefresh;window.pravOwnerRefresh();
+  ownerShell('جاري التحقق من صلاحية المالك...');
+  try{
+   await call('/owner/me');owner=true;
+   const content=$('extraContent');
+   content.innerHTML='<section id="prav-owner-panel"><h2>👑 لوحة المالك</h2><p>إدارة اشتراكات دميمو ومراجعة إثباتات الدفع.</p><div class="owner-actions"><button id="owner-refresh" type="button">تحديث البيانات</button></div><p id="owner-status">جاري التحميل...</p><h3>إدارة الاشتراكات</h3><div class="owner-table-wrap"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الاشتراك</th><th>ينتهي في</th><th>الإجراء</th></tr></thead><tbody id="owner-users"></tbody></table></div><h3 style="margin-top:22px">إثباتات الدفع المعلقة</h3><div id="owner-proofs"></div></section>';
+   $('owner-refresh').onclick=window.pravOwnerRefresh;await window.pravOwnerRefresh();
+  }catch(e){ownerShell('تعذر فتح لوحة المالك: '+e.message+' إذا ظهرت رسالة OWNER_PHONE غير موجود، يجب ضبط سر OWNER_PHONE في إعدادات Cloudflare Worker بنفس رقم حساب المالك.')}
  };
+
  showMode();
  boot();
 })();
